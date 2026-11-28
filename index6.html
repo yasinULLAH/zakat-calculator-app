@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>زکوٰۃ کیلکولیٹر اور ٹریکر</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زکوٰۃ کیلکولیٹر اور ٹریکر</title>
+<style>
         body {
             font-family: 'Noto Nastaliq Urdu', Arial, sans-serif;
             direction: rtl;
@@ -189,89 +190,77 @@
              }
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-
-    <div class="container">
-        <h1>زکوٰۃ کیلکولیٹر اور ٹریکر</h1>
-
-        <div class="prices-section">
-            <h2>سونے اور چاندی کی قیمتیں (فی تولہ)</h2>
-            <label for="goldPrice">سونے کی قیمت (PKR):</label>
-            <input type="number" id="goldPrice" value="240000" step="any" min="0">
-
-            <label for="silverPrice">چاندی کی قیمت (PKR):</label>
-            <input type="number" id="silverPrice" value="2800" step="any" min="0">
-             <div class="nisab-info">
-                <p>سونے کا نصاب: 7.5 تولہ (87.48 گرام)</p>
-                <p>چاندی کا نصاب: 52.5 تولہ (612.36 گرام)</p>
-                <p id="silverNisabValueDisplay">چاندی کے نصاب کی مالیت: PKR 0.00</p>
-                <p>زکوٰۃ کی شرح: 2.5%</p>
-            </div>
-        </div>
-
-        <div class="form-section">
-            <h2>اپنے اثاثوں کی تفصیلات درج کریں</h2>
-            <form id="zakatForm">
-                <label for="goldAmount">سونا:</label>
-                <div class="input-group">
-                    <input type="number" id="goldAmount" step="any" min="0" value="0">
-                    <select id="goldUnit">
-                        <option value="grams">گرام</option>
-                        <option value="tolas">تولہ</option>
-                    </select>
-                </div>
-
-                <label for="silverAmount">چاندی:</label>
-                 <div class="input-group">
-                    <input type="number" id="silverAmount" step="any" min="0" value="0">
-                     <select id="silverUnit">
-                         <option value="grams">گرام</option>
-                         <option value="tolas">تولہ</option>
-                     </select>
-                 </div>
-
-                <label for="cashAmount">نقد رقم (PKR):</label>
-                <input type="number" id="cashAmount" step="any" min="0" value="0">
-
-                <label for="businessAssets">کاروباری سامان کی مالیت (PKR):</label>
-                <input type="number" id="businessAssets" step="any" min="0" value="0">
-
-                <button type="button" onclick="calculateZakat()">زکوٰۃ کا حساب کریں</button>
-            </form>
-        </div>
-
-        <div class="result-section" id="resultSection" style="display: none;">
-            <h2>زکوٰۃ کا نتیجہ</h2>
-            <div id="zakatResult"></div>
-             <button type="button" id="saveRecordBtn" onclick="saveRecord()">ریکارڈ محفوظ کریں</button>
-        </div>
-
-        <div class="history-section">
-            <h2>زکوٰۃ کا ریکارڈ</h2>
-            <table id="historyTable">
-                <thead>
-                    <tr>
-                        <th>تاریخ</th>
-                        <th>سونا (گرام)</th>
-                        <th>چاندی (گرام)</th>
-                        <th>نقد رقم</th>
-                        <th>کاروباری سامان</th>
-                        <th>کل مالیت</th>
-                        <th>واجب الادا زکوٰۃ</th>
-                        <th>حالت</th>
-                        <th>عمل</th>
-                    </tr>
-                </thead>
-                <tbody id="historyBody">
-                </tbody>
-            </table>
-             <p id="noHistory" style="text-align: center; display: none;">کوئی ریکارڈ موجود نہیں ہے۔</p>
-        </div>
-
-    </div>
-
-    <script>
+<div class="container">
+<h1>زکوٰۃ کیلکولیٹر اور ٹریکر</h1>
+<div class="prices-section">
+<h2>سونے اور چاندی کی قیمتیں (فی تولہ)</h2>
+<label for="goldPrice">سونے کی قیمت (PKR):</label>
+<input id="goldPrice" min="0" step="any" type="number" value="240000"/>
+<label for="silverPrice">چاندی کی قیمت (PKR):</label>
+<input id="silverPrice" min="0" step="any" type="number" value="2800"/>
+<div class="nisab-info">
+<p>سونے کا نصاب: 7.5 تولہ (87.48 گرام)</p>
+<p>چاندی کا نصاب: 52.5 تولہ (612.36 گرام)</p>
+<p id="silverNisabValueDisplay">چاندی کے نصاب کی مالیت: PKR 0.00</p>
+<p>زکوٰۃ کی شرح: 2.5%</p>
+</div>
+</div>
+<div class="form-section">
+<h2>اپنے اثاثوں کی تفصیلات درج کریں</h2>
+<form id="zakatForm">
+<label for="goldAmount">سونا:</label>
+<div class="input-group">
+<input id="goldAmount" min="0" step="any" type="number" value="0"/>
+<select id="goldUnit">
+<option value="grams">گرام</option>
+<option value="tolas">تولہ</option>
+</select>
+</div>
+<label for="silverAmount">چاندی:</label>
+<div class="input-group">
+<input id="silverAmount" min="0" step="any" type="number" value="0"/>
+<select id="silverUnit">
+<option value="grams">گرام</option>
+<option value="tolas">تولہ</option>
+</select>
+</div>
+<label for="cashAmount">نقد رقم (PKR):</label>
+<input id="cashAmount" min="0" step="any" type="number" value="0"/>
+<label for="businessAssets">کاروباری سامان کی مالیت (PKR):</label>
+<input id="businessAssets" min="0" step="any" type="number" value="0"/>
+<button onclick="calculateZakat()" type="button">زکوٰۃ کا حساب کریں</button>
+</form>
+</div>
+<div class="result-section" id="resultSection" style="display: none;">
+<h2>زکوٰۃ کا نتیجہ</h2>
+<div id="zakatResult"></div>
+<button id="saveRecordBtn" onclick="saveRecord()" type="button">ریکارڈ محفوظ کریں</button>
+</div>
+<div class="history-section">
+<h2>زکوٰۃ کا ریکارڈ</h2>
+<table id="historyTable">
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>سونا (گرام)</th>
+<th>چاندی (گرام)</th>
+<th>نقد رقم</th>
+<th>کاروباری سامان</th>
+<th>کل مالیت</th>
+<th>واجب الادا زکوٰۃ</th>
+<th>حالت</th>
+<th>عمل</th>
+</tr>
+</thead>
+<tbody id="historyBody">
+</tbody>
+</table>
+<p id="noHistory" style="text-align: center; display: none;">کوئی ریکارڈ موجود نہیں ہے۔</p>
+</div>
+</div>
+<script>
         const DB_NAME = 'zakatTrackerDB';
         const STORE_NAME = 'zakatHistory';
         const TOLA_IN_GRAMS = 11.664;
@@ -596,6 +585,5 @@
         };
 
     </script>
-
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

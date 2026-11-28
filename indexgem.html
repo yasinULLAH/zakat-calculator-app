@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>زکوٰۃ کیلکولیٹر</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زکوٰۃ کیلکولیٹر</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
         :root {
             --primary-color: #006400; /* Dark Green */
             --secondary-color: #f4f4f4; /* Light Gray */
@@ -217,125 +218,115 @@
         }
 
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <h1>زکوٰۃ کیلکولیٹر</h1>
-
-        <div id="yearlyZakatAlertBanner" class="alert-banner"></div>
-
-        <div class="section">
-            <h3>اثاثے</h3>
-            <div class="input-group">
-                <label for="gold">سونا:</label>
-                <input type="number" id="gold" step="0.01" min="0" value="0">
-                <select id="goldUnit">
-                    <option value="grams">گرام</option>
-                    <option value="tolas">تولہ</option>
-                </select>
-            </div>
-            <div class="input-group">
-                <label for="silver">چاندی:</label>
-                <input type="number" id="silver" step="0.01" min="0" value="0">
-                <select id="silverUnit">
-                    <option value="grams">گرام</option>
-                    <option value="tolas">تولہ</option>
-                </select>
-            </div>
-             <div class="input-group">
-                <label for="cash">نقدی (بینک، ہاتھ میں):</label>
-                <input type="number" id="cash" step="0.01" min="0" value="0">
-                 <span>روپے</span>
-            </div>
-             <div class="input-group">
-                <label for="businessGoods">تجارتی سامان (موجودہ قیمت):</label>
-                <input type="number" id="businessGoods" step="0.01" min="0" value="0">
-                 <span>روپے</span>
-            </div>
-             <div class="input-group">
-                <label for="otherAssets">دیگر قابلِ زکوٰۃ اثاثے (شیئرز، بانڈز وغیرہ):</label>
-                <input type="number" id="otherAssets" step="0.01" min="0" value="0">
-                 <span>روپے</span>
-            </div>
-             <div class="input-group">
-                <label for="liabilities">واجب الادا قرض (جو اسی سال ادا کرنے ہیں):</label>
-                <input type="number" id="liabilities" step="0.01" min="0" value="0">
-                 <span>روپے</span>
-            </div>
-        </div>
-
-        <div class="section">
-            <h3>قیمتیں (فی الحال مارکیٹ ریٹ)</h3>
-             <div class="input-group">
-                <label for="goldPrice">سونے کی قیمت:</label>
-                <input type="number" id="goldPrice" step="0.01" min="0" value="0">
-                <select id="goldPriceUnit">
-                    <option value="gram">فی گرام</option>
-                    <option value="tola">فی تولہ</option>
-                </select>
-            </div>
-             <div class="input-group">
-                <label for="silverPrice">چاندی کی قیمت:</label>
-                <input type="number" id="silverPrice" step="0.01" min="0" value="0">
-                 <select id="silverPriceUnit">
-                    <option value="gram">فی گرام</option>
-                    <option value="tola">فی تولہ</option>
-                </select>
-            </div>
-             <p class="info-text">براہ کرم سونے اور چاندی کی موجودہ مارکیٹ قیمتیں درست درج کریں۔ قیمتیں مقامی مارکیٹ کے مطابق مختلف ہو سکتی ہیں۔</p>
-        </div>
-
-        <button id="calculateBtn">زکوٰۃ کا حساب لگائیں</button>
-
-        <div id="nisabInfo" class="section">
-            <h4>نصاب کی معلومات</h4>
-            <p>چاندی کا نصاب (612.36 گرام) کی بنیاد پر:</p>
-            <p id="nisabValue">نصاب کی مالیت کا حساب لگایا جا رہا ہے...</p>
-            <p class="info-text">
+<div class="container">
+<h1>زکوٰۃ کیلکولیٹر</h1>
+<div class="alert-banner" id="yearlyZakatAlertBanner"></div>
+<div class="section">
+<h3>اثاثے</h3>
+<div class="input-group">
+<label for="gold">سونا:</label>
+<input id="gold" min="0" step="0.01" type="number" value="0"/>
+<select id="goldUnit">
+<option value="grams">گرام</option>
+<option value="tolas">تولہ</option>
+</select>
+</div>
+<div class="input-group">
+<label for="silver">چاندی:</label>
+<input id="silver" min="0" step="0.01" type="number" value="0"/>
+<select id="silverUnit">
+<option value="grams">گرام</option>
+<option value="tolas">تولہ</option>
+</select>
+</div>
+<div class="input-group">
+<label for="cash">نقدی (بینک، ہاتھ میں):</label>
+<input id="cash" min="0" step="0.01" type="number" value="0"/>
+<span>روپے</span>
+</div>
+<div class="input-group">
+<label for="businessGoods">تجارتی سامان (موجودہ قیمت):</label>
+<input id="businessGoods" min="0" step="0.01" type="number" value="0"/>
+<span>روپے</span>
+</div>
+<div class="input-group">
+<label for="otherAssets">دیگر قابلِ زکوٰۃ اثاثے (شیئرز، بانڈز وغیرہ):</label>
+<input id="otherAssets" min="0" step="0.01" type="number" value="0"/>
+<span>روپے</span>
+</div>
+<div class="input-group">
+<label for="liabilities">واجب الادا قرض (جو اسی سال ادا کرنے ہیں):</label>
+<input id="liabilities" min="0" step="0.01" type="number" value="0"/>
+<span>روپے</span>
+</div>
+</div>
+<div class="section">
+<h3>قیمتیں (فی الحال مارکیٹ ریٹ)</h3>
+<div class="input-group">
+<label for="goldPrice">سونے کی قیمت:</label>
+<input id="goldPrice" min="0" step="0.01" type="number" value="0"/>
+<select id="goldPriceUnit">
+<option value="gram">فی گرام</option>
+<option value="tola">فی تولہ</option>
+</select>
+</div>
+<div class="input-group">
+<label for="silverPrice">چاندی کی قیمت:</label>
+<input id="silverPrice" min="0" step="0.01" type="number" value="0"/>
+<select id="silverPriceUnit">
+<option value="gram">فی گرام</option>
+<option value="tola">فی تولہ</option>
+</select>
+</div>
+<p class="info-text">براہ کرم سونے اور چاندی کی موجودہ مارکیٹ قیمتیں درست درج کریں۔ قیمتیں مقامی مارکیٹ کے مطابق مختلف ہو سکتی ہیں۔</p>
+</div>
+<button id="calculateBtn">زکوٰۃ کا حساب لگائیں</button>
+<div class="section" id="nisabInfo">
+<h4>نصاب کی معلومات</h4>
+<p>چاندی کا نصاب (612.36 گرام) کی بنیاد پر:</p>
+<p id="nisabValue">نصاب کی مالیت کا حساب لگایا جا رہا ہے...</p>
+<p class="info-text">
                 زکوٰۃ فرض ہونے کے لیے کم از کم مالیت (نصاب) کا مالک ہونا ضروری ہے۔
-                <br> - صرف سونا: 87.48 گرام (7.5 تولہ)
-                <br> - صرف چاندی: 612.36 گرام (52.5 تولہ)
-                <br> - مخلوط اثاثے (سونا، چاندی، نقد، تجارتی مال): اگر کل مالیت 612.36 گرام چاندی کی قیمت کے برابر یا زیادہ ہو۔
-                <br>زکوٰۃ کی شرح کل قابلِ زکوٰۃ مالیت کا 2.5 فیصد ہے۔ اثاثوں پر سال گزرنا بھی شرط ہے۔
+                <br/> - صرف سونا: 87.48 گرام (7.5 تولہ)
+                <br/> - صرف چاندی: 612.36 گرام (52.5 تولہ)
+                <br/> - مخلوط اثاثے (سونا، چاندی، نقد، تجارتی مال): اگر کل مالیت 612.36 گرام چاندی کی قیمت کے برابر یا زیادہ ہو۔
+                <br/>زکوٰۃ کی شرح کل قابلِ زکوٰۃ مالیت کا 2.5 فیصد ہے۔ اثاثوں پر سال گزرنا بھی شرط ہے۔
             </p>
-        </div>
-
-        <div id="result" class="section" style="display: none;">
-            <h4>زکوٰۃ کا نتیجہ</h4>
-            <p id="resultText"></p>
-        </div>
-
-        <div class="section">
-             <h3>ترتیبات</h3>
-             <div class="input-group">
-                <label for="zakatDate">سالانہ زکوٰۃ کی تاریخ:</label>
-                <input type="date" id="zakatDate">
-            </div>
-            <button id="saveSettingsBtn">ترتیبات محفوظ کریں</button>
-            <p id="settingsSavedMsg" style="color: green; display: none; text-align: center; margin-top: 10px;">ترتیبات کامیابی سے محفوظ ہو گئیں۔</p>
-             <p class="info-text">اپنی زکوٰۃ کی سالانہ تاریخ مقرر کریں تاکہ آپ کو یاد دہانی کرائی جا سکے۔ یہ تاریخ عام طور پر وہ ہوتی ہے جب آپ پہلی بار صاحبِ نصاب ہوئے تھے، یا آپ قمری/شمسی سال کے حساب سے کوئی خاص تاریخ (مثلاً رمضان کا آغاز) مقرر کر سکتے ہیں۔</p>
-              </div>
-
-         <div class="section">
-            <h3>زکوٰۃ کا حساب کتاب (ہسٹری)</h3>
-            <table class="history-table">
-                <thead>
-                    <tr>
-                        <th>تاریخ</th>
-                        <th>کل مالیت</th>
-                        <th>زکوٰۃ کی رقم</th>
-                        <th>تفصیلات</th>
-                    </tr>
-                </thead>
-                <tbody id="historyTableBody">
-                    </tbody>
-            </table>
-             <button id="clearHistoryBtn" style="margin-top: 15px; background-color: #dc3545;">ہسٹری صاف کریں</button>
-        </div>
-
-    </div>
-
-    <script>
+</div>
+<div class="section" id="result" style="display: none;">
+<h4>زکوٰۃ کا نتیجہ</h4>
+<p id="resultText"></p>
+</div>
+<div class="section">
+<h3>ترتیبات</h3>
+<div class="input-group">
+<label for="zakatDate">سالانہ زکوٰۃ کی تاریخ:</label>
+<input id="zakatDate" type="date"/>
+</div>
+<button id="saveSettingsBtn">ترتیبات محفوظ کریں</button>
+<p id="settingsSavedMsg" style="color: green; display: none; text-align: center; margin-top: 10px;">ترتیبات کامیابی سے محفوظ ہو گئیں۔</p>
+<p class="info-text">اپنی زکوٰۃ کی سالانہ تاریخ مقرر کریں تاکہ آپ کو یاد دہانی کرائی جا سکے۔ یہ تاریخ عام طور پر وہ ہوتی ہے جب آپ پہلی بار صاحبِ نصاب ہوئے تھے، یا آپ قمری/شمسی سال کے حساب سے کوئی خاص تاریخ (مثلاً رمضان کا آغاز) مقرر کر سکتے ہیں۔</p>
+</div>
+<div class="section">
+<h3>زکوٰۃ کا حساب کتاب (ہسٹری)</h3>
+<table class="history-table">
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>کل مالیت</th>
+<th>زکوٰۃ کی رقم</th>
+<th>تفصیلات</th>
+</tr>
+</thead>
+<tbody id="historyTableBody">
+</tbody>
+</table>
+<button id="clearHistoryBtn" style="margin-top: 15px; background-color: #dc3545;">ہسٹری صاف کریں</button>
+</div>
+</div>
+<script>
         const DB_NAME = 'zakatAppDB';
         const DB_VERSION = 1;
         const ASSETS_STORE = 'assets';
@@ -920,5 +911,5 @@
         document.addEventListener('DOMContentLoaded', initializeApp);
 
     </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

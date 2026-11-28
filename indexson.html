@@ -1,11 +1,12 @@
 <!DOCTYPE html>
+
 <html lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ذکاة کا حاسب</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Nastaliq+Urdu&display=swap">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ذکاة کا حاسب</title>
+<link href="https://fonts.googleapis.com/css?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet"/>
+<style>
         body {
             font-family: 'Noto Nastaliq Urdu', sans-serif;
             text-align: right;
@@ -50,50 +51,44 @@
             margin-bottom: 5px;
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-
 <section id="assets-section">
-    <h2>اصول کی معلومات</h2>
-    <label for="gold">سونا:</label>
-    <input type="number" id="gold" placeholder="طولے میں مالیت" />
-    <label for="silver">چاندی:</label>
-    <input type="number" id="silver" placeholder="طولے میں مالیت" />
-    <label for="cash">تنخواہ:</label>
-    <input type="number" id="cash" placeholder="روپے میں مالیت" />
-    <label for="businessGoods">تجارتی سامان:</label>
-    <input type="number" id="businessGoods" placeholder="روپے میں مالیت" />
-    <button onclick="updateAssets()">معلومات کو اپ ڈیٹ کریں</button>
+<h2>اصول کی معلومات</h2>
+<label for="gold">سونا:</label>
+<input id="gold" placeholder="طولے میں مالیت" type="number"/>
+<label for="silver">چاندی:</label>
+<input id="silver" placeholder="طولے میں مالیت" type="number"/>
+<label for="cash">تنخواہ:</label>
+<input id="cash" placeholder="روپے میں مالیت" type="number"/>
+<label for="businessGoods">تجارتی سامان:</label>
+<input id="businessGoods" placeholder="روپے میں مالیت" type="number"/>
+<button onclick="updateAssets()">معلومات کو اپ ڈیٹ کریں</button>
 </section>
-
 <section id="price-management-section">
-    <h2>قیمتوں کی مدیریت</h2>
-    <label for="goldPrice">سونے کی قیمت فی گرام:</label>
-    <input type="number" id="goldPrice" placeholder="روپے" />
-    <label for="silverPrice">چاندی کی قیمت فی گرام:</label>
-    <input type="number" id="silverPrice" placeholder="روپے" />
-    <button onclick="updatePrices()">قیمتوں کو اپ ڈیٹ کریں</button>
+<h2>قیمتوں کی مدیریت</h2>
+<label for="goldPrice">سونے کی قیمت فی گرام:</label>
+<input id="goldPrice" placeholder="روپے" type="number"/>
+<label for="silverPrice">چاندی کی قیمت فی گرام:</label>
+<input id="silverPrice" placeholder="روپے" type="number"/>
+<button onclick="updatePrices()">قیمتوں کو اپ ڈیٹ کریں</button>
 </section>
-
 <section id="zakat-calc-section">
-    <h2>ذکاة کا حساب</h2>
-    <button onclick="calculateZakat()">ذکاة کا حساب کریں</button>
-    <p id="zakatResult"></p>
+<h2>ذکاة کا حساب</h2>
+<button onclick="calculateZakat()">ذکاة کا حساب کریں</button>
+<p id="zakatResult"></p>
 </section>
-
 <section id="history-section">
-    <h2>حساب کی تاریخ</h2>
-    <ul id="historyList"></ul>
+<h2>حساب کی تاریخ</h2>
+<ul id="historyList"></ul>
 </section>
-
 <section id="alerts-section">
-    <h2>الرٹس</h2>
-    <label for="priceThreshold">قیمت کے اہم تبدیلی کی حد:</label>
-    <input type="number" id="priceThreshold" placeholder="% میں" />
-    <button onclick="updateAlerts()">الرٹ کی حدود کو اپ ڈیٹ کریں</button>
-    <ul id="alertsList"></ul>
+<h2>الرٹس</h2>
+<label for="priceThreshold">قیمت کے اہم تبدیلی کی حد:</label>
+<input id="priceThreshold" placeholder="% میں" type="number"/>
+<button onclick="updateAlerts()">الرٹ کی حدود کو اپ ڈیٹ کریں</button>
+<ul id="alertsList"></ul>
 </section>
-
 <script>
 
 // IndexedDB Setup
@@ -268,6 +263,5 @@ function showHistory() {
 }
 
 </script>
-
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

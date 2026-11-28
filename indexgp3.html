@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="ur">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>زکوٰۃ کیلکولیٹر</title>
-  <!-- اردو فانٹ شامل کریں -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زکوٰۃ کیلکولیٹر</title>
+<!-- اردو فانٹ شامل کریں -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&amp;display=swap" rel="stylesheet"/>
+<style>
     body {
       font-family: 'Noto Nastaliq Urdu', serif;
       direction: rtl;
@@ -56,65 +57,52 @@
       background: #fafafa;
     }
   </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-  <div class="container">
-    <h1>زکوٰۃ کیلکولیٹر اور ٹریکر</h1>
-    
-    <!-- اثاثوں کا سیکشن -->
-    <div class="section" id="assets-section">
-      <h2>آپ کے اثاثے</h2>
-      <label for="gold">سونا (ٹولہ):</label>
-      <input type="number" id="gold" placeholder="سونے کی مقدار درج کریں">
-      
-      <label for="silver">چاندی (ٹولہ):</label>
-      <input type="number" id="silver" placeholder="چاندی کی مقدار درج کریں">
-      
-      <label for="cash">نقدی (روپے):</label>
-      <input type="number" id="cash" placeholder="نقدی کی رقم درج کریں">
-      
-      <label for="business">تجارتی اشیاء (روپے):</label>
-      <input type="number" id="business" placeholder="تجارتی اشیاء کی قیمت درج کریں">
-      
-      <button id="saveAssets">اثاثے محفوظ کریں</button>
-    </div>
-    
-    <!-- قیمتوں کا سیکشن -->
-    <div class="section" id="prices-section">
-      <h2>سونے اور چاندی کی قیمتیں</h2>
-      <label for="goldPrice">سونے کی قیمت (روپے فی ٹولہ):</label>
-      <input type="number" id="goldPrice" placeholder="سونے کی قیمت درج کریں">
-      
-      <label for="silverPrice">چاندی کی قیمت (روپے فی ٹولہ):</label>
-      <input type="number" id="silverPrice" placeholder="چاندی کی قیمت درج کریں">
-      
-      <label for="alertThreshold">قیمت تبدیلی کا الرٹ تھریشولڈ (فیصد):</label>
-      <input type="number" id="alertThreshold" placeholder="مثلاً 5 درج کریں">
-      
-      <button id="savePrices">قیمتیں محفوظ کریں</button>
-    </div>
-    
-    <!-- زکوٰۃ کیلکولیشن سیکشن -->
-    <div class="section" id="calculation-section">
-      <h2>زکوٰۃ کیلکولیشن</h2>
-      <button id="calculateZakat">زکوٰۃ کیلکولیٹ کریں</button>
-      <div id="zakatResult"></div>
-    </div>
-    
-    <!-- ہسٹری سیکشن -->
-    <div class="section">
-      <h2>ہسٹری</h2>
-      <div class="history" id="history"></div>
-    </div>
-    
-    <!-- الرٹس سیکشن -->
-    <div class="section">
-      <h2>الرٹس</h2>
-      <div class="alerts" id="alerts"></div>
-    </div>
-  </div>
-
-  <script>
+<div class="container">
+<h1>زکوٰۃ کیلکولیٹر اور ٹریکر</h1>
+<!-- اثاثوں کا سیکشن -->
+<div class="section" id="assets-section">
+<h2>آپ کے اثاثے</h2>
+<label for="gold">سونا (ٹولہ):</label>
+<input id="gold" placeholder="سونے کی مقدار درج کریں" type="number"/>
+<label for="silver">چاندی (ٹولہ):</label>
+<input id="silver" placeholder="چاندی کی مقدار درج کریں" type="number"/>
+<label for="cash">نقدی (روپے):</label>
+<input id="cash" placeholder="نقدی کی رقم درج کریں" type="number"/>
+<label for="business">تجارتی اشیاء (روپے):</label>
+<input id="business" placeholder="تجارتی اشیاء کی قیمت درج کریں" type="number"/>
+<button id="saveAssets">اثاثے محفوظ کریں</button>
+</div>
+<!-- قیمتوں کا سیکشن -->
+<div class="section" id="prices-section">
+<h2>سونے اور چاندی کی قیمتیں</h2>
+<label for="goldPrice">سونے کی قیمت (روپے فی ٹولہ):</label>
+<input id="goldPrice" placeholder="سونے کی قیمت درج کریں" type="number"/>
+<label for="silverPrice">چاندی کی قیمت (روپے فی ٹولہ):</label>
+<input id="silverPrice" placeholder="چاندی کی قیمت درج کریں" type="number"/>
+<label for="alertThreshold">قیمت تبدیلی کا الرٹ تھریشولڈ (فیصد):</label>
+<input id="alertThreshold" placeholder="مثلاً 5 درج کریں" type="number"/>
+<button id="savePrices">قیمتیں محفوظ کریں</button>
+</div>
+<!-- زکوٰۃ کیلکولیشن سیکشن -->
+<div class="section" id="calculation-section">
+<h2>زکوٰۃ کیلکولیشن</h2>
+<button id="calculateZakat">زکوٰۃ کیلکولیٹ کریں</button>
+<div id="zakatResult"></div>
+</div>
+<!-- ہسٹری سیکشن -->
+<div class="section">
+<h2>ہسٹری</h2>
+<div class="history" id="history"></div>
+</div>
+<!-- الرٹس سیکشن -->
+<div class="section">
+<h2>الرٹس</h2>
+<div class="alerts" id="alerts"></div>
+</div>
+</div>
+<script>
     // IndexedDB کا آغاز
     let db;
     const request = indexedDB.open("ZakatDB", 1);
@@ -321,5 +309,5 @@
       });
     });
   </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

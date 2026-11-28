@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>زکوٰۃ کیلکولیٹر</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زکوٰۃ کیلکولیٹر</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<style>
         body {
             font-family: 'Noto Nastaliq Urdu', serif;
             direction: rtl;
@@ -125,125 +126,116 @@
              .container { padding: 15px;}
          }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <h2>زکوٰۃ کیلکولیٹر</h2>
-
-        <div id="alertBanner"></div>
-
-        <div class="tabs">
-            <button class="tab-button active" onclick="openTab(event, 'calculatorTab')">کیلکولیٹر</button>
-            <button class="tab-button" onclick="openTab(event, 'historyTab')">ہسٹری</button>
-            <button class="tab-button" onclick="openTab(event, 'settingsTab')">سیٹنگز</button>
-            <button class="tab-button" onclick="openTab(event, 'infoTab')">معلومات</button>
-        </div>
-
-        <div id="calculatorTab" class="tab-content active">
-            <div class="form-group">
-                <label for="goldPrice">سونے کی قیمت (فی یونٹ):</label>
-                 <div class="input-group">
-                    <input type="number" id="goldPrice" placeholder="موجودہ قیمت درج کریں" min="0" step="0.01">
-                    <select id="goldPriceUnit">
-                        <option value="gram">گرام</option>
-                        <option value="tola">تولہ</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="silverPrice">چاندی کی قیمت (فی یونٹ):</label>
-                 <div class="input-group">
-                    <input type="number" id="silverPrice" placeholder="موجودہ قیمت درج کریں" min="0" step="0.01">
-                    <select id="silverPriceUnit">
-                        <option value="gram">گرام</option>
-                        <option value="tola">تولہ</option>
-                    </select>
-                </div>
-            </div>
-            <hr>
-            <div class="form-group">
-                <label for="goldQuantity">سونا (مقدار):</label>
-                <div class="input-group">
-                    <input type="number" id="goldQuantity" placeholder="مقدار درج کریں" min="0" step="0.01">
-                    <select id="goldQuantityUnit">
-                        <option value="gram">گرام</option>
-                        <option value="tola">تولہ</option>
-                    </select>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="silverQuantity">چاندی (مقدار):</label>
-                 <div class="input-group">
-                    <input type="number" id="silverQuantity" placeholder="مقدار درج کریں" min="0" step="0.01">
-                    <select id="silverQuantityUnit">
-                        <option value="gram">گرام</option>
-                        <option value="tola">تولہ</option>
-                    </select>
-                 </div>
-            </div>
-            <div class="form-group">
-                <label for="cash">نقد رقم:</label>
-                <input type="number" id="cash" placeholder="کل نقد رقم درج کریں" min="0" step="0.01">
-            </div>
-            <div class="form-group">
-                <label for="businessGoods">تجارتی سامان (مالیت):</label>
-                <input type="number" id="businessGoods" placeholder="سامان کی کل مالیت درج کریں" min="0" step="0.01">
-            </div>
-            <button onclick="calculateZakat()">زکوٰۃ کا حساب لگائیں</button>
-            <div id="result"></div>
-            <div id="nisabInfo"></div>
-        </div>
-
-        <div id="historyTab" class="tab-content">
-            <h3>حساب کتاب کی ہسٹری</h3>
-            <div id="historyContainer">
-                <p>کوئی ہسٹری موجود نہیں ہے۔</p>
-            </div>
-            <button onclick="clearHistory()">ہسٹری صاف کریں</button>
-        </div>
-
-        <div id="settingsTab" class="tab-content">
-            <h3>سیٹنگز</h3>
-             <div class="form-group">
-                <label for="zakatDate">سالانہ زکوٰۃ کی تاریخ:</label>
-                <input type="date" id="zakatDate">
-                <button onclick="saveSettings()">سیٹنگز محفوظ کریں</button>
-                <p style="font-size: 0.9em; color: #555;">براہ کرم اپنی سالانہ زکوٰۃ کی ادائیگی کی تاریخ مقرر کریں تاکہ آپ کو یاد دہانی کرائی جا سکے۔</p>
-            </div>
-             <div class="form-group">
-                 <label>اطلاعات (Notifications):</label>
-                 <button onclick="requestNotificationPermission()">اطلاعات کی اجازت دیں</button>
-                 <p id="notificationStatus" style="font-size: 0.9em; color: #555;">یاد دہانیوں کے لیے اطلاعات کی اجازت درکار ہے۔</p>
-             </div>
-        </div>
-
-         <div id="infoTab" class="tab-content">
-             <h3>زکوٰۃ کے بارے میں معلومات</h3>
-             <div id="zakatInfo">
-                 <h4>نصاب کیا ہے؟</h4>
-                 <p>نصاب وہ کم از کم مالیت ہے جس پر زکوٰۃ واجب ہوتی ہے۔ شریعت میں سونے اور چاندی کے لیے الگ الگ نصاب مقرر ہیں۔</p>
-                 <ul>
-                     <li><strong>سونے کا نصاب:</strong> 7.5 تولہ (تقریباً 87.48 گرام)</li>
-                     <li><strong>چاندی کا نصاب:</strong> 52.5 تولہ (تقریباً 612.36 گرام)</li>
-                 </ul>
-                 <h4>زکوٰۃ کب واجب ہوتی ہے؟</h4>
-                 <p>زکوٰۃ اس وقت واجب ہوتی ہے جب آپ کے پاس موجود زکوٰۃ کے قابل اثاثے (سونا، چاندی، نقد رقم، تجارتی سامان) نصاب کے برابر یا اس سے زیادہ ہوں اور ان پر ایک سال گزر جائے۔</p>
-                 <ul>
-                    <li>اگر آپ کے پاس صرف سونا ہے تو زکوٰۃ تب واجب ہو گی جب سونا 7.5 تولہ (87.48 گرام) یا اس سے زیادہ ہو۔</li>
-                    <li>اگر آپ کے پاس صرف چاندی ہے تو زکوٰۃ تب واجب ہو گی جب چاندی 52.5 تولہ (612.36 گرام) یا اس سے زیادہ ہو۔</li>
-                    <li>اگر آپ کے پاس سونا، چاندی، نقد رقم، اور تجارتی سامان ملا کر یا ان میں سے کوئی ایک (سونے یا چاندی کے علاوہ) ہے، تو زکوٰۃ تب واجب ہو گی جب ان تمام اثاثوں کی کل مالیت 52.5 تولہ (612.36 گرام) چاندی کی موجودہ قیمت کے برابر یا اس سے زیادہ ہو۔</li>
-                 </ul>
-                 <h4>زکوٰۃ کی شرح کیا ہے؟</h4>
-                 <p>کل قابلِ زکوٰۃ مالیت کا 2.5 فیصد بطور زکوٰۃ ادا کرنا واجب ہے۔</p>
-                 <h4>حساب کتاب کا طریقہ:</h4>
-                 <p>یہ کیلکولیٹر آپ کے فراہم کردہ اثاثوں اور قیمتوں کی بنیاد پر حساب لگاتا ہے کہ آیا آپ پر زکوٰۃ واجب ہے یا نہیں، اور اگر واجب ہے تو کتنی رقم ادا کرنی ہے۔ حساب کتاب کے لیے چاندی کے نصاب کو معیار بنایا جاتا ہے جب مختلف قسم کے اثاثے موجود ہوں۔</p>
-
-             </div>
-         </div>
-
-    </div>
-
-    <script>
+<div class="container">
+<h2>زکوٰۃ کیلکولیٹر</h2>
+<div id="alertBanner"></div>
+<div class="tabs">
+<button class="tab-button active" onclick="openTab(event, 'calculatorTab')">کیلکولیٹر</button>
+<button class="tab-button" onclick="openTab(event, 'historyTab')">ہسٹری</button>
+<button class="tab-button" onclick="openTab(event, 'settingsTab')">سیٹنگز</button>
+<button class="tab-button" onclick="openTab(event, 'infoTab')">معلومات</button>
+</div>
+<div class="tab-content active" id="calculatorTab">
+<div class="form-group">
+<label for="goldPrice">سونے کی قیمت (فی یونٹ):</label>
+<div class="input-group">
+<input id="goldPrice" min="0" placeholder="موجودہ قیمت درج کریں" step="0.01" type="number"/>
+<select id="goldPriceUnit">
+<option value="gram">گرام</option>
+<option value="tola">تولہ</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="silverPrice">چاندی کی قیمت (فی یونٹ):</label>
+<div class="input-group">
+<input id="silverPrice" min="0" placeholder="موجودہ قیمت درج کریں" step="0.01" type="number"/>
+<select id="silverPriceUnit">
+<option value="gram">گرام</option>
+<option value="tola">تولہ</option>
+</select>
+</div>
+</div>
+<hr/>
+<div class="form-group">
+<label for="goldQuantity">سونا (مقدار):</label>
+<div class="input-group">
+<input id="goldQuantity" min="0" placeholder="مقدار درج کریں" step="0.01" type="number"/>
+<select id="goldQuantityUnit">
+<option value="gram">گرام</option>
+<option value="tola">تولہ</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="silverQuantity">چاندی (مقدار):</label>
+<div class="input-group">
+<input id="silverQuantity" min="0" placeholder="مقدار درج کریں" step="0.01" type="number"/>
+<select id="silverQuantityUnit">
+<option value="gram">گرام</option>
+<option value="tola">تولہ</option>
+</select>
+</div>
+</div>
+<div class="form-group">
+<label for="cash">نقد رقم:</label>
+<input id="cash" min="0" placeholder="کل نقد رقم درج کریں" step="0.01" type="number"/>
+</div>
+<div class="form-group">
+<label for="businessGoods">تجارتی سامان (مالیت):</label>
+<input id="businessGoods" min="0" placeholder="سامان کی کل مالیت درج کریں" step="0.01" type="number"/>
+</div>
+<button onclick="calculateZakat()">زکوٰۃ کا حساب لگائیں</button>
+<div id="result"></div>
+<div id="nisabInfo"></div>
+</div>
+<div class="tab-content" id="historyTab">
+<h3>حساب کتاب کی ہسٹری</h3>
+<div id="historyContainer">
+<p>کوئی ہسٹری موجود نہیں ہے۔</p>
+</div>
+<button onclick="clearHistory()">ہسٹری صاف کریں</button>
+</div>
+<div class="tab-content" id="settingsTab">
+<h3>سیٹنگز</h3>
+<div class="form-group">
+<label for="zakatDate">سالانہ زکوٰۃ کی تاریخ:</label>
+<input id="zakatDate" type="date"/>
+<button onclick="saveSettings()">سیٹنگز محفوظ کریں</button>
+<p style="font-size: 0.9em; color: #555;">براہ کرم اپنی سالانہ زکوٰۃ کی ادائیگی کی تاریخ مقرر کریں تاکہ آپ کو یاد دہانی کرائی جا سکے۔</p>
+</div>
+<div class="form-group">
+<label>اطلاعات (Notifications):</label>
+<button onclick="requestNotificationPermission()">اطلاعات کی اجازت دیں</button>
+<p id="notificationStatus" style="font-size: 0.9em; color: #555;">یاد دہانیوں کے لیے اطلاعات کی اجازت درکار ہے۔</p>
+</div>
+</div>
+<div class="tab-content" id="infoTab">
+<h3>زکوٰۃ کے بارے میں معلومات</h3>
+<div id="zakatInfo">
+<h4>نصاب کیا ہے؟</h4>
+<p>نصاب وہ کم از کم مالیت ہے جس پر زکوٰۃ واجب ہوتی ہے۔ شریعت میں سونے اور چاندی کے لیے الگ الگ نصاب مقرر ہیں۔</p>
+<ul>
+<li><strong>سونے کا نصاب:</strong> 7.5 تولہ (تقریباً 87.48 گرام)</li>
+<li><strong>چاندی کا نصاب:</strong> 52.5 تولہ (تقریباً 612.36 گرام)</li>
+</ul>
+<h4>زکوٰۃ کب واجب ہوتی ہے؟</h4>
+<p>زکوٰۃ اس وقت واجب ہوتی ہے جب آپ کے پاس موجود زکوٰۃ کے قابل اثاثے (سونا، چاندی، نقد رقم، تجارتی سامان) نصاب کے برابر یا اس سے زیادہ ہوں اور ان پر ایک سال گزر جائے۔</p>
+<ul>
+<li>اگر آپ کے پاس صرف سونا ہے تو زکوٰۃ تب واجب ہو گی جب سونا 7.5 تولہ (87.48 گرام) یا اس سے زیادہ ہو۔</li>
+<li>اگر آپ کے پاس صرف چاندی ہے تو زکوٰۃ تب واجب ہو گی جب چاندی 52.5 تولہ (612.36 گرام) یا اس سے زیادہ ہو۔</li>
+<li>اگر آپ کے پاس سونا، چاندی، نقد رقم، اور تجارتی سامان ملا کر یا ان میں سے کوئی ایک (سونے یا چاندی کے علاوہ) ہے، تو زکوٰۃ تب واجب ہو گی جب ان تمام اثاثوں کی کل مالیت 52.5 تولہ (612.36 گرام) چاندی کی موجودہ قیمت کے برابر یا اس سے زیادہ ہو۔</li>
+</ul>
+<h4>زکوٰۃ کی شرح کیا ہے؟</h4>
+<p>کل قابلِ زکوٰۃ مالیت کا 2.5 فیصد بطور زکوٰۃ ادا کرنا واجب ہے۔</p>
+<h4>حساب کتاب کا طریقہ:</h4>
+<p>یہ کیلکولیٹر آپ کے فراہم کردہ اثاثوں اور قیمتوں کی بنیاد پر حساب لگاتا ہے کہ آیا آپ پر زکوٰۃ واجب ہے یا نہیں، اور اگر واجب ہے تو کتنی رقم ادا کرنی ہے۔ حساب کتاب کے لیے چاندی کے نصاب کو معیار بنایا جاتا ہے جب مختلف قسم کے اثاثے موجود ہوں۔</p>
+</div>
+</div>
+</div>
+<script>
         const DB_NAME = 'zakatAppDB';
         const DB_VERSION = 1;
         const ASSETS_STORE = 'assets';
@@ -726,5 +718,5 @@
         });
 
     </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

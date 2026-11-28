@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>جامع زکوٰۃ کیلکولیٹر اور ٹریکر</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>جامع زکوٰۃ کیلکولیٹر اور ٹریکر</title>
+<style>
         :root {
             --primary-color: #00796b; /* Teal */
             --secondary-color: #f9f9f9;
@@ -290,116 +291,99 @@
                }
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-
-    <div class="container">
-        <h1>جامع زکوٰۃ کیلکولیٹر اور ٹریکر</h1>
-
-        <div id="reminderAlert" class="alert alert-warning hidden"></div>
-        <div id="infoAlert" class="alert alert-info">
+<div class="container">
+<h1>جامع زکوٰۃ کیلکولیٹر اور ٹریکر</h1>
+<div class="alert alert-warning hidden" id="reminderAlert"></div>
+<div class="alert alert-info" id="infoAlert">
             یہ کیلکولیٹر حنفی فقہ کے مطابق بنایا گیا ہے۔ ذاتی استعمال کی اشیاء (گھر، گاڑی، کپڑے وغیرہ) پر زکوٰۃ واجب نہیں ہے۔ براہ کرم درست حساب کے لیے موجودہ مارکیٹ ریٹ استعمال کریں۔
         </div>
-
-        <div class="main-layout">
-            <div class="input-column">
-                <div class="section">
-                    <h2>1. قیمتیں اور تاریخ</h2>
-                    <div class="form-row">
-                        <div>
-                            <label for="goldPrice">سونے کی قیمت (فی تولہ PKR):</label>
-                            <input type="number" id="goldPrice" placeholder="مثلاً 240000" value="240000" min="0">
-                        </div>
-                        <div>
-                            <label for="silverPrice">چاندی کی قیمت (فی تولہ PKR):</label>
-                            <input type="number" id="silverPrice" placeholder="مثلاً 2800" value="2800" min="0">
-                        </div>
-                    </div>
-                     <div>
-                            <label for="calculationDate">زکوٰۃ حساب کی تاریخ:</label>
-                            <input type="date" id="calculationDate">
-                     </div>
-                    <button onclick="updatePrices()">قیمتیں محفوظ کریں</button>
-                </div>
-
-                <div class="section">
-                    <h2>2. قابلِ زکوٰۃ اثاثے</h2>
-
-                    <h3>سونا و چاندی</h3>
-                     <div class="form-row">
-                         <div>
-                            <label for="goldAmount">سونا:</label>
-                            <div class="input-group">
-                                <input type="number" id="goldAmount" placeholder="مقدار" min="0" step="any">
-                                <select id="goldUnit">
-                                    <option value="grams">گرام</option>
-                                    <option value="tolas" selected>تولہ</option>
-                                </select>
-                            </div>
-                         </div>
-                         <div>
-                             <label for="silverAmount">چاندی:</label>
-                            <div class="input-group">
-                                <input type="number" id="silverAmount" placeholder="مقدار" min="0" step="any">
-                                <select id="silverUnit">
-                                    <option value="grams">گرام</option>
-                                    <option value="tolas" selected>تولہ</option>
-                                </select>
-                            </div>
-                         </div>
-                     </div>
-
-                    <h3>نقد رقم اور سرمایہ کاری</h3>
-                    <label for="cashInHand">نقد رقم (ہاتھ میں):</label>
-                    <input type="number" id="cashInHand" placeholder="PKR" min="0" step="any">
-
-                    <label for="cashInBank">بینک بیلنس (تمام اکاؤنٹس):</label>
-                    <input type="number" id="cashInBank" placeholder="PKR" min="0" step="any">
-
-                    <label for="investments">دیگر سرمایہ کاری (شیئرز، فنڈز، وغیرہ کی مارکیٹ ویلیو):</label>
-                    <input type="number" id="investments" placeholder="PKR" min="0" step="any">
-
-                    <h3>تجارتی اثاثے</h3>
-                     <label for="businessStock">تجارتی مال (فروخت کے لیے اسٹاک کی مالیت):</label>
-                    <input type="number" id="businessStock" placeholder="PKR" min="0" step="any">
-
-                     <label for="businessReceivables">واجب الوصول رقم (وصول ہونے کا امکان ہو):</label>
-                    <input type="number" id="businessReceivables" placeholder="PKR" min="0" step="any">
-
-                </div>
-
-                <div class="section">
-                     <h2>3. واجبات / قرض</h2>
-                      <label for="liabilities">فوری قابلِ ادا قرض / واجبات:</label>
-                     <input type="number" id="liabilities" placeholder="PKR" min="0" step="any" value="0">
-                     <span class="small-text">وہ قرض جن کی ادائیگی اگلے 12 مہینوں میں متوقع ہے اور زکوٰۃ کی تاریخ پر واجب الادا ہیں۔</span>
-                </div>
-
-                 <button onclick="calculateZakat()">زکوٰۃ کا حساب لگائیں</button>
-
-            </div>
-
-            <div class="results-column">
-                 <div class="section">
-                    <h2>4. نتیجہ</h2>
-                    <div id="calculationResults">
-                        <p>براہ کرم بائیں جانب اثاثوں اور واجبات کی تفصیلات درج کریں اور 'حساب لگائیں' بٹن دبائیں۔</p>
-                    </div>
-                     <div id="finalZakatAmount" class="hidden"></div>
-                     <button id="saveRecordBtn" class="hidden" onclick="saveRecord()" disabled>ریکارڈ محفوظ کریں</button>
-                 </div>
-
-                 <div class="section">
-                     <h2>5. گزشتہ ریکارڈز</h2>
-                     <div id="historyTableContainer">
-                         <p>کوئی ریکارڈ موجود نہیں۔</p>
-                     </div>
-                 </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
+<div class="main-layout">
+<div class="input-column">
+<div class="section">
+<h2>1. قیمتیں اور تاریخ</h2>
+<div class="form-row">
+<div>
+<label for="goldPrice">سونے کی قیمت (فی تولہ PKR):</label>
+<input id="goldPrice" min="0" placeholder="مثلاً 240000" type="number" value="240000"/>
+</div>
+<div>
+<label for="silverPrice">چاندی کی قیمت (فی تولہ PKR):</label>
+<input id="silverPrice" min="0" placeholder="مثلاً 2800" type="number" value="2800"/>
+</div>
+</div>
+<div>
+<label for="calculationDate">زکوٰۃ حساب کی تاریخ:</label>
+<input id="calculationDate" type="date"/>
+</div>
+<button onclick="updatePrices()">قیمتیں محفوظ کریں</button>
+</div>
+<div class="section">
+<h2>2. قابلِ زکوٰۃ اثاثے</h2>
+<h3>سونا و چاندی</h3>
+<div class="form-row">
+<div>
+<label for="goldAmount">سونا:</label>
+<div class="input-group">
+<input id="goldAmount" min="0" placeholder="مقدار" step="any" type="number"/>
+<select id="goldUnit">
+<option value="grams">گرام</option>
+<option selected="" value="tolas">تولہ</option>
+</select>
+</div>
+</div>
+<div>
+<label for="silverAmount">چاندی:</label>
+<div class="input-group">
+<input id="silverAmount" min="0" placeholder="مقدار" step="any" type="number"/>
+<select id="silverUnit">
+<option value="grams">گرام</option>
+<option selected="" value="tolas">تولہ</option>
+</select>
+</div>
+</div>
+</div>
+<h3>نقد رقم اور سرمایہ کاری</h3>
+<label for="cashInHand">نقد رقم (ہاتھ میں):</label>
+<input id="cashInHand" min="0" placeholder="PKR" step="any" type="number"/>
+<label for="cashInBank">بینک بیلنس (تمام اکاؤنٹس):</label>
+<input id="cashInBank" min="0" placeholder="PKR" step="any" type="number"/>
+<label for="investments">دیگر سرمایہ کاری (شیئرز، فنڈز، وغیرہ کی مارکیٹ ویلیو):</label>
+<input id="investments" min="0" placeholder="PKR" step="any" type="number"/>
+<h3>تجارتی اثاثے</h3>
+<label for="businessStock">تجارتی مال (فروخت کے لیے اسٹاک کی مالیت):</label>
+<input id="businessStock" min="0" placeholder="PKR" step="any" type="number"/>
+<label for="businessReceivables">واجب الوصول رقم (وصول ہونے کا امکان ہو):</label>
+<input id="businessReceivables" min="0" placeholder="PKR" step="any" type="number"/>
+</div>
+<div class="section">
+<h2>3. واجبات / قرض</h2>
+<label for="liabilities">فوری قابلِ ادا قرض / واجبات:</label>
+<input id="liabilities" min="0" placeholder="PKR" step="any" type="number" value="0"/>
+<span class="small-text">وہ قرض جن کی ادائیگی اگلے 12 مہینوں میں متوقع ہے اور زکوٰۃ کی تاریخ پر واجب الادا ہیں۔</span>
+</div>
+<button onclick="calculateZakat()">زکوٰۃ کا حساب لگائیں</button>
+</div>
+<div class="results-column">
+<div class="section">
+<h2>4. نتیجہ</h2>
+<div id="calculationResults">
+<p>براہ کرم بائیں جانب اثاثوں اور واجبات کی تفصیلات درج کریں اور 'حساب لگائیں' بٹن دبائیں۔</p>
+</div>
+<div class="hidden" id="finalZakatAmount"></div>
+<button class="hidden" disabled="" id="saveRecordBtn" onclick="saveRecord()">ریکارڈ محفوظ کریں</button>
+</div>
+<div class="section">
+<h2>5. گزشتہ ریکارڈز</h2>
+<div id="historyTableContainer">
+<p>کوئی ریکارڈ موجود نہیں۔</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
         const TOLA_IN_GRAMS = 11.664;
         const GOLD_NISAB_GRAMS = 87.48;
         const SILVER_NISAB_TOLAS = 52.5;
@@ -854,6 +838,5 @@ style.innerHTML = `
 document.head.appendChild(style);
 
     </script>
-
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

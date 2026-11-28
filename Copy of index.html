@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>زکوٰۃ کیلکولیٹر اور ٹریکر</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زکوٰۃ کیلکولیٹر اور ٹریکر</title>
+<style>
         body {
             font-family: 'Noto Nastaliq Urdu', 'Arial', sans-serif;
             direction: rtl;
@@ -175,73 +176,59 @@
             }
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-
-    <div class="container">
-        <h1>زکوٰۃ کیلکولیٹر اور ٹریکر</h1>
-
-        <div id="reminderAlert" class="alert alert-warning hidden"></div>
-
-        <div class="form-section">
-            <h2>قیمتیں مقرر کریں (فی تولہ پاکستانی روپے میں)</h2>
-            <label for="goldPrice">سونے کی قیمت (فی تولہ):</label>
-            <input type="number" id="goldPrice" placeholder="مثلاً 240000" value="240000" min="0">
-
-            <label for="silverPrice">چاندی کی قیمت (فی تولہ):</label>
-            <input type="number" id="silverPrice" placeholder="مثلاً 2800" value="2800" min="0">
-            <button onclick="updatePrices()">قیمتیں اپ ڈیٹ کریں</button>
-        </div>
-
-        <div class="form-section">
-            <h2>اثاثوں کی تفصیلات درج کریں</h2>
-
-            <label for="goldAmount">سونا:</label>
-            <div class="input-group">
-                <input type="number" id="goldAmount" placeholder="مقدار" min="0" step="any">
-                <select id="goldUnit">
-                    <option value="grams">گرام</option>
-                    <option value="tolas" selected>تولہ</option>
-                </select>
-            </div>
-
-            <label for="silverAmount">چاندی:</label>
-            <div class="input-group">
-                <input type="number" id="silverAmount" placeholder="مقدار" min="0" step="any">
-                <select id="silverUnit">
-                    <option value="grams">گرام</option>
-                    <option value="tolas" selected>تولہ</option>
-                </select>
-            </div>
-
-            <label for="cashAmount">نقد رقم (بینک، ہاتھ میں):</label>
-            <input type="number" id="cashAmount" placeholder="پاکستانی روپے" min="0" step="any">
-
-            <label for="businessAssets">تجارتی سامان کی مالیت:</label>
-            <input type="number" id="businessAssets" placeholder="پاکستانی روپے" min="0" step="any">
-
-            <label for="liabilities">واجب الادا قرض/اخراجات (زکوٰۃ سے کٹوتی کے لیے):</label>
-            <input type="number" id="liabilities" placeholder="پاکستانی روپے" min="0" step="any" value="0">
-
-            <button onclick="calculateZakat()">زکوٰۃ کا حساب لگائیں</button>
-        </div>
-
-        <div class="results-section">
-            <h2>نتیجہ</h2>
-            <div id="nisabInfo"></div>
-            <div id="zakatResult">براہ کرم اثاثوں کی تفصیلات درج کریں اور حساب لگائیں۔</div>
-            <button id="saveRecordBtn" class="hidden" onclick="saveRecord()">ریکارڈ محفوظ کریں</button>
-        </div>
-
-        <div class="history-section">
-            <h2>گزشتہ ریکارڈز</h2>
-            <div id="historyTableContainer">
-                <p>کوئی ریکارڈ موجود نہیں۔</p>
-            </div>
-        </div>
-    </div>
-
-    <script>
+<div class="container">
+<h1>زکوٰۃ کیلکولیٹر اور ٹریکر</h1>
+<div class="alert alert-warning hidden" id="reminderAlert"></div>
+<div class="form-section">
+<h2>قیمتیں مقرر کریں (فی تولہ پاکستانی روپے میں)</h2>
+<label for="goldPrice">سونے کی قیمت (فی تولہ):</label>
+<input id="goldPrice" min="0" placeholder="مثلاً 240000" type="number" value="240000"/>
+<label for="silverPrice">چاندی کی قیمت (فی تولہ):</label>
+<input id="silverPrice" min="0" placeholder="مثلاً 2800" type="number" value="2800"/>
+<button onclick="updatePrices()">قیمتیں اپ ڈیٹ کریں</button>
+</div>
+<div class="form-section">
+<h2>اثاثوں کی تفصیلات درج کریں</h2>
+<label for="goldAmount">سونا:</label>
+<div class="input-group">
+<input id="goldAmount" min="0" placeholder="مقدار" step="any" type="number"/>
+<select id="goldUnit">
+<option value="grams">گرام</option>
+<option selected="" value="tolas">تولہ</option>
+</select>
+</div>
+<label for="silverAmount">چاندی:</label>
+<div class="input-group">
+<input id="silverAmount" min="0" placeholder="مقدار" step="any" type="number"/>
+<select id="silverUnit">
+<option value="grams">گرام</option>
+<option selected="" value="tolas">تولہ</option>
+</select>
+</div>
+<label for="cashAmount">نقد رقم (بینک، ہاتھ میں):</label>
+<input id="cashAmount" min="0" placeholder="پاکستانی روپے" step="any" type="number"/>
+<label for="businessAssets">تجارتی سامان کی مالیت:</label>
+<input id="businessAssets" min="0" placeholder="پاکستانی روپے" step="any" type="number"/>
+<label for="liabilities">واجب الادا قرض/اخراجات (زکوٰۃ سے کٹوتی کے لیے):</label>
+<input id="liabilities" min="0" placeholder="پاکستانی روپے" step="any" type="number" value="0"/>
+<button onclick="calculateZakat()">زکوٰۃ کا حساب لگائیں</button>
+</div>
+<div class="results-section">
+<h2>نتیجہ</h2>
+<div id="nisabInfo"></div>
+<div id="zakatResult">براہ کرم اثاثوں کی تفصیلات درج کریں اور حساب لگائیں۔</div>
+<button class="hidden" id="saveRecordBtn" onclick="saveRecord()">ریکارڈ محفوظ کریں</button>
+</div>
+<div class="history-section">
+<h2>گزشتہ ریکارڈز</h2>
+<div id="historyTableContainer">
+<p>کوئی ریکارڈ موجود نہیں۔</p>
+</div>
+</div>
+</div>
+<script>
         const TOLA_IN_GRAMS = 11.664;
         const GOLD_NISAB_GRAMS = 87.48;
         const SILVER_NISAB_TOLAS = 52.5;
@@ -599,6 +586,5 @@ style.innerHTML = `
 document.head.appendChild(style);
 
     </script>
-
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

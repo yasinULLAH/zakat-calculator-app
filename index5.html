@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zakat Calculator</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zakat Calculator</title>
+<style>
         body {
             font-family: sans-serif;
             line-height: 1.6;
@@ -102,79 +103,73 @@
             h2 { font-size: 1.2em; }
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <h1>Zakat Calculator</h1>
-
-        <div class="section" id="prices-section">
-            <h2>Current Market Prices (per Tola)</h2>
-            <label for="goldPrice">Gold Price:</label>
-            <input type="number" id="goldPrice" placeholder="Enter price per tola">
-            <label for="silverPrice">Silver Price:</label>
-            <input type="number" id="silverPrice" placeholder="Enter price per tola">
-            <button onclick="savePrices()">Save Prices</button>
-            <div id="priceAlertOutput" class="alert-output price" style="display: none;"></div>
-        </div>
-
-        <div class="section" id="holdings-section">
-            <h2>Your Holdings</h2>
-            <label for="goldTolas">Gold (Tolas):</label>
-            <input type="number" id="goldTolas" placeholder="Enter gold weight in tolas">
-            <label for="silverTolas">Silver (Tolas):</label>
-            <input type="number" id="silverTolas" placeholder="Enter silver weight in tolas">
-            <label for="cash">Cash (Amount):</label>
-            <input type="number" id="cash" placeholder="Enter cash amount">
-            <label for="businessGoods">Business Goods (Value):</label>
-            <input type="number" id="businessGoods" placeholder="Enter value of business goods">
-            <button onclick="calculateAndSave()">Calculate & Save Zakat</button>
-        </div>
-
-        <div class="section" id="calculation-output-section">
-            <h2>Zakat Calculation</h2>
-            <div class="output">
-                <p><strong>Gold Nisab Threshold:</strong> 7.5 Tolas</p>
-                <p><strong>Silver Nisab Threshold:</strong> 52.5 Tolas</p>
-                <p><strong>Silver Value Nisab Threshold:</strong> <span id="silverNisabValueOutput">0.00</span></p>
-                <hr>
-                <p><strong>Total Zakatable Wealth:</strong> <span id="totalWealthOutput">0.00</span></p>
-                <p><strong>Nisab Status:</strong> <span id="nisabStatusOutput">Not Calculated</span></p>
-                <p><strong>Zakat Due (2.5%):</strong> <span id="zakatDueOutput">0.00</span></p>
-            </div>
-             <div id="nisabAlertOutput" class="alert-output nisab" style="display: none;"></div>
-        </div>
-
-        <div class="section" id="alerts-section">
-            <h2>Alert Settings</h2>
-            <label for="priceChangeThreshold">Price Change Alert Threshold (%):</label>
-            <input type="number" id="priceChangeThreshold" placeholder="e.g., 10 for 10%">
-            <button onclick="saveAlertSettings()">Save Alert Settings</button>
-        </div>
-
-        <div class="section" id="history-section">
-            <h2>Calculation History</h2>
-            <button onclick="clearHistory()">Clear History</button>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Date</th>
-                        <th>Gold (Tola)</th>
-                        <th>Silver (Tola)</th>
-                        <th>Cash</th>
-                        <th>Business Goods</th>
-                        <th>Gold Price</th>
-                        <th>Silver Price</th>
-                        <th>Total Wealth</th>
-                        <th>Zakat Due</th>
-                    </tr>
-                </thead>
-                <tbody id="historyTableBody">
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <script>
+<div class="container">
+<h1>Zakat Calculator</h1>
+<div class="section" id="prices-section">
+<h2>Current Market Prices (per Tola)</h2>
+<label for="goldPrice">Gold Price:</label>
+<input id="goldPrice" placeholder="Enter price per tola" type="number"/>
+<label for="silverPrice">Silver Price:</label>
+<input id="silverPrice" placeholder="Enter price per tola" type="number"/>
+<button onclick="savePrices()">Save Prices</button>
+<div class="alert-output price" id="priceAlertOutput" style="display: none;"></div>
+</div>
+<div class="section" id="holdings-section">
+<h2>Your Holdings</h2>
+<label for="goldTolas">Gold (Tolas):</label>
+<input id="goldTolas" placeholder="Enter gold weight in tolas" type="number"/>
+<label for="silverTolas">Silver (Tolas):</label>
+<input id="silverTolas" placeholder="Enter silver weight in tolas" type="number"/>
+<label for="cash">Cash (Amount):</label>
+<input id="cash" placeholder="Enter cash amount" type="number"/>
+<label for="businessGoods">Business Goods (Value):</label>
+<input id="businessGoods" placeholder="Enter value of business goods" type="number"/>
+<button onclick="calculateAndSave()">Calculate &amp; Save Zakat</button>
+</div>
+<div class="section" id="calculation-output-section">
+<h2>Zakat Calculation</h2>
+<div class="output">
+<p><strong>Gold Nisab Threshold:</strong> 7.5 Tolas</p>
+<p><strong>Silver Nisab Threshold:</strong> 52.5 Tolas</p>
+<p><strong>Silver Value Nisab Threshold:</strong> <span id="silverNisabValueOutput">0.00</span></p>
+<hr/>
+<p><strong>Total Zakatable Wealth:</strong> <span id="totalWealthOutput">0.00</span></p>
+<p><strong>Nisab Status:</strong> <span id="nisabStatusOutput">Not Calculated</span></p>
+<p><strong>Zakat Due (2.5%):</strong> <span id="zakatDueOutput">0.00</span></p>
+</div>
+<div class="alert-output nisab" id="nisabAlertOutput" style="display: none;"></div>
+</div>
+<div class="section" id="alerts-section">
+<h2>Alert Settings</h2>
+<label for="priceChangeThreshold">Price Change Alert Threshold (%):</label>
+<input id="priceChangeThreshold" placeholder="e.g., 10 for 10%" type="number"/>
+<button onclick="saveAlertSettings()">Save Alert Settings</button>
+</div>
+<div class="section" id="history-section">
+<h2>Calculation History</h2>
+<button onclick="clearHistory()">Clear History</button>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Gold (Tola)</th>
+<th>Silver (Tola)</th>
+<th>Cash</th>
+<th>Business Goods</th>
+<th>Gold Price</th>
+<th>Silver Price</th>
+<th>Total Wealth</th>
+<th>Zakat Due</th>
+</tr>
+</thead>
+<tbody id="historyTableBody">
+</tbody>
+</table>
+</div>
+</div>
+<script>
         const DB_NAME = 'zakatCalculatorDB';
         const DB_VERSION = 1;
         const STORES = {
@@ -541,5 +536,5 @@
         };
 
     </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>زکوٰۃ کیلکولیٹر اور مینجمنٹ</title>
 <style>
     body { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', 'Scheherazade', serif; direction: rtl; background: #f8f9fa; color: #222; margin:0; }
@@ -26,94 +27,94 @@
     font-size: 1.1em !important;
 }
 </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
 <div class="container">
-    <h1>زکوٰۃ کیلکولیٹر و مینجمنٹ</h1>
-    <div class="result">
-        <h3>زکوٰۃ کی بنیادی منطق</h3>
-        <div class="small">
+<h1>زکوٰۃ کیلکولیٹر و مینجمنٹ</h1>
+<div class="result">
+<h3>زکوٰۃ کی بنیادی منطق</h3>
+<div class="small">
             اگر آپ کے پاس صرف سونا ہے اور وہ 7.5 تولہ یا اس سے زیادہ ہے، یا صرف چاندی ہے اور وہ 52.5 تولہ یا اس سے زیادہ ہے، یا آپ کے پاس سونا، چاندی، نقدی اور کاروباری مال میں سے کوئی بھی دو یا سب ملا کر 52.5 تولہ چاندی کی قیمت کے برابر یا زیادہ ہے تو آپ پر 2.5% زکوٰۃ فرض ہے۔ حساب کے لیے موجودہ چاندی کی قیمت استعمال کریں۔
         </div>
-    </div>
-    <div class="tab-btns">
-        <button id="tab-calc" class="active">زکوٰۃ کیلکولیٹر</button>
-        <button id="tab-payments">ادائیگی ریکارڈ</button>
-        <button id="tab-history">پرانا حساب</button>
-        <button id="tab-reports">رپورٹس</button>
-        <button id="tab-help">رہنمائی</button>
-        <button id="tab-backup">ڈیٹا بیک اپ / امپورٹ</button>
-    </div>
-    <form id="zakatForm">
-        <div id="tab-calc-content">
-            <h2>اپنا مال اور اثاثے درج کریں</h2>
-            <label>سال <input type="number" id="year" min="1" max="999999" required value=""></label>
-            <label>سونے کی مقدار (تولہ): <input type="number" id="gold" min="0" step="0.01"></label>
-            <label>چاندی کی مقدار (تولہ): <input type="number" id="silver" min="0" step="0.01"></label>
-            <label>نقدی اور بینک بیلنس (روپے): <input type="number" id="cash" min="0" step="1"></label>
-            <label>کاروباری مال (روپے): <input type="number" id="business" min="0" step="1"></label>
-            <label>سرمایہ کاری/شیئرز (روپے): <input type="number" id="invest" min="0" step="1"></label>
-            <label>وصولی رقم (دیے گئے قرضے وغیرہ) (روپے): <input type="number" id="receivable" min="0" step="1"></label>
-            <label>دیگر اثاثے (روپے): <input type="number" id="otherAsset" min="0" step="1"></label>
-            <label>قرضے/واجب الادا رقم (روپے): <input type="number" id="liability" min="0" step="1"></label>
-            <label>فی تولہ چاندی کی قیمت (روپے): <input type="number" id="silverPrice" min="1" step="1" required></label>
-            <label>فی تولہ سونے کی قیمت (روپے): <input type="number" id="goldPrice" min="1" step="1" required></label>
-            <label>نوٹ: <input type="text" id="note" maxlength="150"></label>
-            <button type="submit">حساب لگائیں</button>
-        </div>
-    </form>
-    <div id="calc-result" class="result hidden"></div>
-    <div id="tab-payments-content" class="hidden">
-        <h2>ادائیگی ریکارڈ</h2>
-        <form id="payForm">
-            <label>سال:
+</div>
+<div class="tab-btns">
+<button class="active" id="tab-calc">زکوٰۃ کیلکولیٹر</button>
+<button id="tab-payments">ادائیگی ریکارڈ</button>
+<button id="tab-history">پرانا حساب</button>
+<button id="tab-reports">رپورٹس</button>
+<button id="tab-help">رہنمائی</button>
+<button id="tab-backup">ڈیٹا بیک اپ / امپورٹ</button>
+</div>
+<form id="zakatForm">
+<div id="tab-calc-content">
+<h2>اپنا مال اور اثاثے درج کریں</h2>
+<label>سال <input id="year" max="999999" min="1" required="" type="number" value=""/></label>
+<label>سونے کی مقدار (تولہ): <input id="gold" min="0" step="0.01" type="number"/></label>
+<label>چاندی کی مقدار (تولہ): <input id="silver" min="0" step="0.01" type="number"/></label>
+<label>نقدی اور بینک بیلنس (روپے): <input id="cash" min="0" step="1" type="number"/></label>
+<label>کاروباری مال (روپے): <input id="business" min="0" step="1" type="number"/></label>
+<label>سرمایہ کاری/شیئرز (روپے): <input id="invest" min="0" step="1" type="number"/></label>
+<label>وصولی رقم (دیے گئے قرضے وغیرہ) (روپے): <input id="receivable" min="0" step="1" type="number"/></label>
+<label>دیگر اثاثے (روپے): <input id="otherAsset" min="0" step="1" type="number"/></label>
+<label>قرضے/واجب الادا رقم (روپے): <input id="liability" min="0" step="1" type="number"/></label>
+<label>فی تولہ چاندی کی قیمت (روپے): <input id="silverPrice" min="1" required="" step="1" type="number"/></label>
+<label>فی تولہ سونے کی قیمت (روپے): <input id="goldPrice" min="1" required="" step="1" type="number"/></label>
+<label>نوٹ: <input id="note" maxlength="150" type="text"/></label>
+<button type="submit">حساب لگائیں</button>
+</div>
+</form>
+<div class="result hidden" id="calc-result"></div>
+<div class="hidden" id="tab-payments-content">
+<h2>ادائیگی ریکارڈ</h2>
+<form id="payForm">
+<label>سال:
                 <select id="payYear"></select>
-            </label>
-            <label>رقم (روپے): <input type="number" id="payAmount" min="1" step="1" required></label>
-            <label>وصول کنندہ / ادارہ:<input type="text" id="payRecipient" maxlength="100" required></label>
-            <label>تاریخ: <input type="date" id="payDate" required></label>
-            <label>نوٹ: <input type="text" id="payNote" maxlength="120"></label>
-            <button type="submit">ادائیگی شامل کریں</button>
-        </form>
-        <div class="payments" id="paymentsList"></div>
-    </div>
-    <div id="tab-history-content" class="hidden">
-        <h2>پرانے سالوں کا حساب</h2>
-        <div class="history" id="historyList"></div>
-    </div>
-    <div id="tab-reports-content" class="hidden">
-        <h2>سالانہ رپورٹ</h2>
-        <div class="reports" id="reportsView"></div>
-    </div>
-    <div id="tab-help-content" class="hidden">
-        <h2>رہنمائی اور سوالات</h2>
-        <div class="help">
-            <b>زکوٰۃ کے مسائل:</b>
-            <ul>
-                <li>ہر صاحب نصاب مسلمان پر سال گزرنے پر 2.5% زکوٰۃ فرض ہے۔</li>
-                <li>نصاب: 52.5 تولہ چاندی یا 7.5 تولہ سونا یا اتنی مالیت کا مجموعی مال۔</li>
-                <li>مال میں سونا، چاندی، نقدی، کاروباری مال، سرمایہ کاری، وصولی رقم وغیرہ شامل ہیں۔</li>
-                <li>قرضے اور واجب الادا رقم کل اثاثے سے منہا کریں۔</li>
-                <li>ادائیگی سال میں ایک یا زیادہ قسطوں میں ہو سکتی ہے، لیکن مکمل رقم ادا کرنا لازم ہے۔</li>
-            </ul>
-            <b>استعمال کا طریقہ:</b>
-            <ul>
-                <li>اپنے تمام قابل زکوٰۃ اثاثے، واجبات اور قیمتیں درج کریں۔</li>
-                <li>حساب لگائیں، نصاب پورا ہونے پر زکوٰۃ واجب ہوگی۔</li>
-                <li>ادائیگی ریکارڈ میں زکوٰۃ کی ادائیگی درج کریں۔</li>
-                <li>رپورٹس اور تاریخ میں پچھلا حساب دیکھیں۔</li>
-            </ul>
-        </div>
-    </div>
-    <div id="tab-backup-content" class="hidden">
-        <h2>ڈیٹا ایکسپورٹ / امپورٹ</h2>
-        <div>
-            <button id="exportBtn">ڈیٹا ایکسپورٹ کریں</button>
-            <input type="file" id="importFile" accept=".json">
-            <button id="importBtn">ڈیٹا امپورٹ کریں</button>
-            <div class="small note">ایکسپورٹ سے تمام ریکارڈز ایک .json فائل میں محفوظ ہوں گے۔ امپورٹ کرنے سے پرانا ڈیٹا اووررائٹ ہو جائے گا۔</div>
-        </div>
-    </div>
+</label>
+<label>رقم (روپے): <input id="payAmount" min="1" required="" step="1" type="number"/></label>
+<label>وصول کنندہ / ادارہ:<input id="payRecipient" maxlength="100" required="" type="text"/></label>
+<label>تاریخ: <input id="payDate" required="" type="date"/></label>
+<label>نوٹ: <input id="payNote" maxlength="120" type="text"/></label>
+<button type="submit">ادائیگی شامل کریں</button>
+</form>
+<div class="payments" id="paymentsList"></div>
+</div>
+<div class="hidden" id="tab-history-content">
+<h2>پرانے سالوں کا حساب</h2>
+<div class="history" id="historyList"></div>
+</div>
+<div class="hidden" id="tab-reports-content">
+<h2>سالانہ رپورٹ</h2>
+<div class="reports" id="reportsView"></div>
+</div>
+<div class="hidden" id="tab-help-content">
+<h2>رہنمائی اور سوالات</h2>
+<div class="help">
+<b>زکوٰۃ کے مسائل:</b>
+<ul>
+<li>ہر صاحب نصاب مسلمان پر سال گزرنے پر 2.5% زکوٰۃ فرض ہے۔</li>
+<li>نصاب: 52.5 تولہ چاندی یا 7.5 تولہ سونا یا اتنی مالیت کا مجموعی مال۔</li>
+<li>مال میں سونا، چاندی، نقدی، کاروباری مال، سرمایہ کاری، وصولی رقم وغیرہ شامل ہیں۔</li>
+<li>قرضے اور واجب الادا رقم کل اثاثے سے منہا کریں۔</li>
+<li>ادائیگی سال میں ایک یا زیادہ قسطوں میں ہو سکتی ہے، لیکن مکمل رقم ادا کرنا لازم ہے۔</li>
+</ul>
+<b>استعمال کا طریقہ:</b>
+<ul>
+<li>اپنے تمام قابل زکوٰۃ اثاثے، واجبات اور قیمتیں درج کریں۔</li>
+<li>حساب لگائیں، نصاب پورا ہونے پر زکوٰۃ واجب ہوگی۔</li>
+<li>ادائیگی ریکارڈ میں زکوٰۃ کی ادائیگی درج کریں۔</li>
+<li>رپورٹس اور تاریخ میں پچھلا حساب دیکھیں۔</li>
+</ul>
+</div>
+</div>
+<div class="hidden" id="tab-backup-content">
+<h2>ڈیٹا ایکسپورٹ / امپورٹ</h2>
+<div>
+<button id="exportBtn">ڈیٹا ایکسپورٹ کریں</button>
+<input accept=".json" id="importFile" type="file"/>
+<button id="importBtn">ڈیٹا امپورٹ کریں</button>
+<div class="small note">ایکسپورٹ سے تمام ریکارڈز ایک .json فائل میں محفوظ ہوں گے۔ امپورٹ کرنے سے پرانا ڈیٹا اووررائٹ ہو جائے گا۔</div>
+</div>
+</div>
 </div>
 <script>
 // IndexedDB setup
@@ -660,5 +661,5 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

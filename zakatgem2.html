@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>زکوٰۃ کیلکولیٹر اور مینیجمنٹ ایپ</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زکوٰۃ کیلکولیٹر اور مینیجمنٹ ایپ</title>
+<style>
         :root {
             --primary-color: #006400; /* Dark Green */
             --secondary-color: #f4f4f4;
@@ -361,289 +362,265 @@
              }
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-
-    <div class="container">
-        <header>
-            <h1>زکوٰۃ کیلکولیٹر اور مینیجمنٹ ایپ</h1>
-        </header>
-
-         <div class="zakat-rules">
-            <h2>زکوٰۃ کا حساب لگانے کا طریقہ</h2>
-            <ul>
-                 <li><strong>نصاب کا تعین:</strong>
-                    <ul>
-                        <li>اگر آپ کے پاس <strong>صرف سونا</strong> ہے اور وہ <strong>7.5 تولے</strong> (87.48 گرام) یا اس سے زیادہ ہے، تو آپ صاحبِ نصاب ہیں۔</li>
-                        <li>اگر آپ کے پاس <strong>صرف چاندی</strong> ہے اور وہ <strong>52.5 تولے</strong> (612.36 گرام) یا اس سے زیادہ ہے، تو آپ صاحبِ نصاب ہیں۔</li>
-                         <li>اگر آپ کے پاس <strong>ملا جلا مال</strong> (سونا، چاندی، نقد رقم، مالِ تجارت، وصول طلب قرضے میں سے کوئی دو یا زیادہ اشیاء) ہے، تو نصاب کا تعین <strong>52.5 تولے چاندی کی موجودہ قیمت</strong> سے کیا جائے گا۔ اگر آپ کے تمام قابلِ زکوٰۃ اثاثوں کی مجموعی مالیت 52.5 تولے چاندی کی قیمت کے برابر یا اس سے زیادہ ہے، تو آپ صاحبِ نصاب ہیں۔ (یہ سب سے عام صورتحال ہے)۔</li>
-                    </ul>
-                </li>
-                <li><strong>قابلِ زکوٰۃ اثاثے:</strong> سونا، چاندی، نقد رقم (کیش، بینک بیلنس، پرائز بانڈ وغیرہ)، مالِ تجارت (فروخت کی نیت سے خریدا گیا سامان)، قابلِ فروخت شیئرز، وصول طلب قرضے (جن کی واپسی کی امید ہو)۔</li>
-                 <li><strong>واجب الادا قرضے:</strong> زکوٰۃ کا حساب کرتے وقت، آپ اپنے کل قابلِ زکوٰۃ اثاثوں میں سے اپنی فوری واجب الادا ذمہ داریاں اور قرضے (جو زکوٰۃ کا سال مکمل ہونے پر ادا کرنے ہیں) منہا کر سکتے ہیں۔</li>
-                <li><strong>زکوٰۃ کی شرح:</strong> اگر آپ صاحبِ نصاب ہیں اور آپ کے قابلِ زکوٰۃ اثاثوں پر ایک قمری سال (حول) گزر چکا ہے، تو آپ کو اپنے <strong>کل قابلِ زکوٰۃ اثاثوں میں سے واجب الادا قرضے منہا کرنے کے بعد بچنے والی رقم</strong> کا <strong>2.5 فیصد</strong> بطور زکوٰۃ ادا کرنا ہوگا۔ اگر قرضے منہا کرنے کے بعد کچھ نہیں بچتا یا منفی میں چلا جاتا ہے تو زکوٰۃ واجب نہیں ہوگی (اگرچہ نصاب پورا ہو)۔</li>
-                 <li><strong>سال کا پورا ہونا (حول):</strong> زکوٰۃ اس مال پر واجب ہوتی ہے جو نصاب تک پہنچ جائے اور اس پر ایک پورا قمری سال (تقریباً 354 دن) گزر جائے۔ جس تاریخ کو آپ پہلی بار صاحبِ نصاب بنے تھے، وہی آپ کی زکوٰۃ کی سالانہ تاریخ (Zakat Anniversary) ہے۔ ہر سال اسی قمری تاریخ کو اپنے مال کا حساب کر کے زکوٰۃ ادا کرنی چاہیے۔</li>
-             </ul>
-        </div>
-
-
-        <nav>
-            <ul>
-                <li><button id="tab-calc" onclick="showTab('calculator')">کیلکولیٹر</button></li>
-                <li><button id="tab-hist" onclick="showTab('history')">حساب کتاب کی تاریخ</button></li>
-                <li><button id="tab-pay" onclick="showTab('payments')">ادائیگیوں کا ریکارڈ</button></li>
-                <li><button id="tab-rep" onclick="showTab('reports')">رپورٹس</button></li>
-                <li><button id="tab-set" onclick="showTab('setting')">سیٹنگز</button></li>
-                <li><button id="tab-help" onclick="showTab('help')">مدد</button></li>
-            </ul>
-        </nav>
-
-        <div id="calculator" class="tab-content">
-            <h2>زکوٰۃ کیلکولیٹر</h2>
-            <div id="reminder-message" class="info-area warning" style="display:none; margin-bottom: 15px;"></div>
-             <div class="info-area" id="calc-info-prices" style="margin-bottom: 15px; background-color: #fff3cd; border-color: #ffeeba;">
+<div class="container">
+<header>
+<h1>زکوٰۃ کیلکولیٹر اور مینیجمنٹ ایپ</h1>
+</header>
+<div class="zakat-rules">
+<h2>زکوٰۃ کا حساب لگانے کا طریقہ</h2>
+<ul>
+<li><strong>نصاب کا تعین:</strong>
+<ul>
+<li>اگر آپ کے پاس <strong>صرف سونا</strong> ہے اور وہ <strong>7.5 تولے</strong> (87.48 گرام) یا اس سے زیادہ ہے، تو آپ صاحبِ نصاب ہیں۔</li>
+<li>اگر آپ کے پاس <strong>صرف چاندی</strong> ہے اور وہ <strong>52.5 تولے</strong> (612.36 گرام) یا اس سے زیادہ ہے، تو آپ صاحبِ نصاب ہیں۔</li>
+<li>اگر آپ کے پاس <strong>ملا جلا مال</strong> (سونا، چاندی، نقد رقم، مالِ تجارت، وصول طلب قرضے میں سے کوئی دو یا زیادہ اشیاء) ہے، تو نصاب کا تعین <strong>52.5 تولے چاندی کی موجودہ قیمت</strong> سے کیا جائے گا۔ اگر آپ کے تمام قابلِ زکوٰۃ اثاثوں کی مجموعی مالیت 52.5 تولے چاندی کی قیمت کے برابر یا اس سے زیادہ ہے، تو آپ صاحبِ نصاب ہیں۔ (یہ سب سے عام صورتحال ہے)۔</li>
+</ul>
+</li>
+<li><strong>قابلِ زکوٰۃ اثاثے:</strong> سونا، چاندی، نقد رقم (کیش، بینک بیلنس، پرائز بانڈ وغیرہ)، مالِ تجارت (فروخت کی نیت سے خریدا گیا سامان)، قابلِ فروخت شیئرز، وصول طلب قرضے (جن کی واپسی کی امید ہو)۔</li>
+<li><strong>واجب الادا قرضے:</strong> زکوٰۃ کا حساب کرتے وقت، آپ اپنے کل قابلِ زکوٰۃ اثاثوں میں سے اپنی فوری واجب الادا ذمہ داریاں اور قرضے (جو زکوٰۃ کا سال مکمل ہونے پر ادا کرنے ہیں) منہا کر سکتے ہیں۔</li>
+<li><strong>زکوٰۃ کی شرح:</strong> اگر آپ صاحبِ نصاب ہیں اور آپ کے قابلِ زکوٰۃ اثاثوں پر ایک قمری سال (حول) گزر چکا ہے، تو آپ کو اپنے <strong>کل قابلِ زکوٰۃ اثاثوں میں سے واجب الادا قرضے منہا کرنے کے بعد بچنے والی رقم</strong> کا <strong>2.5 فیصد</strong> بطور زکوٰۃ ادا کرنا ہوگا۔ اگر قرضے منہا کرنے کے بعد کچھ نہیں بچتا یا منفی میں چلا جاتا ہے تو زکوٰۃ واجب نہیں ہوگی (اگرچہ نصاب پورا ہو)۔</li>
+<li><strong>سال کا پورا ہونا (حول):</strong> زکوٰۃ اس مال پر واجب ہوتی ہے جو نصاب تک پہنچ جائے اور اس پر ایک پورا قمری سال (تقریباً 354 دن) گزر جائے۔ جس تاریخ کو آپ پہلی بار صاحبِ نصاب بنے تھے، وہی آپ کی زکوٰۃ کی سالانہ تاریخ (Zakat Anniversary) ہے۔ ہر سال اسی قمری تاریخ کو اپنے مال کا حساب کر کے زکوٰۃ ادا کرنی چاہیے۔</li>
+</ul>
+</div>
+<nav>
+<ul>
+<li><button id="tab-calc" onclick="showTab('calculator')">کیلکولیٹر</button></li>
+<li><button id="tab-hist" onclick="showTab('history')">حساب کتاب کی تاریخ</button></li>
+<li><button id="tab-pay" onclick="showTab('payments')">ادائیگیوں کا ریکارڈ</button></li>
+<li><button id="tab-rep" onclick="showTab('reports')">رپورٹس</button></li>
+<li><button id="tab-set" onclick="showTab('setting')">سیٹنگز</button></li>
+<li><button id="tab-help" onclick="showTab('help')">مدد</button></li>
+</ul>
+</nav>
+<div class="tab-content" id="calculator">
+<h2>زکوٰۃ کیلکولیٹر</h2>
+<div class="info-area warning" id="reminder-message" style="display:none; margin-bottom: 15px;"></div>
+<div class="info-area" id="calc-info-prices" style="margin-bottom: 15px; background-color: #fff3cd; border-color: #ffeeba;">
                  براہ کرم پہلے 'سیٹنگز' میں سونے اور چاندی کی موجودہ قیمتیں فی تولہ درج کریں۔
             </div>
-            <form id="zakat-form">
-                 <div class="form-group">
-                     <label for="year">سال (جس سال کا حساب کر رہے ہیں):</label>
-                     <input type="number" id="year" name="year" required>
-                 </div>
-                <div class="form-group">
-                    <label for="gold">سونا (تولے میں):</label>
-                    <input type="number" id="gold" name="gold" step="any" value="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="silver">چاندی (تولے میں):</label>
-                    <input type="number" id="silver" name="silver" step="any" value="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="cash">نقد رقم / بینک بیلنس:</label>
-                    <input type="number" id="cash" name="cash" step="any" value="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="business-goods">مالِ تجارت اور قابلِ فروخت سرمایہ کاری:</label>
-                    <input type="number" id="business-goods" name="business-goods" step="any" value="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="receivables">وصول طلب قرضے (دوسروں سے لینے ہیں، واپسی کی امید ہو):</label>
-                    <input type="number" id="receivables" name="receivables" step="any" value="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="liabilities">فوری واجب الادا قرضے / ذمہ داریاں (منہا کرنے کے لیے):</label>
-                    <input type="number" id="liabilities" name="liabilities" step="any" value="0" required>
-                </div>
-                <button type="submit">حساب لگائیں</button>
-                <button type="button" onclick="saveCalculation()" id="save-calc-btn" style="display: none; margin-right: 10px;">حساب محفوظ کریں</button>
-            </form>
-            <div id="zakat-result" class="result-area" style="display:none;">
-                <h3>نتیجہ برائے سال <span id="result-year"></span>:</h3>
-                <p id="result-details"></p>
-                <p id="zakat-due-message"></p>
-            </div>
-             <div id="calc-error" class="error-message" style="display:none;"></div>
-             <div id="calc-success" class="success-message" style="display:none;"></div>
-        </div>
-
-        <div id="history" class="tab-content">
-            <h2>حساب کتاب کی تاریخ</h2>
-            <div id="history-list">
-                <p>کوئی حسابی ریکارڈ موجود نہیں ہے۔</p>
-            </div>
-        </div>
-
-        <div id="payments" class="tab-content">
-            <h2>ادائیگیوں کا ریکارڈ</h2>
-             <div id="payment-reminder" class="info-area warning" style="display:none; margin-bottom: 15px;"></div>
-            <h3>نئی ادائیگی شامل کریں</h3>
-            <form id="payment-form">
-                <div class="form-group">
-                     <label for="payment-year">سال (جس سال کی زکوٰۃ ہے):</label>
-                     <input type="number" id="payment-year" required>
-                 </div>
-                <div class="form-group">
-                    <label for="payment-amount">رقم:</label>
-                    <input type="number" id="payment-amount" step="any" required>
-                </div>
-                <div class="form-group">
-                    <label for="payment-date">تاریخ:</label>
-                    <input type="date" id="payment-date" required>
-                </div>
-                <div class="form-group">
-                    <label for="payment-recipient">وصول کنندہ:</label>
-                    <input type="text" id="payment-recipient">
-                </div>
-                 <div class="form-group">
-                    <label for="payment-category">کیٹیگری:</label>
-                    <input type="text" id="payment-category">
-                </div>
-                <div class="form-group">
-                    <label for="payment-notes">نوٹس:</label>
-                    <textarea id="payment-notes"></textarea>
-                </div>
-                <button type="submit">ادائیگی محفوظ کریں</button>
-            </form>
-            <div id="payment-success" class="success-message" style="display:none;"></div>
-             <div id="payment-error" class="error-message" style="display:none;"></div>
-
-            <h3 style="margin-top: 30px;">ادائیگیوں کی تفصیل</h3>
-             <div class="form-group">
-                <label for="payment-history-year-filter">سال کے لحاظ سے فلٹر کریں:</label>
-                <select id="payment-history-year-filter" onchange="renderPaymentHistory()">
-                    <option value="">تمام سال</option>
-                    </select>
-            </div>
-            <div id="payment-history-list">
-                <table>
-                    <thead>
-                        <tr>
-                             <th>سال</th>
-                            <th>تاریخ</th>
-                            <th>رقم</th>
-                            <th>وصول کنندہ</th>
-                             <th>کیٹیگری</th>
-                            <th>نوٹس</th>
-                             <th>عمل</th>
-                        </tr>
-                    </thead>
-                    <tbody id="payment-history-table-body">
-                        <tr><td colspan="7">کوئی ادائیگی ریکارڈ موجود نہیں ہے۔</td></tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-         <div id="reports" class="tab-content">
-            <h2>رپورٹس اور ڈیٹا</h2>
-            <h3>خلاصہ رپورٹ</h3>
-            <div class="form-group">
-                <label for="report-year-filter">سال منتخب کریں:</label>
-                <select id="report-year-filter" onchange="generateReport()">
-                    <option value="">سال منتخب کریں</option>
-                    </select>
-            </div>
-             <div id="report-area" class="report-area" style="display:none;">
-                 <h4 id="report-year-heading"></h4>
-                <table id="report-summary-table">
-                     <tbody>
-                        <tr><td>کل اثاثے (بشمول سونا/چاندی کی قیمت):</td><td id="report-total-assets"></td></tr>
-                        <tr><td>واجب الادا قرضے:</td><td id="report-liabilities"></td></tr>
-                        <tr><td>قابلِ زکوٰۃ اثاثے (قرض منہا کرنے کے بعد):</td><td id="report-zakatable-assets"></td></tr>
-                         <tr><td>نصاب (چاندی کی قیمت):</td><td id="report-nisab-value"></td></tr>
-                         <tr><td>نصاب پورا ہوا؟:</td><td id="report-nisab-status"></td></tr>
-                        <tr><td>زکوٰۃ واجب ہے؟:</td><td id="report-zakat-status"></td></tr>
-                        <tr><td>واجب الادا زکوٰۃ (2.5%):</td><td id="report-zakat-due"></td></tr>
-                        <tr><td>ادا شدہ زکوٰۃ (اس سال):</td><td id="report-zakat-paid"></td></tr>
-                        <tr><td>بقیہ زکوٰۃ (اس سال):</td><td id="report-zakat-remaining"></td></tr>
-                    </tbody>
-                </table>
-                 <h4>اس سال کی ادائیگیاں:</h4>
-                 <table id="report-payments-table">
-                     <thead>
-                         <tr>
-                            <th>تاریخ</th>
-                            <th>رقم</th>
-                            <th>وصول کنندہ</th>
-                            <th>کیٹیگری</th>
-                            <th>نوٹس</th>
-                        </tr>
-                     </thead>
-                     <tbody id="report-payments-body">
-                         <tr><td colspan="5">اس سال کوئی ادائیگی نہیں ہوئی۔</td></tr>
-                     </tbody>
-                 </table>
-            </div>
-             <div id="report-error" class="error-message" style="display:none;"></div>
-
-            <h3 style="margin-top: 30px;">ڈیٹا ایکسپورٹ / امپورٹ</h3>
-            <div class="form-group">
-                <button onclick="exportData()">ڈیٹا ایکسپورٹ کریں (JSON)</button>
-                <a id="download-link" style="display:none;"></a>
-            </div>
-            <div class="form-group">
-                 <label for="import-file">ڈیٹا امپورٹ کریں (JSON فائل):</label>
-                 <input type="file" id="import-file" accept=".json" style="padding: 5px;">
-                <button onclick="importData()" style="margin-top: 10px;">فائل امپورٹ کریں</button>
-            </div>
-            <div id="import-status" style="margin-top: 10px;"></div>
-        </div>
-
-
-        <div id="settings" class="tab-content">
-            <h2>سیٹنگز</h2>
-             <p>یہاں سونے اور چاندی کی موجودہ قیمتیں فی تولہ درج کریں۔ یہ قیمتیں زکوٰۃ کے حساب کتاب کے لیے استعمال ہوں گی۔</p>
-            <form id="settings-form">
-                <div class="form-group">
-                    <label for="gold-price">سونے کی قیمت (فی تولہ):</label>
-                    <input type="number" id="gold-price" step="any" required>
-                </div>
-                <div class="form-group">
-                    <label for="silver-price">چاندی کی قیمت (فی تولہ):</label>
-                    <input type="number" id="silver-price" step="any" required>
-                </div>
-                 <div class="form-group">
-                    <label for="zakat-due-date-pref">ترجیحی زکوٰۃ کی تاریخ (اختیاری، مثلاً 1 رمضان، 15 شعبان):</label>
-                    <input type="text" id="zakat-due-date-pref" placeholder="مثلاً 1 رمضان">
-                    <small>یہ صرف یاد دہانی کے لیے ہے۔ اصل حساب آپ کی زکوٰۃ کی سالگرہ پر منحصر ہے۔</small>
-                 </div>
-                <button type="submit">سیٹنگز محفوظ کریں</button>
-            </form>
-            <div id="settings-success" class="success-message" style="display:none;"></div>
-            <div id="settings-error" class="error-message" style="display:none;"></div>
-        </div>
-
-        <div id="help" class="tab-content">
-            <h2>مدد اور رہنمائی</h2>
-
-            <div class="help-section">
-                <h3>بنیادی اسلامی رہنمائی</h3>
-                <p>زکوٰۃ اسلام کے پانچ بنیادی ارکان میں سے ایک ہے۔ یہ صاحبِ نصاب مسلمان پر فرض ہے کہ وہ اپنے مال کا ایک مخصوص حصہ (عموماً 2.5 فیصد) اللہ کی راہ میں خرچ کرے۔ زکوٰۃ کا مقصد معاشرے سے غربت کا خاتمہ، مال کی پاکیزگی اور اللہ کی خوشنودی حاصل کرنا ہے۔</p>
-                 <p><strong>نصاب:</strong> وہ کم از کم مالیت ہے جس پر زکوٰۃ فرض ہوتی ہے۔</p>
-                 <ul>
-                     <li><strong>سونا:</strong> اگر کسی کے پاس صرف سونا ہو تو نصاب 7.5 تولہ (تقریباً 87.48 گرام) ہے۔</li>
-                    <li><strong>چاندی:</strong> اگر کسی کے پاس صرف چاندی ہو تو نصاب 52.5 تولہ (تقریباً 612.36 گرام) ہے۔</li>
-                     <li><strong>مخلوط اثاثے:</strong> اگر سونا، چاندی، نقدی، مالِ تجارت وغیرہ ملا جلا ہو تو نصاب کا تعین 52.5 تولہ چاندی کی قیمت سے کیا جاتا ہے۔ اگر کل قابلِ زکوٰۃ مال کی قیمت اس حد سے زیادہ ہو تو زکوٰۃ فرض ہو گی۔</li>
-                 </ul>
-                 <p><strong>حول (سال کا گزرنا):</strong> زکوٰۃ اس مال پر فرض ہوتی ہے جو نصاب کے برابر یا اس سے زیادہ ہو اور اس پر ایک پورا قمری سال (تقریباً 354 دن) گزر جائے۔ جس تاریخ کو آپ پہلی بار صاحبِ نصاب بنے اور سال مکمل ہونے پر بھی صاحبِ نصاب رہے، وہ آپ کی زکوٰۃ کی سالانہ تاریخ (Zakat Anniversary) ہے۔ ہر سال اسی تاریخ کو اپنے اثاثوں کا حساب کر کے زکوٰۃ ادا کرنا ہوتی ہے۔</p>
-
-
-                 <h3>اکثر پوچھے جانے والے سوالات (FAQs)</h3>
-                <dl>
-                    <dt>سوال: کن چیزوں پر زکوٰۃ فرض ہے؟</dt>
-                    <dd>سونا، چاندی، نقد رقم (کیش، بینک بیلنس، پرائز بانڈ وغیرہ)، مالِ تجارت (فروخت کی نیت سے خریدا گیا سامان)، قابلِ فروخت شیئرز، وصول طلب قرضے (جو واپس ملنے کی امید ہو)۔</dd>
-
-                     <dt>سوال: کن چیزوں پر زکوٰۃ نہیں ہے؟</dt>
-                    <dd>ذاتی استعمال کی چیزیں جیسے رہائشی مکان، استعمال کی گاڑی، کپڑے، فرنیچر وغیرہ پر زکوٰۃ نہیں۔ اسی طرح فیکٹری کی مشینری، اوزار وغیرہ جو پیداوار کے لیے استعمال ہوں، ان پر بھی زکوٰۃ نہیں۔ تاہم، ان سے حاصل ہونے والی آمدنی اگر نصاب تک پہنچ جائے اور سال گزر جائے تو اس آمدنی پر زکوٰۃ ہو گی۔</dd>
-
-                    <dt>سوال: قرض کی صورت میں زکوٰۃ کا کیا حکم ہے؟</dt>
-                    <dd>اگر آپ نے کسی کو قرض دیا ہے اور اس کی واپسی کی امید ہے تو وہ رقم آپ کے قابلِ زکوٰۃ اثاثوں میں شمار ہو گی۔ اگر آپ نے کسی سے قرض لیا ہوا ہے اور وہ فوری واجب الادا ہے (مثلاً زکوٰۃ کی تاریخ پر ادا کرنا ہے)، تو زکوٰۃ کا حساب کرتے وقت اس قرض کی رقم اپنے کل اثاثوں سے منہا کر سکتے ہیں۔ طویل مدتی قرضوں (جیسے ہاؤسنگ لون کی مستقبل کی اقساط) کو عام طور پر منہا نہیں کیا جاتا، لیکن اس میں تفصیل ہے، لہٰذا عالم سے پوچھنا بہتر ہے۔</dd>
-
-                     <dt>سوال: کیا سال کے دوران مال کم زیادہ ہونے سے فرق پڑتا ہے؟</dt>
-                    <dd>زکوٰۃ کی فرضیت کے لیے سال کے شروع اور آخر میں نصاب کا مالک ہونا ضروری ہے۔ سال کے دوران مال کم ہو کر نصاب سے نیچے چلا جائے اور پھر سال ختم ہونے سے پہلے دوبارہ نصاب کے برابر یا زیادہ ہو جائے تو زکوٰۃ واجب رہے گی۔ زکوٰۃ کا حساب سال کے اختتام پر (آپ کی زکوٰۃ کی تاریخ پر) موجود کل قابلِ زکوٰۃ مالیت پر ہوتا ہے۔</dd>
-
-                     <dt>سوال: میں سونے اور چاندی کی قیمت کہاں سے حاصل کروں؟</dt>
-                     <dd>آپ مقامی صرافہ بازار یا معتبر آن لائن ذرائع سے سونے اور چاندی کی تازہ ترین قیمتیں معلوم کر سکتے ہیں اور انہیں 'سیٹنگز' ٹیب میں درج کر سکتے ہیں۔</dd>
-
-                    <dt>سوال: زکوٰۃ کی تاریخ کیسے یاد رکھوں؟</dt>
-                     <dd>جس دن آپ پہلی بار صاحبِ نصاب بنے تھے، اس دن کی قمری تاریخ نوٹ کر لیں۔ ہر سال اسی قمری تاریخ کو زکوٰۃ کا حساب کریں۔ آپ اپنی سہولت کے لیے 'سیٹنگز' میں اپنی ترجیحی تاریخ (مثلاً "1 رمضان") لکھ سکتے ہیں تاکہ ایپ آپ کو یاد دہانی کرا سکے۔ تاہم، یاد دہانی کا انحصار آپ کے آخری محفوظ کردہ حساب کی تاریخ پر ہوگا۔</p></dd>
-                 </dl>
-
-                 <h3>ایپ استعمال کرنے کی ہدایات</h3>
-                 <ol>
-                     <li><strong>سیٹنگز:</strong> سب سے پہلے 'سیTINGز' ٹیب میں جا کر سونے اور چاندی کی موجودہ قیمت فی تولہ درج کریں اور محفوظ کریں۔ آپ اختیاری طور پر اپنی زکوٰۃ کی ترجیحی تاریخ بھی درج کر سکتے ہیں۔</li>
-                    <li><strong>کیلکولیٹر:</strong> 'کیلکولیٹر' ٹیب میں مطلوبہ سال درج کریں، پھر اپنے تمام اثاثے (سونا، چاندی، نقد رقم، مالِ تجارت، وصول طلب قرضے) اور فوری واجب الادا قرضوں کی تفصیلات درج کریں۔ 'حساب لگائیں' بٹن دبائیں۔ ایپ نصاب اور واجب الادا زکوٰۃ کا حساب لگا کر نتیجہ دکھائے گی۔ آپ اس حساب کو 'حساب محفوظ کریں' بٹن دبا کر ریکارڈ میں شامل کر سکتے ہیں۔ حساب محفوظ کرنے سے آپ کی زکوٰۃ کی یاد دہانی بھی اپ ڈیٹ ہو جائے گی۔</li>
-                    <li><strong>حساب کتاب کی تاریخ:</strong> 'حساب کتاب کی تاریخ' ٹیب میں آپ کے محفوظ کردہ تمام سالانہ زکوٰۃ حسابات کی تفصیلات دیکھی جا سکتی ہیں۔</li>
-                    <li><strong>ادائیگیوں کا ریکارڈ:</strong> 'ادائیگیوں کا ریکارڈ' ٹیب میں آپ اپنی زکوٰۃ کی ادائیگیوں کو درج کر سکتے ہیں (رقم، تاریخ، وصول کنندہ، نوٹس وغیرہ)۔ یہاں آپ اپنی تمام پچھلی ادائیگیوں کی فہرست بھی دیکھ سکتے ہیں اور سال کے لحاظ سے فلٹر کر سکتے ہیں۔ اگر آپ کی پچھلے حساب کے مطابق زکوٰۃ باقی ہے تو یہاں یاد دہانی بھی نظر آئے گی۔</li>
-                    <li><strong>رپورٹس:</strong> 'رپورٹس' ٹیب میں کسی مخصوص سال کے لیے اپنے اثاثوں، واجب الادا زکوٰۃ اور ادا شدہ زکوٰۃ کا خلاصہ دیکھ سکتے ہیں۔ آپ یہاں سے اپنا تمام ڈیٹا (حسابات، ادائیگیاں، سیٹنگز) JSON فائل کی صورت میں ڈاؤن لوڈ (ایکسپورٹ) کر سکتے ہیں اور بعد میں اسی فائل سے ڈیٹا واپس اپ لوڈ (امپورٹ) بھی کر سکتے ہیں۔</li>
-                     <li><strong>مدد:</strong> اس ٹیب میں زکوٰۃ سے متعلق بنیادی معلومات اور ایپ کے استعمال کی ہدایات موجود ہیں۔</li>
-                 </ol>
-                  <p><strong>اہم نوٹ:</strong> یہ ایپ حساب کتاب میں مدد کے لیے بنائی گئی ہے۔ زکوٰۃ کے تفصیلی مسائل اور پیچیدہ صورتحال کے لیے مستند عالمِ دین سے رجوع کرنا ضروری ہے۔ ایپ میں درج تمام ڈیٹا آپ کے براؤزر میں مقامی طور پر محفوظ ہوتا ہے اور کسی سرور پر نہیں بھیجا جاتا۔ براؤزر کا ڈیٹا صاف کرنے سے یہ معلومات ضائع ہو سکتی ہیں، لہذا وقتاً فوقتاً ڈیٹا ایکسپورٹ کرتے رہیں۔</p>
-            </div>
-        </div>
-
-    </div>
-
-    <script>
+<form id="zakat-form">
+<div class="form-group">
+<label for="year">سال (جس سال کا حساب کر رہے ہیں):</label>
+<input id="year" name="year" required="" type="number"/>
+</div>
+<div class="form-group">
+<label for="gold">سونا (تولے میں):</label>
+<input id="gold" name="gold" required="" step="any" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="silver">چاندی (تولے میں):</label>
+<input id="silver" name="silver" required="" step="any" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="cash">نقد رقم / بینک بیلنس:</label>
+<input id="cash" name="cash" required="" step="any" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="business-goods">مالِ تجارت اور قابلِ فروخت سرمایہ کاری:</label>
+<input id="business-goods" name="business-goods" required="" step="any" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="receivables">وصول طلب قرضے (دوسروں سے لینے ہیں، واپسی کی امید ہو):</label>
+<input id="receivables" name="receivables" required="" step="any" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="liabilities">فوری واجب الادا قرضے / ذمہ داریاں (منہا کرنے کے لیے):</label>
+<input id="liabilities" name="liabilities" required="" step="any" type="number" value="0"/>
+</div>
+<button type="submit">حساب لگائیں</button>
+<button id="save-calc-btn" onclick="saveCalculation()" style="display: none; margin-right: 10px;" type="button">حساب محفوظ کریں</button>
+</form>
+<div class="result-area" id="zakat-result" style="display:none;">
+<h3>نتیجہ برائے سال <span id="result-year"></span>:</h3>
+<p id="result-details"></p>
+<p id="zakat-due-message"></p>
+</div>
+<div class="error-message" id="calc-error" style="display:none;"></div>
+<div class="success-message" id="calc-success" style="display:none;"></div>
+</div>
+<div class="tab-content" id="history">
+<h2>حساب کتاب کی تاریخ</h2>
+<div id="history-list">
+<p>کوئی حسابی ریکارڈ موجود نہیں ہے۔</p>
+</div>
+</div>
+<div class="tab-content" id="payments">
+<h2>ادائیگیوں کا ریکارڈ</h2>
+<div class="info-area warning" id="payment-reminder" style="display:none; margin-bottom: 15px;"></div>
+<h3>نئی ادائیگی شامل کریں</h3>
+<form id="payment-form">
+<div class="form-group">
+<label for="payment-year">سال (جس سال کی زکوٰۃ ہے):</label>
+<input id="payment-year" required="" type="number"/>
+</div>
+<div class="form-group">
+<label for="payment-amount">رقم:</label>
+<input id="payment-amount" required="" step="any" type="number"/>
+</div>
+<div class="form-group">
+<label for="payment-date">تاریخ:</label>
+<input id="payment-date" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="payment-recipient">وصول کنندہ:</label>
+<input id="payment-recipient" type="text"/>
+</div>
+<div class="form-group">
+<label for="payment-category">کیٹیگری:</label>
+<input id="payment-category" type="text"/>
+</div>
+<div class="form-group">
+<label for="payment-notes">نوٹس:</label>
+<textarea id="payment-notes"></textarea>
+</div>
+<button type="submit">ادائیگی محفوظ کریں</button>
+</form>
+<div class="success-message" id="payment-success" style="display:none;"></div>
+<div class="error-message" id="payment-error" style="display:none;"></div>
+<h3 style="margin-top: 30px;">ادائیگیوں کی تفصیل</h3>
+<div class="form-group">
+<label for="payment-history-year-filter">سال کے لحاظ سے فلٹر کریں:</label>
+<select id="payment-history-year-filter" onchange="renderPaymentHistory()">
+<option value="">تمام سال</option>
+</select>
+</div>
+<div id="payment-history-list">
+<table>
+<thead>
+<tr>
+<th>سال</th>
+<th>تاریخ</th>
+<th>رقم</th>
+<th>وصول کنندہ</th>
+<th>کیٹیگری</th>
+<th>نوٹس</th>
+<th>عمل</th>
+</tr>
+</thead>
+<tbody id="payment-history-table-body">
+<tr><td colspan="7">کوئی ادائیگی ریکارڈ موجود نہیں ہے۔</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="tab-content" id="reports">
+<h2>رپورٹس اور ڈیٹا</h2>
+<h3>خلاصہ رپورٹ</h3>
+<div class="form-group">
+<label for="report-year-filter">سال منتخب کریں:</label>
+<select id="report-year-filter" onchange="generateReport()">
+<option value="">سال منتخب کریں</option>
+</select>
+</div>
+<div class="report-area" id="report-area" style="display:none;">
+<h4 id="report-year-heading"></h4>
+<table id="report-summary-table">
+<tbody>
+<tr><td>کل اثاثے (بشمول سونا/چاندی کی قیمت):</td><td id="report-total-assets"></td></tr>
+<tr><td>واجب الادا قرضے:</td><td id="report-liabilities"></td></tr>
+<tr><td>قابلِ زکوٰۃ اثاثے (قرض منہا کرنے کے بعد):</td><td id="report-zakatable-assets"></td></tr>
+<tr><td>نصاب (چاندی کی قیمت):</td><td id="report-nisab-value"></td></tr>
+<tr><td>نصاب پورا ہوا؟:</td><td id="report-nisab-status"></td></tr>
+<tr><td>زکوٰۃ واجب ہے؟:</td><td id="report-zakat-status"></td></tr>
+<tr><td>واجب الادا زکوٰۃ (2.5%):</td><td id="report-zakat-due"></td></tr>
+<tr><td>ادا شدہ زکوٰۃ (اس سال):</td><td id="report-zakat-paid"></td></tr>
+<tr><td>بقیہ زکوٰۃ (اس سال):</td><td id="report-zakat-remaining"></td></tr>
+</tbody>
+</table>
+<h4>اس سال کی ادائیگیاں:</h4>
+<table id="report-payments-table">
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>رقم</th>
+<th>وصول کنندہ</th>
+<th>کیٹیگری</th>
+<th>نوٹس</th>
+</tr>
+</thead>
+<tbody id="report-payments-body">
+<tr><td colspan="5">اس سال کوئی ادائیگی نہیں ہوئی۔</td></tr>
+</tbody>
+</table>
+</div>
+<div class="error-message" id="report-error" style="display:none;"></div>
+<h3 style="margin-top: 30px;">ڈیٹا ایکسپورٹ / امپورٹ</h3>
+<div class="form-group">
+<button onclick="exportData()">ڈیٹا ایکسپورٹ کریں (JSON)</button>
+<a id="download-link" style="display:none;"></a>
+</div>
+<div class="form-group">
+<label for="import-file">ڈیٹا امپورٹ کریں (JSON فائل):</label>
+<input accept=".json" id="import-file" style="padding: 5px;" type="file"/>
+<button onclick="importData()" style="margin-top: 10px;">فائل امپورٹ کریں</button>
+</div>
+<div id="import-status" style="margin-top: 10px;"></div>
+</div>
+<div class="tab-content" id="settings">
+<h2>سیٹنگز</h2>
+<p>یہاں سونے اور چاندی کی موجودہ قیمتیں فی تولہ درج کریں۔ یہ قیمتیں زکوٰۃ کے حساب کتاب کے لیے استعمال ہوں گی۔</p>
+<form id="settings-form">
+<div class="form-group">
+<label for="gold-price">سونے کی قیمت (فی تولہ):</label>
+<input id="gold-price" required="" step="any" type="number"/>
+</div>
+<div class="form-group">
+<label for="silver-price">چاندی کی قیمت (فی تولہ):</label>
+<input id="silver-price" required="" step="any" type="number"/>
+</div>
+<div class="form-group">
+<label for="zakat-due-date-pref">ترجیحی زکوٰۃ کی تاریخ (اختیاری، مثلاً 1 رمضان، 15 شعبان):</label>
+<input id="zakat-due-date-pref" placeholder="مثلاً 1 رمضان" type="text"/>
+<small>یہ صرف یاد دہانی کے لیے ہے۔ اصل حساب آپ کی زکوٰۃ کی سالگرہ پر منحصر ہے۔</small>
+</div>
+<button type="submit">سیٹنگز محفوظ کریں</button>
+</form>
+<div class="success-message" id="settings-success" style="display:none;"></div>
+<div class="error-message" id="settings-error" style="display:none;"></div>
+</div>
+<div class="tab-content" id="help">
+<h2>مدد اور رہنمائی</h2>
+<div class="help-section">
+<h3>بنیادی اسلامی رہنمائی</h3>
+<p>زکوٰۃ اسلام کے پانچ بنیادی ارکان میں سے ایک ہے۔ یہ صاحبِ نصاب مسلمان پر فرض ہے کہ وہ اپنے مال کا ایک مخصوص حصہ (عموماً 2.5 فیصد) اللہ کی راہ میں خرچ کرے۔ زکوٰۃ کا مقصد معاشرے سے غربت کا خاتمہ، مال کی پاکیزگی اور اللہ کی خوشنودی حاصل کرنا ہے۔</p>
+<p><strong>نصاب:</strong> وہ کم از کم مالیت ہے جس پر زکوٰۃ فرض ہوتی ہے۔</p>
+<ul>
+<li><strong>سونا:</strong> اگر کسی کے پاس صرف سونا ہو تو نصاب 7.5 تولہ (تقریباً 87.48 گرام) ہے۔</li>
+<li><strong>چاندی:</strong> اگر کسی کے پاس صرف چاندی ہو تو نصاب 52.5 تولہ (تقریباً 612.36 گرام) ہے۔</li>
+<li><strong>مخلوط اثاثے:</strong> اگر سونا، چاندی، نقدی، مالِ تجارت وغیرہ ملا جلا ہو تو نصاب کا تعین 52.5 تولہ چاندی کی قیمت سے کیا جاتا ہے۔ اگر کل قابلِ زکوٰۃ مال کی قیمت اس حد سے زیادہ ہو تو زکوٰۃ فرض ہو گی۔</li>
+</ul>
+<p><strong>حول (سال کا گزرنا):</strong> زکوٰۃ اس مال پر فرض ہوتی ہے جو نصاب کے برابر یا اس سے زیادہ ہو اور اس پر ایک پورا قمری سال (تقریباً 354 دن) گزر جائے۔ جس تاریخ کو آپ پہلی بار صاحبِ نصاب بنے اور سال مکمل ہونے پر بھی صاحبِ نصاب رہے، وہ آپ کی زکوٰۃ کی سالانہ تاریخ (Zakat Anniversary) ہے۔ ہر سال اسی تاریخ کو اپنے اثاثوں کا حساب کر کے زکوٰۃ ادا کرنا ہوتی ہے۔</p>
+<h3>اکثر پوچھے جانے والے سوالات (FAQs)</h3>
+<dl>
+<dt>سوال: کن چیزوں پر زکوٰۃ فرض ہے؟</dt>
+<dd>سونا، چاندی، نقد رقم (کیش، بینک بیلنس، پرائز بانڈ وغیرہ)، مالِ تجارت (فروخت کی نیت سے خریدا گیا سامان)، قابلِ فروخت شیئرز، وصول طلب قرضے (جو واپس ملنے کی امید ہو)۔</dd>
+<dt>سوال: کن چیزوں پر زکوٰۃ نہیں ہے؟</dt>
+<dd>ذاتی استعمال کی چیزیں جیسے رہائشی مکان، استعمال کی گاڑی، کپڑے، فرنیچر وغیرہ پر زکوٰۃ نہیں۔ اسی طرح فیکٹری کی مشینری، اوزار وغیرہ جو پیداوار کے لیے استعمال ہوں، ان پر بھی زکوٰۃ نہیں۔ تاہم، ان سے حاصل ہونے والی آمدنی اگر نصاب تک پہنچ جائے اور سال گزر جائے تو اس آمدنی پر زکوٰۃ ہو گی۔</dd>
+<dt>سوال: قرض کی صورت میں زکوٰۃ کا کیا حکم ہے؟</dt>
+<dd>اگر آپ نے کسی کو قرض دیا ہے اور اس کی واپسی کی امید ہے تو وہ رقم آپ کے قابلِ زکوٰۃ اثاثوں میں شمار ہو گی۔ اگر آپ نے کسی سے قرض لیا ہوا ہے اور وہ فوری واجب الادا ہے (مثلاً زکوٰۃ کی تاریخ پر ادا کرنا ہے)، تو زکوٰۃ کا حساب کرتے وقت اس قرض کی رقم اپنے کل اثاثوں سے منہا کر سکتے ہیں۔ طویل مدتی قرضوں (جیسے ہاؤسنگ لون کی مستقبل کی اقساط) کو عام طور پر منہا نہیں کیا جاتا، لیکن اس میں تفصیل ہے، لہٰذا عالم سے پوچھنا بہتر ہے۔</dd>
+<dt>سوال: کیا سال کے دوران مال کم زیادہ ہونے سے فرق پڑتا ہے؟</dt>
+<dd>زکوٰۃ کی فرضیت کے لیے سال کے شروع اور آخر میں نصاب کا مالک ہونا ضروری ہے۔ سال کے دوران مال کم ہو کر نصاب سے نیچے چلا جائے اور پھر سال ختم ہونے سے پہلے دوبارہ نصاب کے برابر یا زیادہ ہو جائے تو زکوٰۃ واجب رہے گی۔ زکوٰۃ کا حساب سال کے اختتام پر (آپ کی زکوٰۃ کی تاریخ پر) موجود کل قابلِ زکوٰۃ مالیت پر ہوتا ہے۔</dd>
+<dt>سوال: میں سونے اور چاندی کی قیمت کہاں سے حاصل کروں؟</dt>
+<dd>آپ مقامی صرافہ بازار یا معتبر آن لائن ذرائع سے سونے اور چاندی کی تازہ ترین قیمتیں معلوم کر سکتے ہیں اور انہیں 'سیٹنگز' ٹیب میں درج کر سکتے ہیں۔</dd>
+<dt>سوال: زکوٰۃ کی تاریخ کیسے یاد رکھوں؟</dt>
+<dd>جس دن آپ پہلی بار صاحبِ نصاب بنے تھے، اس دن کی قمری تاریخ نوٹ کر لیں۔ ہر سال اسی قمری تاریخ کو زکوٰۃ کا حساب کریں۔ آپ اپنی سہولت کے لیے 'سیٹنگز' میں اپنی ترجیحی تاریخ (مثلاً "1 رمضان") لکھ سکتے ہیں تاکہ ایپ آپ کو یاد دہانی کرا سکے۔ تاہم، یاد دہانی کا انحصار آپ کے آخری محفوظ کردہ حساب کی تاریخ پر ہوگا۔</dd>
+</dl>
+<h3>ایپ استعمال کرنے کی ہدایات</h3>
+<ol>
+<li><strong>سیٹنگز:</strong> سب سے پہلے 'سیTINGز' ٹیب میں جا کر سونے اور چاندی کی موجودہ قیمت فی تولہ درج کریں اور محفوظ کریں۔ آپ اختیاری طور پر اپنی زکوٰۃ کی ترجیحی تاریخ بھی درج کر سکتے ہیں۔</li>
+<li><strong>کیلکولیٹر:</strong> 'کیلکولیٹر' ٹیب میں مطلوبہ سال درج کریں، پھر اپنے تمام اثاثے (سونا، چاندی، نقد رقم، مالِ تجارت، وصول طلب قرضے) اور فوری واجب الادا قرضوں کی تفصیلات درج کریں۔ 'حساب لگائیں' بٹن دبائیں۔ ایپ نصاب اور واجب الادا زکوٰۃ کا حساب لگا کر نتیجہ دکھائے گی۔ آپ اس حساب کو 'حساب محفوظ کریں' بٹن دبا کر ریکارڈ میں شامل کر سکتے ہیں۔ حساب محفوظ کرنے سے آپ کی زکوٰۃ کی یاد دہانی بھی اپ ڈیٹ ہو جائے گی۔</li>
+<li><strong>حساب کتاب کی تاریخ:</strong> 'حساب کتاب کی تاریخ' ٹیب میں آپ کے محفوظ کردہ تمام سالانہ زکوٰۃ حسابات کی تفصیلات دیکھی جا سکتی ہیں۔</li>
+<li><strong>ادائیگیوں کا ریکارڈ:</strong> 'ادائیگیوں کا ریکارڈ' ٹیب میں آپ اپنی زکوٰۃ کی ادائیگیوں کو درج کر سکتے ہیں (رقم، تاریخ، وصول کنندہ، نوٹس وغیرہ)۔ یہاں آپ اپنی تمام پچھلی ادائیگیوں کی فہرست بھی دیکھ سکتے ہیں اور سال کے لحاظ سے فلٹر کر سکتے ہیں۔ اگر آپ کی پچھلے حساب کے مطابق زکوٰۃ باقی ہے تو یہاں یاد دہانی بھی نظر آئے گی۔</li>
+<li><strong>رپورٹس:</strong> 'رپورٹس' ٹیب میں کسی مخصوص سال کے لیے اپنے اثاثوں، واجب الادا زکوٰۃ اور ادا شدہ زکوٰۃ کا خلاصہ دیکھ سکتے ہیں۔ آپ یہاں سے اپنا تمام ڈیٹا (حسابات، ادائیگیاں، سیٹنگز) JSON فائل کی صورت میں ڈاؤن لوڈ (ایکسپورٹ) کر سکتے ہیں اور بعد میں اسی فائل سے ڈیٹا واپس اپ لوڈ (امپورٹ) بھی کر سکتے ہیں۔</li>
+<li><strong>مدد:</strong> اس ٹیب میں زکوٰۃ سے متعلق بنیادی معلومات اور ایپ کے استعمال کی ہدایات موجود ہیں۔</li>
+</ol>
+<p><strong>اہم نوٹ:</strong> یہ ایپ حساب کتاب میں مدد کے لیے بنائی گئی ہے۔ زکوٰۃ کے تفصیلی مسائل اور پیچیدہ صورتحال کے لیے مستند عالمِ دین سے رجوع کرنا ضروری ہے۔ ایپ میں درج تمام ڈیٹا آپ کے براؤزر میں مقامی طور پر محفوظ ہوتا ہے اور کسی سرور پر نہیں بھیجا جاتا۔ براؤزر کا ڈیٹا صاف کرنے سے یہ معلومات ضائع ہو سکتی ہیں، لہذا وقتاً فوقتاً ڈیٹا ایکسپورٹ کرتے رہیں۔</p>
+</div>
+</div>
+</div>
+<script>
         const DB_NAME = 'zakatAppDB';
         const DB_VERSION = 1; // Keep version 1 unless schema changes significantly
         const STORES = {
@@ -1737,6 +1714,5 @@ function calculateZakat(data, prices) {
 
         // --- End of Script ---
     </script>
-
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

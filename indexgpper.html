@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=yes">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, user-scalable=yes" name="viewport"/>
 <title>زکوة کیلکولیٹر اور ٹریکر</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <style>
 body {
 font-family: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', sans-serif;
@@ -111,46 +112,41 @@ font-weight: 700;
 h2 {font-size:1rem;}
 }
 </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
 <div class="header">زکوة کا کیلکولیٹر اور ٹریکر</div>
 <div class="container">
-
 <div class="section" id="alertsSection" style="display:none;"><div class="alert" id="alertsBox"></div></div>
-
 <div class="section">
 <h2> اپنے اثاثے درج کریں </h2>
-<form id="assetsForm" autocomplete="off">
+<form autocomplete="off" id="assetsForm">
 <label> سونا (تولہ میں) </label>
-<input id="gold_tolas" type="number" min="0" step="0.01" required value="0">
+<input id="gold_tolas" min="0" required="" step="0.01" type="number" value="0"/>
 <label> چاندی (تولہ میں) </label>
-<input id="silver_tolas" type="number" min="0" step="0.01" required value="0">
+<input id="silver_tolas" min="0" required="" step="0.01" type="number" value="0"/>
 <label> نقدی (پاکستانی روپے میں) </label>
-<input id="cash" type="number" min="0" step="1" required value="0">
+<input id="cash" min="0" required="" step="1" type="number" value="0"/>
 <label> کاروبار کا مال (پاکستانی روپے میں) </label>
-<input id="business_goods" type="number" min="0" step="1" required value="0">
+<input id="business_goods" min="0" required="" step="1" type="number" value="0"/>
 <button type="submit">محفوظ کریں</button>
 </form>
 </div>
-
 <div class="section">
 <h2> سونے/چاندی کی قیمتیں اور زکوة کی حد </h2>
-<form id="pricesForm" autocomplete="off">
+<form autocomplete="off" id="pricesForm">
 <label> سونے کی قیمت (۱ تولہ، روپے میں)</label>
-<input id="gold_price" type="number" min="0" step="1" required>
+<input id="gold_price" min="0" required="" step="1" type="number"/>
 <label> چاندی کی قیمت (۱ تولہ، روپے میں)</label>
-<input id="silver_price" type="number" min="0" step="1" required>
+<input id="silver_price" min="0" required="" step="1" type="number"/>
 <label> قیمت میں تبدیلی کا الرٹ (فیصد میں)</label>
-<input id="price_threshold" type="number" min="1" step="1" required>
+<input id="price_threshold" min="1" required="" step="1" type="number"/>
 <button type="submit">قیمتیں/حد محفوظ کریں</button>
 </form>
 </div>
-
 <div class="section">
 <h2> حساب کا نتیجہ </h2>
 <div id="calculationResult" style="white-space: pre-line;"></div>
 </div>
-
 <div class="section">
 <h2> حساب کی تاریخ </h2>
 <table class="history-table" id="historyTable">
@@ -165,7 +161,6 @@ h2 {font-size:1rem;}
 <tbody></tbody>
 </table>
 </div>
-
 </div>
 <script>
 const DB_NAME = 'zakat_app', ASSETS_STORE = 'assets', PRICES_STORE = 'prices', HISTORY_STORE = 'history';
@@ -320,5 +315,5 @@ calculate();
 };
 window.onload=initDB;
 </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

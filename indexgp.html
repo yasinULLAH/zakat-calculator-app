@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-  <meta charset="UTF-8">
-  <title>زکوة کیلکولیٹر</title>
-  <!-- Urdu Google Font: Noto Nastaliq Urdu -->
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <style>
+<meta charset="utf-8"/>
+<title>زکوة کیلکولیٹر</title>
+<!-- Urdu Google Font: Noto Nastaliq Urdu -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<style>
     html, body {
       font-family: 'Noto Nastaliq Urdu', serif;
       background: #f8f9fa;
@@ -103,75 +104,69 @@
       .history-table th, .history-table td { font-size: 0.93em; }
     }
   </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-  <div class="container">
-    <h1>زکوة کیلکولیٹر</h1>
-    <div id="zakat-alert" class="banner" style="display:none"></div>
-    <form id="zakat-form" autocomplete="off">
-      <h2>اپنے اثاثے درج کریں</h2>
-      <!-- Gold -->
-      <label>سونا:</label>
-      <div class="row">
-        <div>
-          <input type="number" min="0" step="any" id="gold" placeholder="وزن" required>
-        </div>
-        <div>
-          <input type="radio" name="goldunit" id="gold-gram" value="gram" checked><label for="gold-gram">گرام</label>
-          <input type="radio" name="goldunit" id="gold-tola" value="tola"><label for="gold-tola">تولہ</label>
-        </div>
-      </div>
-      <!-- Silver -->
-      <label>چاندی:</label>
-      <div class="row">
-        <div>
-          <input type="number" min="0" step="any" id="silver" placeholder="وزن" required>
-        </div>
-        <div>
-          <input type="radio" name="silverunit" id="silver-gram" value="gram" checked><label for="silver-gram">گرام</label>
-          <input type="radio" name="silverunit" id="silver-tola" value="tola"><label for="silver-tola">تولہ</label>
-        </div>
-      </div>
-      <label for="cash">نقد رقم (پاکستانی روپیہ):</label>
-      <input type="number" min="0" step="any" id="cash" placeholder="رقم" required>
-
-      <label for="business">کاروباری مال (پاکستانی روپیہ):</label>
-      <input type="number" min="0" step="any" id="business" placeholder="رقم" required>
-
-      <h2>مارکیٹ ریٹ درج کریں</h2>
-      <label for="goldprice">فی تولہ سونا (پاکستانی روپیہ):</label>
-      <input type="number" min="0" step="any" id="goldprice" placeholder="فی تولہ سونا" required>
-      <label for="silverprice">فی تولہ چاندی (پاکستانی روپیہ):</label>
-      <input type="number" min="0" step="any" id="silverprice" placeholder="فی تولہ چاندی" required>
-
-      <button type="button" onclick="calculateZakat()">حساب لگائیں</button>
-      <button type="button" onclick="saveAssets()" style="background:#055">محفوظ کریں</button>
-    </form>
-    <div id="result" class="alert" style="display:none"></div>
-
-    <h2>زکوة کیلکولیشن ہسٹری</h2>
-    <table class="history-table" id="history-table">
-      <thead>
-        <tr>
-          <th>تاریخ</th>
-          <th>اثاثے</th>
-          <th>ریٹ</th>
-          <th>کل مالیت</th>
-          <th>زکوة</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
-
-    <h2>یاد دہانی سیٹنگز</h2>
-    <label for="zakat-date">اپنی سالانہ زکوة کی تاریخ مقرر کریں:</label>
-    <input type="date" id="zakat-date">
-    <button type="button" onclick="saveZakatDate()">تاریخ محفوظ کریں</button>
-    <label><input type="checkbox" id="alert-price" checked> جب سونے/چاندی کے ریٹ تبدیل ہوں تو مطلع کریں</label>
-    <label><input type="checkbox" id="alert-nisab" checked> جب مالیت نصاب کے برابر ہو جائے تو مطلع کریں</label>
-  </div>
-
-  <script>
+<div class="container">
+<h1>زکوة کیلکولیٹر</h1>
+<div class="banner" id="zakat-alert" style="display:none"></div>
+<form autocomplete="off" id="zakat-form">
+<h2>اپنے اثاثے درج کریں</h2>
+<!-- Gold -->
+<label>سونا:</label>
+<div class="row">
+<div>
+<input id="gold" min="0" placeholder="وزن" required="" step="any" type="number"/>
+</div>
+<div>
+<input checked="" id="gold-gram" name="goldunit" type="radio" value="gram"/><label for="gold-gram">گرام</label>
+<input id="gold-tola" name="goldunit" type="radio" value="tola"/><label for="gold-tola">تولہ</label>
+</div>
+</div>
+<!-- Silver -->
+<label>چاندی:</label>
+<div class="row">
+<div>
+<input id="silver" min="0" placeholder="وزن" required="" step="any" type="number"/>
+</div>
+<div>
+<input checked="" id="silver-gram" name="silverunit" type="radio" value="gram"/><label for="silver-gram">گرام</label>
+<input id="silver-tola" name="silverunit" type="radio" value="tola"/><label for="silver-tola">تولہ</label>
+</div>
+</div>
+<label for="cash">نقد رقم (پاکستانی روپیہ):</label>
+<input id="cash" min="0" placeholder="رقم" required="" step="any" type="number"/>
+<label for="business">کاروباری مال (پاکستانی روپیہ):</label>
+<input id="business" min="0" placeholder="رقم" required="" step="any" type="number"/>
+<h2>مارکیٹ ریٹ درج کریں</h2>
+<label for="goldprice">فی تولہ سونا (پاکستانی روپیہ):</label>
+<input id="goldprice" min="0" placeholder="فی تولہ سونا" required="" step="any" type="number"/>
+<label for="silverprice">فی تولہ چاندی (پاکستانی روپیہ):</label>
+<input id="silverprice" min="0" placeholder="فی تولہ چاندی" required="" step="any" type="number"/>
+<button onclick="calculateZakat()" type="button">حساب لگائیں</button>
+<button onclick="saveAssets()" style="background:#055" type="button">محفوظ کریں</button>
+</form>
+<div class="alert" id="result" style="display:none"></div>
+<h2>زکوة کیلکولیشن ہسٹری</h2>
+<table class="history-table" id="history-table">
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>اثاثے</th>
+<th>ریٹ</th>
+<th>کل مالیت</th>
+<th>زکوة</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+<h2>یاد دہانی سیٹنگز</h2>
+<label for="zakat-date">اپنی سالانہ زکوة کی تاریخ مقرر کریں:</label>
+<input id="zakat-date" type="date"/>
+<button onclick="saveZakatDate()" type="button">تاریخ محفوظ کریں</button>
+<label><input checked="" id="alert-price" type="checkbox"/> جب سونے/چاندی کے ریٹ تبدیل ہوں تو مطلع کریں</label>
+<label><input checked="" id="alert-nisab" type="checkbox"/> جب مالیت نصاب کے برابر ہو جائے تو مطلع کریں</label>
+</div>
+<script>
     // --- Urdu font already loaded via Google Fonts ---
 
     // IndexedDB Setup
@@ -488,5 +483,5 @@
     setInterval(checkZakatDue, 3600 * 1000); // hourly
 
   </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

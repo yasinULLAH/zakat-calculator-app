@@ -1,12 +1,12 @@
 
 <!DOCTYPE html>
 
-<html lang="ur" dir="rtl">
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>زکوٰۃ کیلکولیٹر</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زکوٰۃ کیلکولیٹر</title>
+<style>
         :root {
             --primary-color: #1e5631;
             --secondary-color: #e8f5e9;
@@ -350,183 +350,171 @@
             }
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <div class="container">
-        <header>
-            <h1>زکوٰۃ کیلکولیٹر</h1>
-            <p class="subtitle">اپنی زکوٰۃ کا صحیح حساب کریں</p>
-        </header>
-        
-        <div class="tabs">
-            <div class="tab active" onclick="showTab('info')">معلومات</div>
-            <div class="tab" onclick="showTab('calculator')">کیلکولیٹر</div>
-            <div class="tab" onclick="showTab('result')">نتیجہ</div>
-            <div class="tab" onclick="showTab('history')">ریکارڈز</div>
-        </div>
-        
-        <div id="info" class="tab-content active">
-            <div class="card">
-                <h2 class="card-title">زکوٰۃ کے اصول</h2>
-                <div class="info-box">
-                    <h3>زکوٰۃ کب واجب ہوتی ہے؟</h3>
-                    <p>زکوٰۃ 2.5٪ کی شرح سے واجب ہوتی ہے اگر:</p>
-                    <table>
-                        <tr>
-                            <th>حالت</th>
-                            <th>نصاب</th>
-                            <th>زکوٰۃ</th>
-                        </tr>
-                        <tr>
-                            <td>صرف سونا</td>
-                            <td>7.5 تولے یا اس سے زیادہ</td>
-                            <td>2.5٪</td>
-                        </tr>
-                        <tr>
-                            <td>صرف چاندی</td>
-                            <td>52.5 تولے یا اس سے زیادہ</td>
-                            <td>2.5٪</td>
-                        </tr>
-                        <tr>
-                            <td>مختلف اثاثے (سونا، چاندی، نقد، تجارتی سامان)</td>
-                            <td>52.5 تولے چاندی کی قیمت کے برابر یا زیادہ</td>
-                            <td>2.5٪</td>
-                        </tr>
-                    </table>
-                </div>
-                
-                <div class="info-box" style="margin-top: 20px;">
-                    <h3>اہم نوٹ</h3>
-                    <ul>
-                        <li>جب مختلف اقسام کے اثاثے ہوں تو چاندی کے نصاب (52.5 تولے) کو معیار بنایا جائے گا</li>
-                        <li>زکوٰۃ کی شرح ہمیشہ 2.5٪ ہوتی ہے</li>
-                        <li>ذاتی استعمال کی اشیاء پر زکوٰۃ واجب نہیں ہے</li>
-                    </ul>
-                </div>
-                
-                <div class="button-group">
-                    <button onclick="showTab('calculator')">کیلکولیٹر استعمال کریں</button>
-                </div>
-            </div>
-        </div>
-        
-        <div id="calculator" class="tab-content">
-            <div class="card">
-                <h2 class="card-title">قیمتیں</h2>
-                <div class="form-row">
-                    <div class="form-group" style="flex: 1; margin-left: 10px;">
-                        <label>سونے کی قیمت (فی تولہ)</label>
-                        <div class="input-group">
-                            <input type="number" id="goldRate" value="200000" min="0">
-                            <span class="unit-label">روپے</span>
-                        </div>
-                    </div>
-                    <div class="form-group" style="flex: 1;">
-                        <label>چاندی کی قیمت (فی تولہ)</label>
-                        <div class="input-group">
-                            <input type="number" id="silverRate" value="3000" min="0">
-                            <span class="unit-label">روپے</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="card">
-                <h2 class="card-title">اثاثے</h2>
-                <table>
-                    <tr>
-                        <th>اثاثہ</th>
-                        <th>مقدار</th>
-                        <th>یونٹ</th>
-                        <th>قیمت</th>
-                    </tr>
-                    <tr>
-                        <td>سونا</td>
-                        <td>
-                            <input type="number" id="goldAmount" value="0" min="0" step="0.01" style="width: 100%;">
-                        </td>
-                        <td>
-                            <select id="goldUnit" style="width: 100%;">
-                                <option value="tola">تولے</option>
-                                <option value="gram">گرام</option>
-                            </select>
-                        </td>
-                        <td id="goldValue" style="font-weight: bold;">0 روپے</td>
-                    </tr>
-                    <tr>
-                        <td>چاندی</td>
-                        <td>
-                            <input type="number" id="silverAmount" value="0" min="0" step="0.01" style="width: 100%;">
-                        </td>
-                        <td>
-                            <select id="silverUnit" style="width: 100%;">
-                                <option value="tola">تولے</option>
-                                <option value="gram">گرام</option>
-                            </select>
-                        </td>
-                        <td id="silverValue" style="font-weight: bold;">0 روپے</td>
-                    </tr>
-                    <tr>
-                        <td>نقد رقم</td>
-                        <td colspan="2">
-                            <input type="number" id="cashAmount" value="0" min="0" style="width: 100%;">
-                        </td>
-                        <td id="cashValue" style="font-weight: bold;">0 روپے</td>
-                    </tr>
-                    <tr>
-                        <td>تجارتی اثاثے</td>
-                        <td colspan="2">
-                            <input type="number" id="businessAssets" value="0" min="0" style="width: 100%;">
-                        </td>
-                        <td id="businessValue" style="font-weight: bold;">0 روپے</td>
-                    </tr>
-                    <tr style="background-color: #e8f5e9;">
-                        <td colspan="3" style="text-align: center; font-weight: bold;">کل اثاثے</td>
-                        <td id="totalAssetsValue" style="font-weight: bold;">0 روپے</td>
-                    </tr>
-                </table>
-                
-                <div class="nisab-info" style="margin-top: 20px;">
-                    <div class="nisab-card">
-                        <h4>سونے کا نصاب</h4>
-                        <p>7.5 تولے = <span id="goldNisabValue">0</span> روپے</p>
-                    </div>
-                    <div class="nisab-card">
-                        <h4>چاندی کا نصاب</h4>
-                        <p>52.5 تولے = <span id="silverNisabValue">0</span> روپے</p>
-                    </div>
-                </div>
-                
-                <div class="button-group">
-                    <button onclick="calculateZakat()">زکوٰۃ حساب کریں</button>
-                    <button onclick="resetForm()" class="secondary-button">فارم ریسیٹ کریں</button>
-                </div>
-            </div>
-        </div>
-        
-        <div id="result" class="tab-content">
-            <div id="resultContent" class="card">
-                <h2 class="card-title">زکوٰۃ کا نتیجہ</h2>
-                <div class="empty-state" id="noResultMessage">
-                    <div style="font-size: 3rem; margin-bottom: 15px;">🧮</div>
-                    <p>ابھی تک کوئی حساب نہیں کیا گیا</p>
-                    <p>زکوٰۃ کا حساب کرنے کے لیے کیلکولیٹر ٹیب استعمال کریں</p>
-                    <button onclick="showTab('calculator')">کیلکولیٹر پر جائیں</button>
-                </div>
-                
-                <div id="zakatResult" style="display: none;"></div>
-            </div>
-        </div>
-        
-        <div id="history" class="tab-content">
-            <div class="card">
-                <h2 class="card-title">زکوٰۃ ریکارڈز</h2>
-                <div id="historyList"></div>
-            </div>
-        </div>
-    </div>
-    
-    <script>
+<div class="container">
+<header>
+<h1>زکوٰۃ کیلکولیٹر</h1>
+<p class="subtitle">اپنی زکوٰۃ کا صحیح حساب کریں</p>
+</header>
+<div class="tabs">
+<div class="tab active" onclick="showTab('info')">معلومات</div>
+<div class="tab" onclick="showTab('calculator')">کیلکولیٹر</div>
+<div class="tab" onclick="showTab('result')">نتیجہ</div>
+<div class="tab" onclick="showTab('history')">ریکارڈز</div>
+</div>
+<div class="tab-content active" id="info">
+<div class="card">
+<h2 class="card-title">زکوٰۃ کے اصول</h2>
+<div class="info-box">
+<h3>زکوٰۃ کب واجب ہوتی ہے؟</h3>
+<p>زکوٰۃ 2.5٪ کی شرح سے واجب ہوتی ہے اگر:</p>
+<table>
+<tr>
+<th>حالت</th>
+<th>نصاب</th>
+<th>زکوٰۃ</th>
+</tr>
+<tr>
+<td>صرف سونا</td>
+<td>7.5 تولے یا اس سے زیادہ</td>
+<td>2.5٪</td>
+</tr>
+<tr>
+<td>صرف چاندی</td>
+<td>52.5 تولے یا اس سے زیادہ</td>
+<td>2.5٪</td>
+</tr>
+<tr>
+<td>مختلف اثاثے (سونا، چاندی، نقد، تجارتی سامان)</td>
+<td>52.5 تولے چاندی کی قیمت کے برابر یا زیادہ</td>
+<td>2.5٪</td>
+</tr>
+</table>
+</div>
+<div class="info-box" style="margin-top: 20px;">
+<h3>اہم نوٹ</h3>
+<ul>
+<li>جب مختلف اقسام کے اثاثے ہوں تو چاندی کے نصاب (52.5 تولے) کو معیار بنایا جائے گا</li>
+<li>زکوٰۃ کی شرح ہمیشہ 2.5٪ ہوتی ہے</li>
+<li>ذاتی استعمال کی اشیاء پر زکوٰۃ واجب نہیں ہے</li>
+</ul>
+</div>
+<div class="button-group">
+<button onclick="showTab('calculator')">کیلکولیٹر استعمال کریں</button>
+</div>
+</div>
+</div>
+<div class="tab-content" id="calculator">
+<div class="card">
+<h2 class="card-title">قیمتیں</h2>
+<div class="form-row">
+<div class="form-group" style="flex: 1; margin-left: 10px;">
+<label>سونے کی قیمت (فی تولہ)</label>
+<div class="input-group">
+<input id="goldRate" min="0" type="number" value="200000"/>
+<span class="unit-label">روپے</span>
+</div>
+</div>
+<div class="form-group" style="flex: 1;">
+<label>چاندی کی قیمت (فی تولہ)</label>
+<div class="input-group">
+<input id="silverRate" min="0" type="number" value="3000"/>
+<span class="unit-label">روپے</span>
+</div>
+</div>
+</div>
+</div>
+<div class="card">
+<h2 class="card-title">اثاثے</h2>
+<table>
+<tr>
+<th>اثاثہ</th>
+<th>مقدار</th>
+<th>یونٹ</th>
+<th>قیمت</th>
+</tr>
+<tr>
+<td>سونا</td>
+<td>
+<input id="goldAmount" min="0" step="0.01" style="width: 100%;" type="number" value="0"/>
+</td>
+<td>
+<select id="goldUnit" style="width: 100%;">
+<option value="tola">تولے</option>
+<option value="gram">گرام</option>
+</select>
+</td>
+<td id="goldValue" style="font-weight: bold;">0 روپے</td>
+</tr>
+<tr>
+<td>چاندی</td>
+<td>
+<input id="silverAmount" min="0" step="0.01" style="width: 100%;" type="number" value="0"/>
+</td>
+<td>
+<select id="silverUnit" style="width: 100%;">
+<option value="tola">تولے</option>
+<option value="gram">گرام</option>
+</select>
+</td>
+<td id="silverValue" style="font-weight: bold;">0 روپے</td>
+</tr>
+<tr>
+<td>نقد رقم</td>
+<td colspan="2">
+<input id="cashAmount" min="0" style="width: 100%;" type="number" value="0"/>
+</td>
+<td id="cashValue" style="font-weight: bold;">0 روپے</td>
+</tr>
+<tr>
+<td>تجارتی اثاثے</td>
+<td colspan="2">
+<input id="businessAssets" min="0" style="width: 100%;" type="number" value="0"/>
+</td>
+<td id="businessValue" style="font-weight: bold;">0 روپے</td>
+</tr>
+<tr style="background-color: #e8f5e9;">
+<td colspan="3" style="text-align: center; font-weight: bold;">کل اثاثے</td>
+<td id="totalAssetsValue" style="font-weight: bold;">0 روپے</td>
+</tr>
+</table>
+<div class="nisab-info" style="margin-top: 20px;">
+<div class="nisab-card">
+<h4>سونے کا نصاب</h4>
+<p>7.5 تولے = <span id="goldNisabValue">0</span> روپے</p>
+</div>
+<div class="nisab-card">
+<h4>چاندی کا نصاب</h4>
+<p>52.5 تولے = <span id="silverNisabValue">0</span> روپے</p>
+</div>
+</div>
+<div class="button-group">
+<button onclick="calculateZakat()">زکوٰۃ حساب کریں</button>
+<button class="secondary-button" onclick="resetForm()">فارم ریسیٹ کریں</button>
+</div>
+</div>
+</div>
+<div class="tab-content" id="result">
+<div class="card" id="resultContent">
+<h2 class="card-title">زکوٰۃ کا نتیجہ</h2>
+<div class="empty-state" id="noResultMessage">
+<div style="font-size: 3rem; margin-bottom: 15px;">🧮</div>
+<p>ابھی تک کوئی حساب نہیں کیا گیا</p>
+<p>زکوٰۃ کا حساب کرنے کے لیے کیلکولیٹر ٹیب استعمال کریں</p>
+<button onclick="showTab('calculator')">کیلکولیٹر پر جائیں</button>
+</div>
+<div id="zakatResult" style="display: none;"></div>
+</div>
+</div>
+<div class="tab-content" id="history">
+<div class="card">
+<h2 class="card-title">زکوٰۃ ریکارڈز</h2>
+<div id="historyList"></div>
+</div>
+</div>
+</div>
+<script>
         let db;
         const DB_NAME = 'ZakatDB';
         const STORE_NAME = 'zakatRecords';
@@ -1057,5 +1045,5 @@
         
         document.addEventListener('DOMContentLoaded', initDB);
     </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>

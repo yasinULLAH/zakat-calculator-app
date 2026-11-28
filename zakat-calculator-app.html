@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ur" dir="rtl">
+
+<html dir="rtl" lang="ur">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>زکٰوۃ کیلکولیٹر اور مینجمنٹ</title>
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>زکٰوۃ کیلکولیٹر اور مینجمنٹ</title>
+<style>
         :root {
             --primary-color: #2c3e50;
             --secondary-color: #27ae60;
@@ -352,448 +353,391 @@
             display: none;
         }
     </style>
-</head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
 <body>
-    <header>
-        <h1>زکٰوۃ کیلکولیٹر اور مینجمنٹ سسٹم</h1>
-    </header>
-
-    <div class="container">
-        <div class="info-box">
-            <h3>زکٰوۃ کی حساب کی بنیادی معلومات:</h3>
-            <ul>
-                <li>زکٰوۃ 2.5% کی شرح سے واجب ہوتی ہے اگر:</li>
-                <li>1. اگر آپ کے پاس صرف سونا ہے اور وہ 7.5 تولے یا اس سے زیادہ ہے۔</li>
-                <li>2. اگر آپ کے پاس صرف چاندی ہے اور وہ 52.5 تولے یا اس سے زیادہ ہے۔</li>
-                <li>3. یا، آپ کی کل دولت (سونا، چاندی، نقد، تجارتی اموال یا ان میں سے کوئی دو یا زیادہ، یا سونا یا چاندی کے علاوہ کوئی ایک) موجودہ چاندی کی قیمت کا استعمال کرتے ہوئے 52.5 تولے چاندی کی قیمت کے برابر یا اس سے زیادہ ہے۔</li>
-                <li>اگر زکٰوۃ واجب ہے، تو کل اہل دولت کا 2.5% حساب کیا جاتا ہے۔</li>
-            </ul>
-        </div>
-
-        <div class="tab-container">
-            <div class="tabs">
-                <button class="tab-button active" data-tab="calculator">زکٰوۃ کیلکولیٹر</button>
-                <button class="tab-button" data-tab="management">زکٰوۃ مینجمنٹ</button>
-                <button class="tab-button" data-tab="reports">رپورٹس</button>
-                <button class="tab-button" data-tab="settings">ترتیبات</button>
-                <button class="tab-button" data-tab="help">مدد</button>
-            </div>
-
-            <!-- Calculator Tab -->
-            <div id="calculator" class="tab-content active">
-                <h2>زکٰوۃ کیلکولیٹر</h2>
-                <p>اپنی دولت اور قرض کی تفصیلات درج کریں تاکہ آپ کی زکٰوۃ کا حساب کیا جا سکے۔</p>
-                
-                <form id="zakatCalculatorForm" class="form-flex">
-                    <div class="form-group">
-                        <label for="gold">سونا (تولے میں):</label>
-                        <input type="number" id="gold" min="0" step="0.1" placeholder="مثال: 5.5">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="silver">چاندی (تولے میں):</label>
-                        <input type="number" id="silver" min="0" step="0.1" placeholder="مثال: 60">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="cash">نقد رقم / بینک بیلنس (روپے میں):</label>
-                        <input type="number" id="cash" min="0" placeholder="مثال: 100000">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="business">تجارتی اموال اور سرمایہ کاری (روپے میں):</label>
-                        <input type="number" id="business" min="0" placeholder="مثال: 200000">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="receivables">وصولی (دیے گئے قرض) (روپے میں):</label>
-                        <input type="number" id="receivables" min="0" placeholder="مثال: 50000">
-                    </div>
-                    
-                    <div class="form-group">
-                        <label for="liabilities">واجبات (قرض) (روپے میں):</label>
-                        <input type="number" id="liabilities" min="0" placeholder="مثال: 75000">
-                    </div>
-                    
-                    <div class="form-group" style="flex-basis: 100%;">
-                        <label for="zakatDate">زکٰوۃ کی تاریخ:</label>
-                        <input type="date" id="zakatDate">
-                    </div>
-                    
-                    <div class="form-group" style="flex-basis: 100%;">
-                        <button type="button" id="calculateZakat" class="btn btn-primary">زکٰوۃ کا حساب کریں</button>
-                    </div>
-                </form>
-                
-                <div id="zakatResult" class="result-container hidden">
-                    <!-- Results will be displayed here -->
-                </div>
-                
-                <div id="saveCalculationContainer" class="hidden">
-                    <h3>حساب محفوظ کریں</h3>
-                    <div class="form-group">
-                        <label for="calculationNotes">نوٹس (اختیاری):</label>
-                        <textarea id="calculationNotes" rows="3" placeholder="کوئی نوٹس شامل کریں..."></textarea>
-                    </div>
-                    <button type="button" id="saveCalculation" class="btn btn-primary">محفوظ کریں</button>
-                </div>
-            </div>
-
-            <!-- Management Tab -->
-            <div id="management" class="tab-content">
-                <h2>زکٰوۃ مینجمنٹ</h2>
-                
-                <div class="card">
-                    <h3>زکٰوۃ کی ادائیگی ریکارڈ کریں</h3>
-                    <form id="zakatPaymentForm">
-                        <div class="form-flex">
-                            <div class="form-group">
-                                <label for="paymentAmount">رقم (روپے میں):</label>
-                                <input type="number" id="paymentAmount" min="0" required placeholder="مثال: 25000">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="paymentDate">ادائیگی کی تاریخ:</label>
-                                <input type="date" id="paymentDate" required>
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="recipient">وصول کنندہ:</label>
-                                <input type="text" id="recipient" placeholder="مثال: مسجد، خیراتی ادارہ، شخص">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="paymentCategory">زمرہ:</label>
-                                <select id="paymentCategory">
-                                    <option value="فقیر">فقیر</option>
-                                    <option value="مسکین">مسکین</option>
-                                    <option value="عاملین">عاملین</option>
-                                    <option value="مؤلفۃ القلوب">مؤلفۃ القلوب</option>
-                                    <option value="رقاب">رقاب</option>
-                                    <option value="غارمین">غارمین</option>
-                                    <option value="فی سبیل اللہ">فی سبیل اللہ</option>
-                                    <option value="ابن السبیل">ابن السبیل</option>
-                                    <option value="دیگر">دیگر</option>
-                                </select>
-                            </div>
-                            
-                            <div class="form-group" style="flex-basis: 100%;">
-                                <label for="paymentNotes">نوٹس (اختیاری):</label>
-                                <textarea id="paymentNotes" rows="3" placeholder="اضافی تفصیلات..."></textarea>
-                            </div>
-                        </div>
-                        
-                        <button type="button" id="recordPayment" class="btn btn-primary">ادائیگی ریکارڈ کریں</button>
-                    </form>
-                </div>
-                
-                <div class="card">
-                    <h3>زکٰوۃ کی ادائیگیاں</h3>
-                    <div class="form-group">
-                        <label for="paymentYearFilter">سال کے مطابق فلٹر کریں:</label>
-                        <select id="paymentYearFilter">
-                            <option value="all">تمام سال</option>
-                            <!-- Years will be added dynamically -->
-                        </select>
-                    </div>
-                    
-                    <div id="paymentsTableContainer">
-                        <table id="paymentsTable">
-                            <thead>
-                                <tr>
-                                    <th>تاریخ</th>
-                                    <th>رقم</th>
-                                    <th>وصول کنندہ</th>
-                                    <th>زمرہ</th>
-                                    <th>نوٹس</th>
-                                    <th>اعمال</th>
-                                </tr>
-                            </thead>
-                            <tbody id="paymentsTableBody">
-                                <!-- Payments will be displayed here -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                
-                <div class="card">
-                    <h3>زکٰوۃ کے حسابات</h3>
-                    <div class="form-group">
-                        <label for="calculationYearFilter">سال کے مطابق فلٹر کریں:</label>
-                        <select id="calculationYearFilter">
-                            <option value="all">تمام سال</option>
-                            <!-- Years will be added dynamically -->
-                        </select>
-                    </div>
-                    
-                    <div id="calculationsTableContainer">
-                        <table id="calculationsTable">
-                            <thead>
-                                <tr>
-                                    <th>تاریخ</th>
-                                    <th>کل اثاثے</th>
-                                    <th>کل واجبات</th>
-                                    <th>قابل زکٰوۃ دولت</th>
-                                    <th>واجب زکٰوۃ</th>
-                                    <th>اعمال</th>
-                                </tr>
-                            </thead>
-                            <tbody id="calculationsTableBody">
-                                <!-- Calculations will be displayed here -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Reports Tab -->
-            <div id="reports" class="tab-content">
-                <h2>رپورٹس</h2>
-                
-                <div class="form-group">
-                    <label for="reportYear">سال منتخب کریں:</label>
-                    <select id="reportYear">
-                        <!-- Years will be added dynamically -->
-                    </select>
-                </div>
-                
-                <div class="grid">
-                    <div class="card summary-box nisab-info">
-                        <h3>نصاب کی حد</h3>
-                        <p id="nisabThreshold">0</p>
-                    </div>
-                    
-                    <div class="card summary-box asset-info">
-                        <h3>کل اثاثے</h3>
-                        <p id="totalAssets">0</p>
-                    </div>
-                    
-                    <div class="card summary-box liability-info">
-                        <h3>کل واجبات</h3>
-                        <p id="totalLiabilities">0</p>
-                    </div>
-                    
-                    <div class="card summary-box zakat-info">
-                        <h3>کل زکٰوۃ واجب</h3>
-                        <p id="totalZakatDue">0</p>
-                    </div>
-                </div>
-                
-                <div class="card">
-                    <h3>زکٰوۃ کی ادائیگی کا خلاصہ</h3>
-                    <div id="paymentSummaryContainer">
-                        <table id="paymentSummaryTable">
-                            <thead>
-                                <tr>
-                                    <th>زمرہ</th>
-                                    <th>ادائیگیوں کی تعداد</th>
-                                    <th>کل رقم</th>
-                                </tr>
-                            </thead>
-                            <tbody id="paymentSummaryTableBody">
-                                <!-- Payment summary will be displayed here -->
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-                
-                <div class="export-import">
-                    <h3>ڈیٹا برآمد/درآمد کریں</h3>
-                    <p>اپنے زکٰوۃ کے ڈیٹا کو بیک اپ یا دوسرے ڈیوائس پر منتقل کرنے کے لیے، آپ اسے برآمد اور درآمد کر سکتے ہیں۔</p>
-                    <div class="action-buttons">
-                        <button type="button" id="exportData" class="btn btn-primary">ڈیٹا برآمد کریں</button>
-                        <input type="file" id="importFileInput" style="display: none;" accept=".json">
-                        <button type="button" id="importDataBtn" class="btn btn-warning">ڈیٹا درآمد کریں</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Settings Tab -->
-            <div id="settings" class="tab-content">
-                <h2>ترتیبات</h2>
-                
-                <div class="card">
-                    <h3>قیمت کی ترتیبات</h3>
-                    <form id="priceSettingsForm">
-                        <div class="form-flex">
-                            <div class="form-group">
-                                <label for="goldPrice">سونے کی قیمت (فی تولہ):</label>
-                                <input type="number" id="goldPrice" min="0" placeholder="مثال: 180000">
-                            </div>
-                            
-                            <div class="form-group">
-                                <label for="silverPrice">چاندی کی قیمت (فی تولہ):</label>
-                                <input type="number" id="silverPrice" min="0" placeholder="مثال: 3000">
-                            </div>
-                        </div>
-                        
-                        <button type="button" id="saveSettings" class="btn btn-primary">ترتیبات محفوظ کریں</button>
-                    </form>
-                </div>
-                
-                <div class="card">
-                    <h3>یاددہانی کی ترتیبات</h3>
-                    <form id="reminderSettingsForm">
-                        <div class="form-group">
-                            <label for="zakatAnniversaryDate">آپ کی سالانہ زکٰوۃ کی تاریخ:</label>
-                            <input type="date" id="zakatAnniversaryDate">
-                        </div>
-                        
-                        <div class="form-group">
-                            <label for="enableReminders">یاددہانیاں فعال کریں:</label>
-                            <select id="enableReminders">
-                                <option value="yes">جی ہاں</option>
-                                <option value="no">نہیں</option>
-                            </select>
-                        </div>
-                        
-                        <button type="button" id="saveReminderSettings" class="btn btn-primary">ترتیبات محفوظ کریں</button>
-                    </form>
-                </div>
-                
-                <div class="card">
-                    <h3>ڈیٹا مینجمنٹ</h3>
-                    <p>احتیاط سے استعمال کریں: آپ اپنا سارا ڈیٹا مکمل طور پر صاف کر سکتے ہیں۔ یہ عمل ناقابل واپسی ہے!</p>
-                    <button type="button" id="clearAllData" class="btn btn-danger">سارا ڈیٹا صاف کریں</button>
-                </div>
-            </div>
-
-            <!-- Help Tab -->
-            <div id="help" class="tab-content">
-                <h2>مدد</h2>
-                
-                <div class="help-section">
-                    <h3>زکٰوۃ کیا ہے؟</h3>
-                    <p>زکٰوۃ اسلام کے پانچ بنیادی ارکان میں سے ایک ہے۔ یہ ایک مالی عبادت ہے جس میں نصاب سے زائد دولت کا 2.5% مستحق افراد کو دیا جاتا ہے۔</p>
-                </div>
-                
-                <div class="help-section">
-                    <h3>زکٰوۃ کس پر واجب ہے؟</h3>
-                    <p>زکٰوۃ ہر اس مسلمان پر واجب ہے جو بالغ ہو، عقل مند ہو اور نصاب کے برابر یا اس سے زیادہ دولت کا مالک ہو۔</p>
-                </div>
-                
-                <div class="help-section">
-                    <h3>نصاب کیا ہے؟</h3>
-                    <p>نصاب وہ کم از کم مقدار ہے جس کے مالک ہونے پر زکٰوۃ واجب ہوتی ہے۔ یہ درج ذیل میں سے کسی ایک کے برابر ہو سکتا ہے:</p>
-                    <ul>
-                        <li>7.5 تولے سونا (اگر صرف سونا ہے)</li>
-                        <li>52.5 تولے چاندی (اگر صرف چاندی ہے)</li>
-                        <li>52.5 تولے چاندی کی قیمت کے برابر دولت (اگر مختلف اقسام کی دولت ہے یا سونا یا چاندی کے علاوہ کوئی ایک قسم کی دولت ہے)</li>
-                    </ul>
-                </div>
-                
-                <div class="help-section">
-                    <h3>زکٰوۃ کس پر ادا کی جا سکتی ہے؟</h3>
-                    <p>قرآن میں زکٰوۃ کے آٹھ مصارف بیان کیے گئے ہیں:</p>
-                    <ul>
-                        <li>فقیر: وہ لوگ جن کے پاس بنیادی ضروریات پوری کرنے کے لیے کافی دولت نہیں ہے</li>
-                        <li>مسکین: وہ لوگ جو شدید غربت میں ہیں</li>
-                        <li>عاملین: زکٰوۃ اکٹھا کرنے والے</li>
-                        <li>مؤلفۃ القلوب: وہ لوگ جنہیں اسلام کی طرف مائل کرنا مقصود ہو</li>
-                        <li>رقاب: غلامی سے آزادی</li>
-                        <li>غارمین: قرض دار لوگ</li>
+<header>
+<h1>زکٰوۃ کیلکولیٹر اور مینجمنٹ سسٹم</h1>
+</header>
+<div class="container">
+<div class="info-box">
+<h3>زکٰوۃ کی حساب کی بنیادی معلومات:</h3>
+<ul>
+<li>زکٰوۃ 2.5% کی شرح سے واجب ہوتی ہے اگر:</li>
+<li>1. اگر آپ کے پاس صرف سونا ہے اور وہ 7.5 تولے یا اس سے زیادہ ہے۔</li>
+<li>2. اگر آپ کے پاس صرف چاندی ہے اور وہ 52.5 تولے یا اس سے زیادہ ہے۔</li>
+<li>3. یا، آپ کی کل دولت (سونا، چاندی، نقد، تجارتی اموال یا ان میں سے کوئی دو یا زیادہ، یا سونا یا چاندی کے علاوہ کوئی ایک) موجودہ چاندی کی قیمت کا استعمال کرتے ہوئے 52.5 تولے چاندی کی قیمت کے برابر یا اس سے زیادہ ہے۔</li>
+<li>اگر زکٰوۃ واجب ہے، تو کل اہل دولت کا 2.5% حساب کیا جاتا ہے۔</li>
+</ul>
+</div>
+<div class="tab-container">
+<div class="tabs">
+<button class="tab-button active" data-tab="calculator">زکٰوۃ کیلکولیٹر</button>
+<button class="tab-button" data-tab="management">زکٰوۃ مینجمنٹ</button>
+<button class="tab-button" data-tab="reports">رپورٹس</button>
+<button class="tab-button" data-tab="settings">ترتیبات</button>
+<button class="tab-button" data-tab="help">مدد</button>
+</div>
+<!-- Calculator Tab -->
+<div class="tab-content active" id="calculator">
+<h2>زکٰوۃ کیلکولیٹر</h2>
+<p>اپنی دولت اور قرض کی تفصیلات درج کریں تاکہ آپ کی زکٰوۃ کا حساب کیا جا سکے۔</p>
+<form class="form-flex" id="zakatCalculatorForm">
+<div class="form-group">
+<label for="gold">سونا (تولے میں):</label>
+<input id="gold" min="0" placeholder="مثال: 5.5" step="0.1" type="number"/>
+</div>
+<div class="form-group">
+<label for="silver">چاندی (تولے میں):</label>
+<input id="silver" min="0" placeholder="مثال: 60" step="0.1" type="number"/>
+</div>
+<div class="form-group">
+<label for="cash">نقد رقم / بینک بیلنس (روپے میں):</label>
+<input id="cash" min="0" placeholder="مثال: 100000" type="number"/>
+</div>
+<div class="form-group">
+<label for="business">تجارتی اموال اور سرمایہ کاری (روپے میں):</label>
+<input id="business" min="0" placeholder="مثال: 200000" type="number"/>
+</div>
+<div class="form-group">
+<label for="receivables">وصولی (دیے گئے قرض) (روپے میں):</label>
+<input id="receivables" min="0" placeholder="مثال: 50000" type="number"/>
+</div>
+<div class="form-group">
+<label for="liabilities">واجبات (قرض) (روپے میں):</label>
+<input id="liabilities" min="0" placeholder="مثال: 75000" type="number"/>
+</div>
+<div class="form-group" style="flex-basis: 100%;">
+<label for="zakatDate">زکٰوۃ کی تاریخ:</label>
+<input id="zakatDate" type="date"/>
+</div>
+<div class="form-group" style="flex-basis: 100%;">
+<button class="btn btn-primary" id="calculateZakat" type="button">زکٰوۃ کا حساب کریں</button>
+</div>
+</form>
+<div class="result-container hidden" id="zakatResult">
+<!-- Results will be displayed here -->
+</div>
+<div class="hidden" id="saveCalculationContainer">
+<h3>حساب محفوظ کریں</h3>
+<div class="form-group">
+<label for="calculationNotes">نوٹس (اختیاری):</label>
+<textarea id="calculationNotes" placeholder="کوئی نوٹس شامل کریں..." rows="3"></textarea>
+</div>
+<button class="btn btn-primary" id="saveCalculation" type="button">محفوظ کریں</button>
+</div>
+</div>
+<!-- Management Tab -->
+<div class="tab-content" id="management">
+<h2>زکٰوۃ مینجمنٹ</h2>
+<div class="card">
+<h3>زکٰوۃ کی ادائیگی ریکارڈ کریں</h3>
+<form id="zakatPaymentForm">
+<div class="form-flex">
+<div class="form-group">
+<label for="paymentAmount">رقم (روپے میں):</label>
+<input id="paymentAmount" min="0" placeholder="مثال: 25000" required="" type="number"/>
+</div>
+<div class="form-group">
+<label for="paymentDate">ادائیگی کی تاریخ:</label>
+<input id="paymentDate" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="recipient">وصول کنندہ:</label>
+<input id="recipient" placeholder="مثال: مسجد، خیراتی ادارہ، شخص" type="text"/>
+</div>
+<div class="form-group">
+<label for="paymentCategory">زمرہ:</label>
+<select id="paymentCategory">
+<option value="فقیر">فقیر</option>
+<option value="مسکین">مسکین</option>
+<option value="عاملین">عاملین</option>
+<option value="مؤلفۃ القلوب">مؤلفۃ القلوب</option>
+<option value="رقاب">رقاب</option>
+<option value="غارمین">غارمین</option>
+<option value="فی سبیل اللہ">فی سبیل اللہ</option>
+<option value="ابن السبیل">ابن السبیل</option>
+<option value="دیگر">دیگر</option>
+</select>
+</div>
+<div class="form-group" style="flex-basis: 100%;">
+<label for="paymentNotes">نوٹس (اختیاری):</label>
+<textarea id="paymentNotes" placeholder="اضافی تفصیلات..." rows="3"></textarea>
+</div>
+</div>
+<button class="btn btn-primary" id="recordPayment" type="button">ادائیگی ریکارڈ کریں</button>
+</form>
+</div>
+<div class="card">
+<h3>زکٰوۃ کی ادائیگیاں</h3>
+<div class="form-group">
+<label for="paymentYearFilter">سال کے مطابق فلٹر کریں:</label>
+<select id="paymentYearFilter">
+<option value="all">تمام سال</option>
+<!-- Years will be added dynamically -->
+</select>
+</div>
+<div id="paymentsTableContainer">
+<table id="paymentsTable">
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>رقم</th>
+<th>وصول کنندہ</th>
+<th>زمرہ</th>
+<th>نوٹس</th>
+<th>اعمال</th>
+</tr>
+</thead>
+<tbody id="paymentsTableBody">
+<!-- Payments will be displayed here -->
+</tbody>
+</table>
+</div>
+</div>
+<div class="card">
+<h3>زکٰوۃ کے حسابات</h3>
+<div class="form-group">
+<label for="calculationYearFilter">سال کے مطابق فلٹر کریں:</label>
+<select id="calculationYearFilter">
+<option value="all">تمام سال</option>
+<!-- Years will be added dynamically -->
+</select>
+</div>
+<div id="calculationsTableContainer">
+<table id="calculationsTable">
+<thead>
+<tr>
+<th>تاریخ</th>
+<th>کل اثاثے</th>
+<th>کل واجبات</th>
+<th>قابل زکٰوۃ دولت</th>
+<th>واجب زکٰوۃ</th>
+<th>اعمال</th>
+</tr>
+</thead>
+<tbody id="calculationsTableBody">
+<!-- Calculations will be displayed here -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Reports Tab -->
+<div class="tab-content" id="reports">
+<h2>رپورٹس</h2>
+<div class="form-group">
+<label for="reportYear">سال منتخب کریں:</label>
+<select id="reportYear">
+<!-- Years will be added dynamically -->
+</select>
+</div>
+<div class="grid">
+<div class="card summary-box nisab-info">
+<h3>نصاب کی حد</h3>
+<p id="nisabThreshold">0</p>
+</div>
+<div class="card summary-box asset-info">
+<h3>کل اثاثے</h3>
+<p id="totalAssets">0</p>
+</div>
+<div class="card summary-box liability-info">
+<h3>کل واجبات</h3>
+<p id="totalLiabilities">0</p>
+</div>
+<div class="card summary-box zakat-info">
+<h3>کل زکٰوۃ واجب</h3>
+<p id="totalZakatDue">0</p>
+</div>
+</div>
+<div class="card">
+<h3>زکٰوۃ کی ادائیگی کا خلاصہ</h3>
+<div id="paymentSummaryContainer">
+<table id="paymentSummaryTable">
+<thead>
+<tr>
+<th>زمرہ</th>
+<th>ادائیگیوں کی تعداد</th>
+<th>کل رقم</th>
+</tr>
+</thead>
+<tbody id="paymentSummaryTableBody">
+<!-- Payment summary will be displayed here -->
+</tbody>
+</table>
+</div>
+</div>
+<div class="export-import">
+<h3>ڈیٹا برآمد/درآمد کریں</h3>
+<p>اپنے زکٰوۃ کے ڈیٹا کو بیک اپ یا دوسرے ڈیوائس پر منتقل کرنے کے لیے، آپ اسے برآمد اور درآمد کر سکتے ہیں۔</p>
+<div class="action-buttons">
+<button class="btn btn-primary" id="exportData" type="button">ڈیٹا برآمد کریں</button>
+<input accept=".json" id="importFileInput" style="display: none;" type="file"/>
+<button class="btn btn-warning" id="importDataBtn" type="button">ڈیٹا درآمد کریں</button>
+</div>
+</div>
+</div>
+<!-- Settings Tab -->
+<div class="tab-content" id="settings">
+<h2>ترتیبات</h2>
+<div class="card">
+<h3>قیمت کی ترتیبات</h3>
+<form id="priceSettingsForm">
+<div class="form-flex">
+<div class="form-group">
+<label for="goldPrice">سونے کی قیمت (فی تولہ):</label>
+<input id="goldPrice" min="0" placeholder="مثال: 180000" type="number"/>
+</div>
+<div class="form-group">
+<label for="silverPrice">چاندی کی قیمت (فی تولہ):</label>
+<input id="silverPrice" min="0" placeholder="مثال: 3000" type="number"/>
+</div>
+</div>
+<button class="btn btn-primary" id="saveSettings" type="button">ترتیبات محفوظ کریں</button>
+</form>
+</div>
+<div class="card">
+<h3>یاددہانی کی ترتیبات</h3>
+<form id="reminderSettingsForm">
+<div class="form-group">
+<label for="zakatAnniversaryDate">آپ کی سالانہ زکٰوۃ کی تاریخ:</label>
+<input id="zakatAnniversaryDate" type="date"/>
+</div>
+<div class="form-group">
+<label for="enableReminders">یاددہانیاں فعال کریں:</label>
+<select id="enableReminders">
+<option value="yes">جی ہاں</option>
+<option value="no">نہیں</option>
+</select>
+</div>
+<button class="btn btn-primary" id="saveReminderSettings" type="button">ترتیبات محفوظ کریں</button>
+</form>
+</div>
+<div class="card">
+<h3>ڈیٹا مینجمنٹ</h3>
+<p>احتیاط سے استعمال کریں: آپ اپنا سارا ڈیٹا مکمل طور پر صاف کر سکتے ہیں۔ یہ عمل ناقابل واپسی ہے!</p>
+<button class="btn btn-danger" id="clearAllData" type="button">سارا ڈیٹا صاف کریں</button>
+</div>
+</div>
+<!-- Help Tab -->
+<div class="tab-content" id="help">
+<h2>مدد</h2>
+<div class="help-section">
+<h3>زکٰوۃ کیا ہے؟</h3>
+<p>زکٰوۃ اسلام کے پانچ بنیادی ارکان میں سے ایک ہے۔ یہ ایک مالی عبادت ہے جس میں نصاب سے زائد دولت کا 2.5% مستحق افراد کو دیا جاتا ہے۔</p>
+</div>
+<div class="help-section">
+<h3>زکٰوۃ کس پر واجب ہے؟</h3>
+<p>زکٰوۃ ہر اس مسلمان پر واجب ہے جو بالغ ہو، عقل مند ہو اور نصاب کے برابر یا اس سے زیادہ دولت کا مالک ہو۔</p>
+</div>
+<div class="help-section">
+<h3>نصاب کیا ہے؟</h3>
+<p>نصاب وہ کم از کم مقدار ہے جس کے مالک ہونے پر زکٰوۃ واجب ہوتی ہے۔ یہ درج ذیل میں سے کسی ایک کے برابر ہو سکتا ہے:</p>
+<ul>
+<li>7.5 تولے سونا (اگر صرف سونا ہے)</li>
+<li>52.5 تولے چاندی (اگر صرف چاندی ہے)</li>
+<li>52.5 تولے چاندی کی قیمت کے برابر دولت (اگر مختلف اقسام کی دولت ہے یا سونا یا چاندی کے علاوہ کوئی ایک قسم کی دولت ہے)</li>
+</ul>
+</div>
+<div class="help-section">
+<h3>زکٰوۃ کس پر ادا کی جا سکتی ہے؟</h3>
+<p>قرآن میں زکٰوۃ کے آٹھ مصارف بیان کیے گئے ہیں:</p>
+<ul>
+<li>فقیر: وہ لوگ جن کے پاس بنیادی ضروریات پوری کرنے کے لیے کافی دولت نہیں ہے</li>
+<li>مسکین: وہ لوگ جو شدید غربت میں ہیں</li>
+<li>عاملین: زکٰوۃ اکٹھا کرنے والے</li>
+<li>مؤلفۃ القلوب: وہ لوگ جنہیں اسلام کی طرف مائل کرنا مقصود ہو</li>
+<li>رقاب: غلامی سے آزادی</li>
+<li>غارمین: قرض دار لوگ</li>
 <li>فی سبیل اللہ: اللہ کی راہ میں</li>
-                        <li>ابن السبیل: مسافر جو سفر میں پھنس گیا ہو</li>
-                    </ul>
-                </div>
-                
-                <div class="help-section">
-                    <h3>ایپ کے استعمال کے لیے ہدایات</h3>
-                    <h4>زکٰوۃ کیلکولیٹر</h4>
-                    <p>1. اپنے تمام اثاثے درج کریں (سونا، چاندی، نقد، تجارتی اموال، وصولی)</p>
-                    <p>2. اپنے واجبات (قرض) درج کریں</p>
-                    <p>3. "زکٰوۃ کا حساب کریں" بٹن پر کلک کریں</p>
-                    <p>4. اپنے حساب کو محفوظ کرنے کے لیے "محفوظ کریں" بٹن پر کلک کریں</p>
-                    
-                    <h4>زکٰوۃ مینجمنٹ</h4>
-                    <p>1. اپنی زکٰوۃ کی ادائیگیاں ریکارڈ کریں</p>
-                    <p>2. پچھلے حسابات اور ادائیگیوں کا جائزہ لیں</p>
-                    
-                    <h4>رپورٹس</h4>
-                    <p>1. اپنی زکٰوۃ کے حسابات اور ادائیگیوں کا خلاصہ دیکھیں</p>
-                    <p>2. اپنا ڈیٹا برآمد یا درآمد کریں</p>
-                    
-                    <h4>ترتیبات</h4>
-                    <p>1. سونے اور چاندی کی تازہ ترین قیمتیں درج کریں</p>
-                    <p>2. اپنی سالانہ زکٰوۃ کی تاریخ سیٹ کریں</p>
-                    <p>3. یاددہانیاں فعال یا غیر فعال کریں</p>
-                </div>
-                
-                <div class="help-section">
-                    <h3>اکثر پوچھے گئے سوالات</h3>
-                    <h4>کیا زکٰوۃ صرف نقد رقم پر واجب ہے؟</h4>
-                    <p>نہیں، زکٰوۃ سونے، چاندی، نقد، تجارتی اموال، مویشی اور کھیتی پر واجب ہے۔</p>
-                    
-                    <h4>کیا قرض کی ادائیگی کے لیے رکھی گئی رقم پر زکٰوۃ واجب ہے؟</h4>
-                    <p>نہیں، قرض کی ادائیگی کے لیے مختص رقم کو کل دولت سے کم کر دیا جاتا ہے۔</p>
-                    
-                    <h4>کیا ذاتی استعمال کی اشیاء پر زکٰوۃ ہے؟</h4>
-                    <p>نہیں، آپ کے ذاتی استعمال کی اشیاء جیسے گھر، گاڑی، کپڑے وغیرہ پر زکٰوۃ واجب نہیں ہے۔</p>
-                    
-                    <h4>زکٰوۃ کتنی بار ادا کرنی چاہیے؟</h4>
-                    <p>زکٰوۃ سالانہ واجب ہوتی ہے، یعنی ہر قمری سال (حجری سال) کے بعد۔</p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Edit Payment Modal -->
-    <div id="editPaymentModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" id="closeEditPaymentModal">&times;</span>
-            <h2>ادائیگی میں ترمیم کریں</h2>
-            <form id="editPaymentForm">
-                <input type="hidden" id="editPaymentId">
-                <div class="form-group">
-                    <label for="editPaymentAmount">رقم (روپے میں):</label>
-                    <input type="number" id="editPaymentAmount" min="0" required>
-                </div>
-                <div class="form-group">
-                    <label for="editPaymentDate">ادائیگی کی تاریخ:</label>
-                    <input type="date" id="editPaymentDate" required>
-                </div>
-                <div class="form-group">
-                    <label for="editRecipient">وصول کنندہ:</label>
-                    <input type="text" id="editRecipient">
-                </div>
-                <div class="form-group">
-                    <label for="editPaymentCategory">زمرہ:</label>
-                    <select id="editPaymentCategory">
-                        <option value="فقیر">فقیر</option>
-                        <option value="مسکین">مسکین</option>
-                        <option value="عاملین">عاملین</option>
-                        <option value="مؤلفۃ القلوب">مؤلفۃ القلوب</option>
-                        <option value="رقاب">رقاب</option>
-                        <option value="غارمین">غارمین</option>
-                        <option value="فی سبیل اللہ">فی سبیل اللہ</option>
-                        <option value="ابن السبیل">ابن السبیل</option>
-                        <option value="دیگر">دیگر</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="editPaymentNotes">نوٹس (اختیاری):</label>
-                    <textarea id="editPaymentNotes" rows="3"></textarea>
-                </div>
-                <button type="button" id="updatePayment" class="btn btn-primary">اپ ڈیٹ کریں</button>
-            </form>
-        </div>
-    </div>
-
-    <!-- View Calculation Details Modal -->
-    <div id="calculationDetailsModal" class="modal">
-        <div class="modal-content">
-            <span class="close-btn" id="closeCalculationDetailsModal">&times;</span>
-            <h2>زکٰوۃ کا حساب تفصیل</h2>
-            <div id="calculationDetailsContent">
-                <!-- Calculation details will be displayed here -->
-            </div>
-        </div>
-    </div>
-
-    <!-- Notification -->
-    <div id="notification" class="notification"></div>
-
-    <script>
+<li>ابن السبیل: مسافر جو سفر میں پھنس گیا ہو</li>
+</ul>
+</div>
+<div class="help-section">
+<h3>ایپ کے استعمال کے لیے ہدایات</h3>
+<h4>زکٰوۃ کیلکولیٹر</h4>
+<p>1. اپنے تمام اثاثے درج کریں (سونا، چاندی، نقد، تجارتی اموال، وصولی)</p>
+<p>2. اپنے واجبات (قرض) درج کریں</p>
+<p>3. "زکٰوۃ کا حساب کریں" بٹن پر کلک کریں</p>
+<p>4. اپنے حساب کو محفوظ کرنے کے لیے "محفوظ کریں" بٹن پر کلک کریں</p>
+<h4>زکٰوۃ مینجمنٹ</h4>
+<p>1. اپنی زکٰوۃ کی ادائیگیاں ریکارڈ کریں</p>
+<p>2. پچھلے حسابات اور ادائیگیوں کا جائزہ لیں</p>
+<h4>رپورٹس</h4>
+<p>1. اپنی زکٰوۃ کے حسابات اور ادائیگیوں کا خلاصہ دیکھیں</p>
+<p>2. اپنا ڈیٹا برآمد یا درآمد کریں</p>
+<h4>ترتیبات</h4>
+<p>1. سونے اور چاندی کی تازہ ترین قیمتیں درج کریں</p>
+<p>2. اپنی سالانہ زکٰوۃ کی تاریخ سیٹ کریں</p>
+<p>3. یاددہانیاں فعال یا غیر فعال کریں</p>
+</div>
+<div class="help-section">
+<h3>اکثر پوچھے گئے سوالات</h3>
+<h4>کیا زکٰوۃ صرف نقد رقم پر واجب ہے؟</h4>
+<p>نہیں، زکٰوۃ سونے، چاندی، نقد، تجارتی اموال، مویشی اور کھیتی پر واجب ہے۔</p>
+<h4>کیا قرض کی ادائیگی کے لیے رکھی گئی رقم پر زکٰوۃ واجب ہے؟</h4>
+<p>نہیں، قرض کی ادائیگی کے لیے مختص رقم کو کل دولت سے کم کر دیا جاتا ہے۔</p>
+<h4>کیا ذاتی استعمال کی اشیاء پر زکٰوۃ ہے؟</h4>
+<p>نہیں، آپ کے ذاتی استعمال کی اشیاء جیسے گھر، گاڑی، کپڑے وغیرہ پر زکٰوۃ واجب نہیں ہے۔</p>
+<h4>زکٰوۃ کتنی بار ادا کرنی چاہیے؟</h4>
+<p>زکٰوۃ سالانہ واجب ہوتی ہے، یعنی ہر قمری سال (حجری سال) کے بعد۔</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Edit Payment Modal -->
+<div class="modal" id="editPaymentModal">
+<div class="modal-content">
+<span class="close-btn" id="closeEditPaymentModal">×</span>
+<h2>ادائیگی میں ترمیم کریں</h2>
+<form id="editPaymentForm">
+<input id="editPaymentId" type="hidden"/>
+<div class="form-group">
+<label for="editPaymentAmount">رقم (روپے میں):</label>
+<input id="editPaymentAmount" min="0" required="" type="number"/>
+</div>
+<div class="form-group">
+<label for="editPaymentDate">ادائیگی کی تاریخ:</label>
+<input id="editPaymentDate" required="" type="date"/>
+</div>
+<div class="form-group">
+<label for="editRecipient">وصول کنندہ:</label>
+<input id="editRecipient" type="text"/>
+</div>
+<div class="form-group">
+<label for="editPaymentCategory">زمرہ:</label>
+<select id="editPaymentCategory">
+<option value="فقیر">فقیر</option>
+<option value="مسکین">مسکین</option>
+<option value="عاملین">عاملین</option>
+<option value="مؤلفۃ القلوب">مؤلفۃ القلوب</option>
+<option value="رقاب">رقاب</option>
+<option value="غارمین">غارمین</option>
+<option value="فی سبیل اللہ">فی سبیل اللہ</option>
+<option value="ابن السبیل">ابن السبیل</option>
+<option value="دیگر">دیگر</option>
+</select>
+</div>
+<div class="form-group">
+<label for="editPaymentNotes">نوٹس (اختیاری):</label>
+<textarea id="editPaymentNotes" rows="3"></textarea>
+</div>
+<button class="btn btn-primary" id="updatePayment" type="button">اپ ڈیٹ کریں</button>
+</form>
+</div>
+</div>
+<!-- View Calculation Details Modal -->
+<div class="modal" id="calculationDetailsModal">
+<div class="modal-content">
+<span class="close-btn" id="closeCalculationDetailsModal">×</span>
+<h2>زکٰوۃ کا حساب تفصیل</h2>
+<div id="calculationDetailsContent">
+<!-- Calculation details will be displayed here -->
+</div>
+</div>
+</div>
+<!-- Notification -->
+<div class="notification" id="notification"></div>
+<script>
         // IndexedDB Setup
         let db;
         const DB_NAME = 'ZakatManagerDB';
@@ -2002,5 +1946,5 @@
             showNotification('ایپلیکیشن شروع کرنے میں خرابی۔ براہ کرم دوبارہ کوشش کریں۔', 5000);
         });
     </script>
-</body>
+<script src="./pwa-register.js" type="module"></script></body>
 </html>
