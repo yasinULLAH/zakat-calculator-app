@@ -3498,5 +3498,12 @@
     "silver": 6767,
     "unit": "PKR per Tola",
     "timestamp": "30/11/2026, 10:30:42 am"
+  },
+  {
+    "date": "2026-12-01",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "01/12/2026, 6:26:10 pm"
   }
 ]
