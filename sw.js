@@ -65,8 +65,12 @@ if (workbox) {
         "revision": "bd94a6fd2014172f73a9316945ab2e16"
     },
     {
+        "url": "CLIENT-README.md",
+        "revision": "88acabbea9746e725c2a1124e538466a"
+    },
+    {
         "url": "index.html",
-        "revision": "1b65c5aa828bfcd4a25b4e758046ac26"
+        "revision": "f51402f8d7b5e3a9baa276fd1e747220"
     },
     {
         "url": "logo.png",
@@ -78,11 +82,11 @@ if (workbox) {
     },
     {
         "url": "manifest.json",
-        "revision": "eceaefa4be0fa776ece1636457b8a8aa"
+        "revision": "69db3cd1f2d5c4adc14eb6876f6ecba0"
     },
     {
         "url": "offline.html",
-        "revision": "7656c61e25225c4fcc77cb000be6d527"
+        "revision": "ad17d01f02bb01615fbc0509f5aee82a"
     },
     {
         "url": "package.json",
@@ -94,15 +98,15 @@ if (workbox) {
     },
     {
         "url": "pwa-register.js",
-        "revision": "7f58bbe80d4e890922b5752d61af5109"
+        "revision": "3ec872e4f752840ad8f85922ff6cebe7"
     },
     {
         "url": "README.md",
-        "revision": "111afdec1d7c889ac2275215ddc530f1"
+        "revision": "e18ff4986f949775dd9e51c9484f1e97"
     },
     {
         "url": "sw.js",
-        "revision": "f0786da80b3adc8eef21c0bc193826f2"
+        "revision": "6aabb8a51ba32c02bb6bd5a13dd6547e"
     },
     {
         "url": "ui-enhancements.js",
@@ -321,6 +325,10 @@ if (workbox) {
         "revision": "7630e38dad4ec04a02a84d481b8c8917"
     },
     {
+        "url": "legacy/php/zakat_app.db",
+        "revision": "851d09733bf0b12c9da892e9daa654dc"
+    },
+    {
         "url": "legacy/php/alternates/index.php",
         "revision": "e47d867b815a605c4128fbfa877a3910"
     },
@@ -331,6 +339,10 @@ if (workbox) {
     {
         "url": "legacy/php/alternates/index3.php",
         "revision": "ab3b005d7db18804fe25183be4129a24"
+    },
+    {
+        "url": "legacy/php/alternates/zakat.db",
+        "revision": "45b942bd65a134756a55461cf43ea583"
     },
     {
         "url": "public/apple-touch-icon.png",

@@ -4,7 +4,10 @@
 <head>
 <base href="./"/>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <meta content="light" name="color-scheme"/>
 <title>زکوٰۃ مینیجر</title>
 <link href="favicon.ico" rel="icon" type="image/x-icon"/>
@@ -1013,6 +1016,1624 @@
         }
     </style>
 <link href="app-ux.css" rel="stylesheet"/>
+<style id="pro-ui-ux-styles">
+:root {
+  --canvas: #f5f6f8;
+  --surface: #ffffff;
+  --surface-subtle: #f9fafb;
+  --surface-muted: #f3f4f6;
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --accent: #0f6b4e;
+  --accent-hover: #0b553e;
+  --accent-soft: #ecfdf5;
+  --accent-line: #a7f3d0;
+  --accent-ring: rgba(15, 107, 78, 0.14);
+  --ink: #111827;
+  --ink-2: #374151;
+  --ink-3: #6b7280;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --danger-line: #fecaca;
+  --success: #15803d;
+  --success-soft: #f0fdf4;
+  --success-line: #bbf7d0;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --warn-line: #fde68a;
+  --info-bar: #2563eb;
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.03);
+  --shadow-md: 0 10px 25px -6px rgba(17, 24, 39, 0.10), 0 4px 10px -4px rgba(17, 24, 39, 0.05);
+  --font-ui: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  --font-display: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+  --primary-color: #0f6b4e;
+  --primary-light: #15805d;
+  --primary-dark: #0b553e;
+  --secondary-color: #f5f6f8;
+  --background-color: #ffffff;
+  --text-color: #111827;
+  --text-light: #6b7280;
+  --border-color: #e5e7eb;
+  --font-family: var(--font-ui);
+}
+
+body.font-nastaliq {
+  --font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
+  line-height: 2;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: var(--font-family);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== GUARANTEED NATIVE BROWSER SCROLLBAR ===== */
+html {
+  overflow-y: scroll !important;
+  overflow-x: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  background-color: var(--canvas);
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+body {
+  overflow-y: visible !important;
+  overflow-x: visible !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 100vh;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+  border: 2px solid #f1f5f9;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+input[type="number"],
+.tabular-num,
+#summary-due-amount,
+#summary-paid-amount,
+#summary-remaining-amount {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-ui);
+}
+
+/* ===== KILL GARISH RAINBOW ICON COLORS ===== */
+nav ul li button i,
+#tab-dash i, #tab-calc i, #tab-ushr i, #tab-ushr > i, #tab-fidy i,
+#tab-hija i, #tab-mira i, #tab-pay i, #tab-hist i,
+#tab-rep i, #tab-char i, #tab-info i, #tab-set i {
+  color: var(--ink-3) !important;
+}
+.form-group label i {
+  color: var(--ink-3) !important;
+  font-size: 0.92rem;
+}
+.deduction-panel .form-group label i,
+.deduction-panel .sub-panel-title i {
+  color: var(--danger) !important;
+}
+
+/* ===== FULL-BLEED MODERN FINTECH DESKTOP SHELL ===== */
+.container {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  grid-template-rows: 60px 1fr;
+  grid-template-areas:
+    "header header"
+    "nav main";
+  min-height: 100vh;
+  transition: grid-template-columns 0.2s ease;
+}
+body.sidebar-collapsed .container {
+  grid-template-columns: 68px minmax(0, 1fr);
+}
+
+/* ===== CALM, CRISP WHITE TOP APP BAR ===== */
+header {
+  grid-area: header;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0 1.25rem;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: right;
+  position: sticky;
+  top: 0;
+  z-index: 45;
+}
+.header-brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+.sidebar-toggle-btn {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--ink-3);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  flex-shrink: 0;
+}
+.sidebar-toggle-btn:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+.brand-titles {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+header h1 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  white-space: nowrap;
+}
+header h1 .bi-moon-stars-fill {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent) !important;
+  border: 1px solid var(--accent-line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+header .header-subtitle {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  margin: 0;
+  padding-right: 0.65rem;
+  border-right: 1px solid var(--line);
+  white-space: nowrap;
+}
+.mobile-screen-title {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+.header-meta-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+#islamic-date-display {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  font-size: 0.78rem !important;
+  font-weight: 500;
+  margin: 0 !important;
+  min-height: auto !important;
+  text-align: center !important;
+  white-space: nowrap;
+}
+#islamic-date-display:empty {
+  display: none;
+}
+.offline-chip {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-line);
+  color: var(--warn);
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  margin: 0;
+  white-space: nowrap;
+}
+.topbar-btn {
+  padding: 0.4rem 0.78rem;
+  border-radius: 9px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+  white-space: nowrap;
+  gap: 0.35rem;
+}
+.topbar-btn:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+.topbar-btn.topbar-cta {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+.topbar-btn.topbar-cta:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+.mobile-settings-shortcut {
+  display: none;
+}
+
+/* ===== CLEAN DOCKED WHITE SIDEBAR ===== */
+nav {
+  grid-area: nav;
+  float: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0.75rem 0.65rem 1.25rem;
+  background: var(--surface);
+  border: none;
+  border-left: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  position: sticky;
+  top: 60px;
+  height: calc(100vh - 60px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+  padding: 0;
+}
+nav ul li.nav-section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9ca3af;
+  padding: 0.75rem 0.7rem 0.25rem;
+  letter-spacing: 0.02em;
+}
+nav ul li.nav-section-label:first-child {
+  padding-top: 0.2rem;
+}
+nav ul li button {
+  width: 100%;
+  justify-content: flex-start;
+  padding: 0.52rem 0.7rem;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: transparent;
+  gap: 0.62rem;
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+nav ul li button i {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.98rem;
+  flex-shrink: 0;
+}
+nav ul li button:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+  transform: none;
+  box-shadow: none;
+}
+nav ul li button:hover i {
+  color: var(--ink) !important;
+}
+nav ul li button.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: none;
+}
+nav ul li button.active i {
+  color: var(--accent) !important;
+}
+body.sidebar-collapsed nav {
+  padding: 0.65rem 0.45rem;
+}
+body.sidebar-collapsed nav ul li.nav-section-label {
+  display: none;
+}
+body.sidebar-collapsed nav ul li button {
+  justify-content: center;
+  padding: 0.58rem;
+}
+body.sidebar-collapsed nav ul li button span {
+  display: none;
+}
+
+/* ===== MAIN WORKSPACE CANVAS ===== */
+main {
+  grid-area: main;
+  min-width: 0;
+  display: block;
+  padding: 1.25rem 1.75rem 2.25rem;
+  overflow-x: clip;
+}
+.tab-content.card {
+  max-width: 1180px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-xs);
+  padding: 1.35rem 1.55rem;
+  animation: calmFade 0.2s ease-out;
+}
+@keyframes calmFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.tab-head-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+.tab-head-bar h2 {
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+.tab-head-bar h2 i {
+  color: var(--accent) !important;
+  font-size: 1.08rem;
+}
+.tab-head-sub {
+  font-size: 0.82rem;
+  color: var(--ink-3);
+  margin: 0;
+}
+h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.65rem;
+  margin-bottom: 1rem;
+}
+h3 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.45rem;
+  margin-bottom: 0.85rem;
+}
+h3.table-header, h3.section-header {
+  text-align: right;
+  margin-top: 1.15rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.45rem;
+}
+h3.table-header::before, h3.section-header::before {
+  display: none;
+}
+
+/* ===== CLEAN, RESTRAINED FORM CONTROLS & BUTTONS ===== */
+.form-grid {
+  gap: 0.85rem 1rem;
+}
+.form-grid.single-col {
+  max-width: none;
+  margin: 0;
+}
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 0.32rem;
+  gap: 0.35rem;
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.56rem 0.78rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--ink);
+  font-size: 0.92rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+  border-color: #9ca3af;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-ring);
+  background: #ffffff;
+}
+textarea {
+  min-height: 68px;
+}
+.field-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  margin-top: 0.22rem;
+}
+.real-time-value {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-top: 0.18rem;
+  min-height: 1.1em;
+}
+button, .button-like-label {
+  padding: 0.56rem 1.05rem;
+  border-radius: 9px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  background-color: var(--accent);
+  color: #ffffff;
+  border: 1px solid transparent;
+  box-shadow: var(--shadow-xs);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+button:hover, .button-like-label:hover {
+  background-color: var(--accent-hover);
+  transform: none;
+  box-shadow: var(--shadow-xs);
+}
+button:active {
+  transform: scale(0.985);
+}
+button.secondary {
+  background: #ffffff;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  box-shadow: none;
+}
+button.secondary:hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+  border-color: #9ca3af;
+}
+button.danger {
+  background: var(--danger);
+  color: #ffffff;
+}
+button.danger:hover {
+  background: #b91c1c;
+}
+button.btn-ghost {
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8rem;
+  box-shadow: none;
+}
+button.btn-ghost:hover {
+  background: var(--surface-muted);
+  color: var(--accent);
+  border-color: var(--line-strong);
+}
+.form-actions {
+  margin-top: 0.9rem;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+/* ===== CALM CALLOUTS ===== */
+.info-area {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-right: 3px solid var(--info-bar);
+  color: var(--ink-2);
+  border-radius: 10px;
+  padding: 0.72rem 0.95rem;
+  margin-bottom: 0.95rem;
+  font-size: 0.84rem;
+}
+.info-area i {
+  color: var(--info-bar);
+}
+#anniversary-reminder:empty,
+#upcoming-installments-area:empty {
+  display: none;
+  margin: 0;
+  padding: 0;
+}
+.result-area {
+  background: var(--success-soft);
+  border: 1px solid var(--success-line);
+  border-right: 3px solid var(--accent);
+  color: #14532d;
+  border-radius: 11px;
+  padding: 0.95rem 1.1rem;
+  margin-top: 0.9rem;
+}
+.result-area h3 {
+  color: #14532d;
+}
+
+/* ===== CLEAN SECTION CONTAINERS (NO HEAVY NESTED BOXES) ===== */
+.sub-panel {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+.sub-panel-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.sub-panel-title i {
+  color: var(--accent);
+}
+.sub-panel.deduction-panel {
+  background: #fffafa;
+  border-color: var(--danger-line);
+}
+.sub-panel.deduction-panel .sub-panel-title {
+  color: #991b1b;
+}
+
+/* ===== DASHBOARD ===== */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.quick-action {
+  background: var(--surface-subtle);
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0.62rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: none;
+  justify-content: flex-start;
+  gap: 0.55rem;
+}
+.quick-action i {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  color: var(--accent) !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+.quick-action:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 1rem 1.1rem;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.summary-card:hover {
+  transform: none;
+  border-color: var(--line-strong);
+  box-shadow: var(--shadow-sm);
+}
+.summary-icon {
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  font-size: 1.22rem;
+}
+#summary-due-card .summary-icon {
+  background-color: var(--danger-soft) !important;
+  color: var(--danger) !important;
+  border: 1px solid var(--danger-line);
+}
+#summary-paid-card .summary-icon {
+  background-color: var(--success-soft) !important;
+  color: var(--success) !important;
+  border: 1px solid var(--success-line);
+}
+#summary-remaining-card .summary-icon {
+  background-color: var(--warn-soft) !important;
+  color: var(--warn) !important;
+  border: 1px solid var(--warn-line);
+}
+.summary-content p {
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.summary-content h3 {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0.15rem;
+}
+.dash-progress-card {
+  margin-top: 0.9rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0.72rem 1rem;
+  display: none;
+}
+.dash-progress-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 0.45rem;
+}
+.dash-progress-track {
+  height: 7px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.dash-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.45s ease;
+}
+.dash-bento-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: stretch;
+}
+.dash-bento-lower .chart-container {
+  margin-top: 0 !important;
+  max-height: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 13px;
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+}
+.milestones-panel {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 1rem 1.1rem;
+}
+.milestones-panel h3.section-header {
+  margin-top: 0;
+}
+#milestones-container {
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.65rem;
+}
+.chart-stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+#payment-category-chart {
+  position: static !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  margin: 0 auto !important;
+  max-width: 260px !important;
+  max-height: 260px !important;
+}
+#yearly-comparison-chart {
+  max-height: 260px !important;
+  width: 100% !important;
+}
+
+/* ===== CALCULATOR SPLIT WORKSPACE ===== */
+.calc-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.95fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+.calc-form-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.calc-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.calc-row-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.calc-side-panel {
+  position: sticky;
+  top: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+.live-preview-card {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--accent);
+  border-radius: 13px;
+  padding: 1.05rem 1.15rem;
+  box-shadow: var(--shadow-sm);
+}
+.live-preview-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.55rem;
+}
+.live-preview-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.live-preview-label i {
+  color: var(--accent);
+}
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--surface-muted);
+  color: var(--ink-2);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+.live-badge.eligible {
+  background: var(--success-soft);
+  color: var(--success);
+  border: 1px solid var(--success-line);
+}
+.live-badge.below {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid var(--warn-line);
+}
+.live-zakat-amount {
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin: 0.15rem 0 0.75rem;
+}
+.live-stats-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem;
+}
+.live-stats-row span {
+  display: block;
+  color: var(--ink-3);
+  font-size: 0.73rem;
+}
+.live-stats-row strong {
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+}
+.prices-strip-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.prices-strip-wrap .info-area {
+  margin-bottom: 0;
+}
+
+/* ===== TOOL SPLIT GRIDS & CHIPS ===== */
+.tool-split-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+.preset-chips-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.85rem;
+}
+.chip-btn {
+  background: #ffffff;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.77rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+.chip-btn:hover,
+.chip-btn.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-line);
+}
+#fidya-kaffara details {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 0.65rem;
+}
+#fidya-kaffara summary {
+  cursor: pointer;
+  color: var(--ink);
+  font-weight: 600;
+}
+#fidya-kaffara details ul {
+  margin-top: 0.5rem;
+  padding-right: 1.2rem;
+  font-size: 0.86rem;
+  color: var(--ink-2);
+}
+
+/* ===== MIRAS WORKSPACE ===== */
+.miras-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.miras-estate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.miras-net-pill {
+  margin-top: 0.7rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.83rem;
+  color: var(--ink-2);
+}
+.miras-net-pill strong {
+  color: var(--accent);
+  font-size: 0.96rem;
+}
+.miras-will-warn {
+  color: var(--danger);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.miras-spouse-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+.spouse-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  padding: 0.4rem 0.82rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  transition: all 0.15s ease;
+}
+.spouse-pill:has(input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.miras-heirs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem 0.85rem;
+}
+.stepper-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.stepper-wrap input {
+  text-align: center !important;
+  font-weight: 700;
+  padding: 0.48rem 0.3rem;
+}
+.stepper-btn {
+  width: 34px;
+  height: 36px;
+  padding: 0;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--ink-2);
+  border: 1px solid var(--line-strong);
+  font-size: 1rem;
+  font-weight: 700;
+  box-shadow: none;
+  flex-shrink: 0;
+}
+.stepper-btn:hover {
+  background: var(--surface-muted);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.check-card {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 0.56rem 0.8rem;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+  color: var(--ink-2);
+  transition: all 0.15s ease;
+}
+.check-card:has(input:checked) {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.check-card.is-dimmed {
+  opacity: 0.52;
+}
+.check-card input.big-checkbox {
+  width: 1.12rem;
+  height: 1.12rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.miras-special-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+/* ===== PAYMENTS ===== */
+.payments-workspace {
+  display: grid;
+  grid-template-columns: minmax(330px, 0.92fr) minmax(0, 1.38fr);
+  gap: 1.15rem;
+  align-items: start;
+}
+.payments-history-toolbar {
+  display: grid;
+  grid-template-columns: minmax(145px, 0.75fr) minmax(0, 1.25fr);
+  gap: 0.7rem;
+  align-items: end;
+  margin-bottom: 0.7rem;
+}
+.payments-history-toolbar .form-group {
+  margin-bottom: 0;
+}
+.table-container {
+  margin-top: 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #ffffff;
+  overflow-x: auto;
+}
+table {
+  min-width: 540px;
+}
+th {
+  background: var(--surface-subtle);
+  color: var(--ink-3);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.65rem 0.78rem;
+  border-top: none;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+td {
+  padding: 0.65rem 0.78rem;
+  font-size: 0.85rem;
+  color: var(--ink-2);
+  border-bottom: 1px solid #f3f4f6;
+}
+tbody tr:hover {
+  background: var(--surface-subtle);
+}
+.count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-muted);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-right: 0.35rem;
+}
+
+/* ===== HISTORY / REPORTS / SETTINGS / INFO ===== */
+#history-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.8rem;
+}
+#history-list .placeholder-text {
+  grid-column: 1 / -1;
+}
+.history-item {
+  margin-bottom: 0;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0.9rem 1.05rem;
+}
+.history-item:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  box-shadow: none;
+}
+.reports-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+.reports-toolbar .form-group {
+  min-width: 190px;
+  flex: 1 1 200px;
+  max-width: 260px;
+}
+.reports-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.reports-toolbar .report-actions,
+.reports-toolbar .data-actions {
+  margin: 0;
+}
+.reports-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 1rem;
+  align-items: start;
+}
+.reports-bento .chart-container {
+  margin-top: 0 !important;
+  border: 1px solid var(--line);
+  box-shadow: none;
+  border-radius: 12px;
+}
+.settings-grid,
+.settings-extras-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.settings-extras-grid {
+  margin-top: 1rem;
+}
+.settings-extras-grid .sub-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.settings-extras-grid .data-actions {
+  margin-top: 0;
+  justify-content: flex-start;
+}
+.lang-switcher {
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  padding: 0.25rem;
+  border-radius: 10px;
+  width: fit-content;
+  margin: 0 auto 1rem;
+}
+.lang-switcher button {
+  border-radius: 7px;
+  padding: 0.38rem 0.88rem;
+  background: transparent;
+  color: var(--ink-2);
+  box-shadow: none;
+}
+.lang-switcher button.active {
+  background: #ffffff;
+  color: var(--accent);
+  box-shadow: var(--shadow-xs);
+}
+#info details {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 0.65rem;
+}
+#charity-list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.85rem;
+}
+
+/* ===== MODALS ===== */
+.modal-overlay {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  background: rgba(17, 24, 39, 0.45);
+  padding: 1rem;
+}
+.modal-content {
+  max-width: 500px;
+  width: 100%;
+  max-height: 86vh;
+  border-radius: 16px;
+  padding: 1.4rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+}
+
+/* ===== MOBILE NATIVE BAR & SHEET (HIDDEN ON DESKTOP) ===== */
+.mobile-bottom-nav,
+.mobile-sheet-backdrop,
+.mobile-more-sheet {
+  display: none;
+}
+
+/* ===== MEDIUM SCREENS ===== */
+@media (max-width: 1240px) {
+  .payments-workspace {
+    grid-template-columns: 1fr;
+  }
+  .miras-estate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1100px) {
+  .calc-workspace,
+  .dash-bento-lower,
+  .reports-bento,
+  .tool-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .calc-side-panel {
+    position: static;
+  }
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ===== MOBILE-FIRST NATIVE APP SHELL (< 1024px) ===== */
+@media (max-width: 1023px) {
+  body {
+    font-size: 15px;
+    background: var(--canvas);
+  }
+  .container {
+    display: block;
+    min-height: 100dvh;
+    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+  header {
+    position: sticky;
+    top: 0;
+    height: auto;
+    min-height: 56px;
+    padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.9rem 0.5rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--line);
+  }
+  .sidebar-toggle-btn,
+  header .header-subtitle,
+  .topbar-desktop-only {
+    display: none !important;
+  }
+  .brand-titles {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  header h1 {
+    font-size: 1.08rem;
+  }
+  header h1 .bi-moon-stars-fill {
+    width: 28px;
+    height: 28px;
+    font-size: 0.85rem;
+  }
+  .mobile-screen-title {
+    display: block;
+    font-size: 0.74rem;
+    color: var(--ink-3);
+  }
+  .mobile-settings-shortcut {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 10px;
+  }
+  #islamic-date-display {
+    font-size: 0.72rem !important;
+    padding: 0.22rem 0.52rem;
+    max-width: 132px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  nav {
+    display: none !important;
+  }
+  main {
+    padding: 0.75rem 0.75rem 0.6rem;
+  }
+  .tab-content.card {
+    padding: 1rem;
+    border-radius: 14px;
+    box-shadow: var(--shadow-xs);
+  }
+  .dashboard-grid,
+  .calc-row-2,
+  .calc-row-3,
+  .miras-heirs-grid,
+  .miras-special-grid,
+  .settings-grid,
+  .settings-extras-grid,
+  .payments-history-toolbar {
+    grid-template-columns: 1fr;
+  }
+  .miras-estate-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    min-height: 44px;
+    font-size: 16px;
+    border-radius: 10px;
+  }
+  .form-actions button,
+  .form-actions .button-like-label {
+    min-height: 44px;
+    flex: 1 1 auto;
+    border-radius: 10px;
+  }
+
+  /* Native Frosted Bottom Tab Bar */
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line);
+    padding: 0.3rem 0.3rem calc(0.38rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.1rem;
+  }
+  .mob-nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.16rem;
+    padding: 0.35rem 0.15rem;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-3);
+    border: none;
+    box-shadow: none;
+    font-size: 0.69rem;
+    font-weight: 600;
+    font-family: var(--font-ui) !important;
+    min-height: 50px;
+  }
+  .mob-nav-btn i {
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  .mob-nav-btn:hover {
+    background: transparent;
+    color: var(--accent);
+    box-shadow: none;
+  }
+  .mob-nav-btn:active {
+    transform: scale(0.93);
+  }
+  .mob-nav-btn.active {
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Native Bottom Sheet Drawer */
+  .mobile-sheet-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.4);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    z-index: 70;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .mobile-sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .mobile-more-sheet {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 75;
+    background: #ffffff;
+    border-radius: 22px 22px 0 0;
+    padding: 0.65rem 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -12px 32px -8px rgba(17, 24, 39, 0.18);
+    max-height: 82dvh;
+    overflow-y: auto;
+    transform: translateY(105%);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mobile-more-sheet.open {
+    transform: translateY(0);
+  }
+  .sheet-handle {
+    width: 38px;
+    height: 4px;
+    background: #d1d5db;
+    border-radius: 999px;
+    margin: 0 auto 0.85rem;
+  }
+  .sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+  .sheet-header h3 {
+    border: none;
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+  }
+  .sheet-close-btn {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 999px;
+    background: var(--surface-muted);
+    color: var(--ink-2);
+    box-shadow: none;
+  }
+  .sheet-apps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .sheet-app-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.38rem;
+    padding: 0.78rem 0.4rem;
+    border-radius: 13px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.77rem;
+    font-weight: 600;
+    font-family: var(--font-ui) !important;
+    box-shadow: none;
+  }
+  .sheet-app-tile i {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    color: var(--accent) !important;
+  }
+  .sheet-app-tile.active {
+    background: var(--accent-soft);
+    border-color: var(--accent-line);
+    color: var(--accent);
+  }
+  .sheet-app-tile:active {
+    transform: scale(0.95);
+  }
+
+  /* Native Bottom Sheet Modals on Mobile */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-content {
+    max-width: 100%;
+    width: 100%;
+    border-radius: 22px 22px 0 0;
+    padding: 1.2rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    max-height: 85dvh;
+  }
+  .modal-content::before {
+    content: '';
+    display: block;
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: #d1d5db;
+    margin: -0.3rem auto 0.85rem;
+  }
+  #toast-container {
+    top: calc(10px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 480px) {
+  .miras-estate-grid {
+    grid-template-columns: 1fr;
+  }
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  .mobile-bottom-nav,
+  .mobile-sheet-backdrop,
+  .mobile-more-sheet,
+  .quick-actions,
+  .reports-toolbar,
+  .live-preview-card,
+  .preset-chips-bar,
+  .sidebar-toggle-btn,
+  .header-meta-actions {
+    display: none !important;
+  }
+  .container,
+  .reports-bento {
+    display: block !important;
+    padding: 0 !important;
+  }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">مرکزی مواد پر جائیں</a>
@@ -1039,186 +2660,194 @@
 </div>
 <div class="container">
 <header class="no-print">
-<p id="islamic-date-display" style="text-align: left; font-size: 0.9em; margin-bottom: -10px; min-height: 1.2em;"></p>
+<div class="header-brand-wrap">
+<button aria-label="سائیڈبار کھولیں یا بند کریں" class="sidebar-toggle-btn" id="sidebar-toggle-btn" title="سائیڈبار مختصر/مکمل کریں" type="button"><i class="bi bi-layout-sidebar-inset-reverse"></i></button>
+<div class="brand-titles">
 <h1><i class="bi bi-moon-stars-fill"></i> زکوٰۃ مینیجر</h1>
 <p class="header-subtitle">حساب، ادائیگی کا ریکارڈ اور رپورٹس — سب ایک ہی جگہ</p>
-<p class="offline-chip" hidden="" id="offline-chip"><i class="bi bi-cloud-slash"></i> آف لائن موڈ — آپ کا ڈیٹا محفوظ ہے</p>
+<span class="mobile-screen-title" id="mobile-screen-title">ڈیش بورڈ</span>
+</div>
+</div>
+<div class="header-meta-actions">
+<p id="islamic-date-display"></p>
+<p class="offline-chip" hidden="" id="offline-chip"><i class="bi bi-cloud-slash"></i> آف لائن</p>
+<button class="topbar-btn topbar-desktop-only" id="font-style-toggle" title="خط تبدیل کریں (جدید / نستعلیق)" type="button"><i class="bi bi-fonts"></i> <span>نستعلیق</span></button>
+<button class="topbar-btn topbar-desktop-only" onclick="showTab('payments')" type="button"><i class="bi bi-plus-circle"></i> ادائیگی</button>
+<button class="topbar-btn topbar-cta topbar-desktop-only" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i> نیا حساب</button>
+<button aria-label="سیٹنگز" class="topbar-btn mobile-settings-shortcut" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i></button>
+</div>
 </header>
 <nav aria-label="ایپ کے حصے" class="no-print">
 <ul>
+<li aria-hidden="true" class="nav-section-label">مرکزی انتظام</li>
 <li>
-<button id="tab-dash" onclick="showTab('dashboard')"><i class="bi bi-layout-wtf"></i> <span>ڈیش
-                            بورڈ</span></button>
+<button id="tab-dash" onclick="showTab('dashboard')" title="ڈیش بورڈ"><i class="bi bi-layout-wtf"></i> <span>ڈیش بورڈ</span></button>
 </li>
 <li>
-<button id="tab-calc" onclick="showTab('calculator')"><i class="bi bi-calculator-fill"></i>
-<span>کیلکولیٹر</span></button>
+<button id="tab-calc" onclick="showTab('calculator')" title="زکوٰۃ کیلکولیٹر"><i class="bi bi-calculator-fill"></i> <span>کیلکولیٹر</span></button>
 </li>
 <li>
-<button id="tab-ushr" onclick="showTab('ushr')"><i class="bi bi-tree-fill"></i>
-<span>عشر کیلکولیٹر</span></button>
+<button id="tab-pay" onclick="showTab('payments')" title="ادائیگیاں"><i class="bi bi-cash-coin"></i> <span>ادائیگیاں</span></button>
 </li>
 <li>
-<button id="tab-fidy" onclick="showTab('fidya-kaffara')"><i class="bi bi-shield-fill-exclamation"></i> <span>فدیہ/کفارہ</span></button>
+<button id="tab-hist" onclick="showTab('history')" title="تاریخ"><i class="bi bi-clock-history"></i> <span>تاریخ</span></button>
 </li>
 <li>
-<button id="tab-hija" onclick="showTab('hijri-age')"><i class="bi bi-calendar-heart"></i> <span>ہجری
-                            عمر</span></button>
+<button id="tab-rep" onclick="showTab('reports')" title="رپورٹس"><i class="bi bi-bar-chart-line-fill"></i> <span>رپورٹس</span></button>
+</li>
+<li aria-hidden="true" class="nav-section-label">اسلامی کیلکولیٹرز</li>
+<li>
+<button id="tab-ushr" onclick="showTab('ushr')" title="عشر کیلکولیٹر"><i class="bi bi-tree-fill"></i> <span>عشر کیلکولیٹر</span></button>
 </li>
 <li>
-<button id="tab-mira" onclick="showTab('miras')"><i class="bi bi-diagram-3-fill"></i> <span>میراث
-                            کیلکولیٹر</span></button>
+<button id="tab-fidy" onclick="showTab('fidya-kaffara')" title="فدیہ اور کفارہ"><i class="bi bi-shield-fill-exclamation"></i> <span>فدیہ/کفارہ</span></button>
 </li>
 <li>
-<button id="tab-pay" onclick="showTab('payments')"><i class="bi bi-cash-coin"></i>
-<span>ادائیگیاں</span></button>
+<button id="tab-mira" onclick="showTab('miras')" title="میراث کیلکولیٹر"><i class="bi bi-diagram-3-fill"></i> <span>میراث کیلکولیٹر</span></button>
 </li>
 <li>
-<button id="tab-hist" onclick="showTab('history')"><i class="bi bi-clock-history"></i>
-<span>تاریخ</span></button>
+<button id="tab-hija" onclick="showTab('hijri-age')" title="ہجری عمر"><i class="bi bi-calendar-heart"></i> <span>ہجری عمر</span></button>
+</li>
+<li aria-hidden="true" class="nav-section-label">رہنمائی و سیٹنگز</li>
+<li>
+<button id="tab-char" onclick="showTab('charities')" title="عطیہ دہندگان"><i class="bi bi-building"></i> <span>عطیہ دہندگان</span></button>
 </li>
 <li>
-<button id="tab-rep" onclick="showTab('reports')"><i class="bi bi-bar-chart-line-fill"></i>
-<span>رپورٹس</span></button>
+<button id="tab-info" onclick="showTab('info')" title="معلومات"><i class="bi bi-info-circle-fill"></i> <span>معلومات</span></button>
 </li>
 <li>
-<button id="tab-char" onclick="showTab('charities')"><i class="bi bi-building"></i> <span>عطیہ
-                            دہندگان</span></button>
-</li>
-<li>
-<button id="tab-info" onclick="showTab('info')"><i class="bi bi-info-circle-fill"></i>
-<span>معلومات</span></button>
-</li>
-<li>
-<button id="tab-set" onclick="showTab('settings')"><i class="bi bi-gear-fill"></i>
-<span>سیٹنگز</span></button>
+<button id="tab-set" onclick="showTab('settings')" title="سیٹنگز"><i class="bi bi-gear-fill"></i> <span>سیٹنگز</span></button>
 </li>
 </ul>
 </nav>
 <main id="main-content">
 <div class="tab-content card" id="miras">
-<h2>میراث کیلکولیٹر (Hanafi School)</h2>
-<p>یہ کیلکولیٹر سنی حنفی فقہ کے مطابق وراثت کی تقسیم کا حساب کرتا ہے۔ براہ کرم تمام معلومات درست درج
-                    کریں۔</p>
-<form id="miras-form">
-<h3 class="section-header">مرحلہ 1: ترکہ اور اخراجات</h3>
-<div class="form-grid single-col">
-<div class="form-group">
-<label for="miras-estate"><i class="bi bi-bank"></i> کل قابلِ تقسیم جائیداد (ترکہ):</label>
-<input id="miras-estate" inputmode="decimal" required="" step="any" type="number"/>
+<div class="tab-head-bar">
+<h2><i class="bi bi-diagram-3-fill"></i> میراث کیلکولیٹر (فقہ حنفی)</h2>
+<p class="tab-head-sub">ترکہ، اخراجات اور ورثاء کی تفصیل درج کریں</p>
 </div>
+<form class="miras-sections" id="miras-form">
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-1-circle-fill"></i> مرحلہ 1: ترکہ اور اخراجات</div>
+<div class="miras-estate-grid">
 <div class="form-group">
-<label for="miras-funeral"><i class="bi bi-box-seam"></i> تجہیز و تکفین کے اخراجات:</label>
-<input id="miras-funeral" step="any" type="number" value="0"/>
+<label for="miras-estate"><i class="bi bi-bank"></i> کل جائیداد (ترکہ):</label>
+<input id="miras-estate" inputmode="decimal" placeholder="مثلاً 1000000" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
-<label for="miras-debt"><i class="bi bi-receipt"></i> مرحوم کے ذمہ قرض:</label>
-<input id="miras-debt" step="any" type="number" value="0"/>
+<label for="miras-funeral"><i class="bi bi-box-seam"></i> تجہیز و تکفین:</label>
+<input id="miras-funeral" inputmode="decimal" step="any" type="number" value="0"/>
 </div>
 <div class="form-group">
-<label for="miras-will"><i class="bi bi-pen-fill"></i> جائز وصیت (باقی ترکہ کے 1/3
-                                تک):</label>
-<input id="miras-will" step="any" type="number" value="0"/>
+<label for="miras-debt"><i class="bi bi-receipt"></i> مرحوم کے قرضے:</label>
+<input id="miras-debt" inputmode="decimal" step="any" type="number" value="0"/>
+</div>
+<div class="form-group">
+<label for="miras-will"><i class="bi bi-pen-fill"></i> جائز وصیت (زیادہ سے زیادہ 1/3):</label>
+<input id="miras-will" inputmode="decimal" step="any" type="number" value="0"/>
 </div>
 </div>
-<h3 class="section-header">مرحلہ 2: ورثاء کی تفصیل</h3>
-<div class="form-grid">
-<div class="form-group full-width" style="background: #f8f9fa; padding: 1rem; border-radius: 8px;">
-<label style="font-size: 1.2em; color: var(--primary-dark);">میاں / بیوی:</label>
-<div style="display: flex; gap: 2rem; margin-top: 0.5rem;">
-<label><input checked="" name="spouse" type="radio" value="none"/> کوئی نہیں</label>
-<label><input name="spouse" type="radio" value="husband"/> شوہر</label>
-<label>
+<div class="miras-net-pill" id="miras-live-net">
+<span>قابلِ تقسیم خالص ترکہ (تخمینہ): <strong id="miras-net-value">0</strong></span>
+<span class="miras-will-warn" id="miras-will-warn" style="display:none;"></span>
+</div>
+</div>
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-2-circle-fill"></i> مرحلہ 2: ورثاء کی تفصیل</div>
+<div class="miras-spouse-row">
+<strong style="font-size:0.86rem; color:var(--pro-text-muted);"><i class="bi bi-heart-fill" style="color:#e11d48;"></i> میاں / بیوی:</strong>
+<label class="spouse-pill"><input checked="" name="spouse" type="radio" value="none"/> کوئی نہیں</label>
+<label class="spouse-pill"><input name="spouse" type="radio" value="husband"/> شوہر</label>
+<label class="spouse-pill">
 <input name="spouse" type="radio" value="wife"/> بیوی
-                                    <input id="miras-wives" max="4" min="1" style="width: 60px; display: inline-block; padding: 0.25rem;" type="number" value="1"/>
+<input id="miras-wives" max="4" min="1" style="width:56px; min-height:30px; padding:0.15rem 0.35rem; text-align:center;" type="number" value="1"/>
 </label>
 </div>
-</div>
+<div class="miras-heirs-grid">
 <div class="form-group">
 <label for="miras-sons"><i class="bi bi-person-standing"></i> بیٹے:</label>
-<input id="miras-sons" min="0" type="number" value="0"/>
+<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-sons" type="button">−</button><input id="miras-sons" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-sons" type="button">+</button></div>
 </div>
 <div class="form-group">
 <label for="miras-daughters"><i class="bi bi-person-standing-dress"></i> بیٹیاں:</label>
-<input id="miras-daughters" min="0" type="number" value="0"/>
+<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-daughters" type="button">−</button><input id="miras-daughters" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-daughters" type="button">+</button></div>
 </div>
-<div class="form-group">
-<label for="miras-father"><i class="bi bi-person-up"></i> باپ زندہ ہے؟</label>
-<input class="big-checkbox" id="miras-father" type="checkbox"/>
-</div>
-<div class="form-group">
-<label for="miras-mother"><i class="bi bi-person-up"></i> ماں زندہ ہے؟</label>
-<input class="big-checkbox" id="miras-mother" type="checkbox"/>
-</div>
-<div class="form-group">
-<label for="miras-paternal-grandfather"><i class="bi bi-person-up"></i> دادا (صرف اگر باپ
-                                زندہ نہیں):</label>
-<input class="big-checkbox" id="miras-paternal-grandfather" type="checkbox"/>
-</div>
-<div class="form-group">
-<label for="miras-maternal-grandmother"><i class="bi bi-person-up"></i> نانی (صرف اگر ماں
-                                زندہ نہیں):</label>
-<input class="big-checkbox" id="miras-maternal-grandmother" type="checkbox"/>
-</div>
-<div class="form-group">
-<label for="miras-paternal-grandmother"><i class="bi bi-person-up"></i> دادی (صرف اگر ماں
-                                زندہ نہیں):</label>
-<input class="big-checkbox" id="miras-paternal-grandmother" type="checkbox"/>
-</div>
-<div class="form-group"></div>
 <div class="form-group">
 <label for="miras-full-brothers"><i class="bi bi-people"></i> سگے بھائی:</label>
-<input id="miras-full-brothers" min="0" type="number" value="0"/>
+<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-full-brothers" type="button">−</button><input id="miras-full-brothers" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-full-brothers" type="button">+</button></div>
 </div>
 <div class="form-group">
 <label for="miras-full-sisters"><i class="bi bi-people"></i> سگی بہنیں:</label>
-<input id="miras-full-sisters" min="0" type="number" value="0"/>
+<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-full-sisters" type="button">−</button><input id="miras-full-sisters" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-full-sisters" type="button">+</button></div>
 </div>
 <div class="form-group">
 <label for="miras-paternal-brothers"><i class="bi bi-people"></i> باپ شریک بھائی:</label>
-<input id="miras-paternal-brothers" min="0" type="number" value="0"/>
+<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-paternal-brothers" type="button">−</button><input id="miras-paternal-brothers" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-paternal-brothers" type="button">+</button></div>
 </div>
 <div class="form-group">
 <label for="miras-paternal-sisters"><i class="bi bi-people"></i> باپ شریک بہنیں:</label>
-<input id="miras-paternal-sisters" min="0" type="number" value="0"/>
+<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-paternal-sisters" type="button">−</button><input id="miras-paternal-sisters" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-paternal-sisters" type="button">+</button></div>
 </div>
 <div class="form-group">
-<label for="miras-uterine-siblings"><i class="bi bi-people"></i> ماں شریک
-                                بھائی/بہنیں:</label>
-<input id="miras-uterine-siblings" min="0" type="number" value="0"/>
-</div>
-</div>
-<h3 class="section-header">مرحلہ 3: خصوصی حالات</h3>
-<div class="form-grid single-col">
-<div class="form-group">
-<label><input class="big-checkbox" id="miras-killer" type="checkbox"/> کیا کوئی وارث مرحوم کا
-                                قاتل ہے؟ (قاتل وراثت سے محروم ہوتا ہے)</label>
+<label for="miras-uterine-siblings"><i class="bi bi-people"></i> ماں شریک بھائی/بہنیں:</label>
+<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-uterine-siblings" type="button">−</button><input id="miras-uterine-siblings" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-uterine-siblings" type="button">+</button></div>
 </div>
 <div class="form-group">
-<label><input class="big-checkbox" id="miras-non-muslim" type="checkbox"/> کیا کوئی وارث غیر
-                                مسلم ہے؟ (غیر مسلم وارث نہیں ہوتا)</label>
+<label class="check-card" for="miras-father"><span><i class="bi bi-person-up"></i> باپ زندہ ہے؟</span><input class="big-checkbox" id="miras-father" type="checkbox"/></label>
+</div>
+<div class="form-group">
+<label class="check-card" for="miras-mother"><span><i class="bi bi-person-up"></i> ماں زندہ ہے؟</span><input class="big-checkbox" id="miras-mother" type="checkbox"/></label>
+</div>
+<div class="form-group">
+<label class="check-card" for="miras-paternal-grandfather" id="lbl-miras-pgf"><span><i class="bi bi-person-up"></i> دادا (اگر باپ نہ ہوں)</span><input class="big-checkbox" id="miras-paternal-grandfather" type="checkbox"/></label>
+</div>
+<div class="form-group">
+<label class="check-card" for="miras-maternal-grandmother" id="lbl-miras-mgm"><span><i class="bi bi-person-up"></i> نانی (اگر ماں نہ ہوں)</span><input class="big-checkbox" id="miras-maternal-grandmother" type="checkbox"/></label>
+</div>
+<div class="form-group">
+<label class="check-card" for="miras-paternal-grandmother" id="lbl-miras-pgm"><span><i class="bi bi-person-up"></i> دادی (اگر ماں نہ ہوں)</span><input class="big-checkbox" id="miras-paternal-grandmother" type="checkbox"/></label>
 </div>
 </div>
-<div class="form-actions full-width" style="justify-content: center; margin-top: 2rem;">
-<button style="font-size: 1.2em; padding: 1rem 2rem;" type="submit"><i class="bi bi-calculator-fill"></i> حصوں کا حساب لگائیں</button>
+</div>
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-3-circle-fill"></i> مرحلہ 3: خصوصی حالات اور نتیجہ</div>
+<div class="miras-special-grid">
+<label class="check-card" for="miras-killer"><span><i class="bi bi-exclamation-octagon text-danger"></i> کوئی وارث قاتل ہے؟ (محروم)</span><input class="big-checkbox" id="miras-killer" type="checkbox"/></label>
+<label class="check-card" for="miras-non-muslim"><span><i class="bi bi-shield-x"></i> کوئی وارث غیر مسلم ہے؟ (محروم)</span><input class="big-checkbox" id="miras-non-muslim" type="checkbox"/></label>
+</div>
+<div class="form-actions" style="justify-content:flex-start; margin-top:0.9rem;">
+<button type="submit"><i class="bi bi-calculator-fill"></i> حصوں کا حساب لگائیں</button>
+<button class="secondary" id="miras-reset-btn" type="button"><i class="bi bi-arrow-counterclockwise"></i> ری سیٹ</button>
+</div>
 </div>
 </form>
-<div aria-live="polite" id="miras-result-area" style="display:none; margin-top: 2rem;"></div>
+<div aria-live="polite" id="miras-result-area" style="display:none; margin-top: 1.25rem;"></div>
 </div>
 <div class="tab-content card" id="hijri-age">
-<h2>ہجری عمر کا کیلکولیٹر</h2>
-<p>اپنی گریگورین تاریخ پیدائش درج کریں تاکہ آپ کی عمر اسلامی (قمری) سالوں کے مطابق معلوم کی جا سکے۔</p>
-<form class="form-grid single-col" id="hijri-age-form" style="margin-top: 1.5rem;">
+<div class="tab-head-bar">
+<h2><i class="bi bi-calendar-heart"></i> ہجری عمر کا کیلکولیٹر</h2>
+<p class="tab-head-sub">گریگورین تاریخ پیدائش سے اسلامی قمری عمر معلوم کریں</p>
+</div>
+<div class="tool-split-grid">
+<div class="sub-panel">
+<form class="form-grid single-col" id="hijri-age-form">
 <div class="form-group">
-<label for="birth-date-gregorian"><i class="bi bi-calendar-event"></i> تاریخ پیدائش
-                            (گریگورین):</label>
+<label for="birth-date-gregorian"><i class="bi bi-calendar-event"></i> تاریخ پیدائش (گریگورین):</label>
 <input id="birth-date-gregorian" required="" type="date"/>
+<span class="field-hint"><i class="bi bi-info-circle"></i> تاریخ منتخب کریں اور بٹن دبائیں</span>
 </div>
 <div class="form-actions">
 <button type="submit"><i class="bi bi-calculator"></i> عمر کا حساب لگائیں</button>
 </div>
 </form>
+</div>
+<div>
+<div class="info-area" style="margin-bottom:0.75rem;">
+<i class="bi bi-moon-stars"></i> <strong>قمری سال کی معلومات:</strong> اسلامی (ہجری) سال تقریباً 354 دنوں کا ہوتا ہے، جو شمسی سال سے لگ بھگ 11 دن کم ہے۔ اسی لیے قمری عمر شمسی عمر سے قدرے زیادہ ہوتی ہے۔
+</div>
 <div aria-live="polite" class="result-area" id="hijri-age-result" style="display:none;"></div>
+</div>
+</div>
 </div>
 <div class="tab-content card" id="charities">
 <h2>توثیق شدہ عطیہ دہندگان</h2>
@@ -1228,30 +2857,19 @@
 </div>
 </div>
 <div class="tab-content card" id="fidya-kaffara">
-<h2>فدیہ و کفارہ</h2>
-<details>
-<summary><strong>کفارہ (Expiation)</strong>: گناہوں یا ٹوٹی ہوئی قسموں کا ازالہ</summary>
-<h4>کفارہ کی اقسام:</h4>
-<ul>
-<li><strong>روزہ توڑنا (جان بوجھ کر):</strong> ایک غلام آزاد کریں، یا 60 دن لگاتار روزے رکھیں،
-                            یا 60 مسکینوں کو کھانا کھلائیں۔</li>
-<li><strong>قسم توڑنا / ایلاء:</strong> ایک غلام آزاد کریں، یا 10 مسکینوں کو کھانا کھلائیں، یا
-                            10 مسکینوں کو کپڑے پہنائیں، یا 3 دن روزے رکھیں۔</li>
-<li><strong>ظہار (بیوی کو ماں جیسا کہنا):</strong> ایک غلام آزاد کریں، یا 60 دن لگاتار روزے
-                            رکھیں، یا 60 مسکینوں کو کھانا کھلائیں۔</li>
-</ul>
-</details>
-<details style="margin-top:1rem;">
-<summary><strong>فدیہ (روزے کا معاوضہ)</strong>: جب کوئی بڑھاپے یا دائمی بیماری کی وجہ سے روزہ نہ
-                        رکھ سکے</summary>
-<p>یہ اس وقت ادا کیا جاتا ہے جب کوئی شخص بڑھاپے یا ایسی دائمی بیماری کی وجہ سے روزہ رکھنے سے قاصر ہو
-                        جس سے صحت یابی کی امید نہ ہو۔</p>
-<ul>
-<li><strong>مقدار فی دن:</strong> تقریباً 1.75 کلو گرام گندم یا اس کی موجودہ بازاری قیمت۔</li>
-<li><strong>مثال (موجودہ قیمت):</strong> تقریباً 90 پاکستانی روپے فی دن۔</li>
-</ul>
-</details>
-<h3 class="section-header">کیلکولیٹر</h3>
+<div class="tab-head-bar">
+<h2><i class="bi bi-shield-fill-exclamation"></i> فدیہ و کفارہ کیلکولیٹر</h2>
+<p class="tab-head-sub">روزے کا فدیہ اور کفارہ فوری اور آسانی سے معلوم کریں</p>
+</div>
+<div class="tool-split-grid">
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-lightning-charge-fill"></i> فوری انتخاب (Quick Presets)</div>
+<div class="preset-chips-bar no-print">
+<button class="chip-btn fk-preset" data-qty="1" data-type="fidya" type="button">1 دن فدیہ</button>
+<button class="chip-btn fk-preset" data-qty="30" data-type="fidya" type="button">30 دن (پورا رمضان)</button>
+<button class="chip-btn fk-preset" data-qty="60" data-type="kaffara-fast" type="button">60 مساکین (کفارہ روزہ)</button>
+<button class="chip-btn fk-preset" data-qty="10" data-type="kaffara-oath" type="button">10 مساکین (کفارہ قسم)</button>
+</div>
 <form id="fk-form">
 <div class="form-grid single-col">
 <div class="form-group">
@@ -1262,14 +2880,15 @@
 <option value="kaffara-oath">کفارہ (قسم توڑنے کا - کھانا/کپڑے)</option>
 </select>
 </div>
+<div class="calc-row-2">
 <div class="form-group">
 <label for="fk-cost"><i class="bi bi-cash"></i> فی کس/یومیہ لاگت (<span id="fk-currency-symbol"></span>):</label>
-<input id="fk-cost" required="" type="number" value="90"/>
+<input id="fk-cost" inputmode="decimal" required="" type="number" value="90"/>
 </div>
 <div class="form-group">
-<label for="fk-quantity"><i class="bi bi-people-fill"></i> <span id="fk-quantity-label">دنوں
-                                    کی تعداد</span>:</label>
-<input id="fk-quantity" min="1" required="" type="number" value="1"/>
+<label for="fk-quantity"><i class="bi bi-people-fill"></i> <span id="fk-quantity-label">دنوں کی تعداد</span>:</label>
+<input id="fk-quantity" inputmode="numeric" min="1" required="" type="number" value="1"/>
+</div>
 </div>
 <div class="form-actions">
 <button type="submit"><i class="bi bi-play-fill"></i> حساب لگائیں</button>
@@ -1278,21 +2897,44 @@
 </form>
 <div aria-live="polite" class="result-area" id="fk-result" style="display:none"></div>
 </div>
+<div>
+<details open="">
+<summary><strong>فدیہ (روزے کا معاوضہ)</strong>: بڑھاپے یا دائمی بیماری کی صورت میں</summary>
+<p style="margin-top:0.45rem; font-size:0.88rem;">یہ اس وقت ادا کیا جاتا ہے جب کوئی شخص بڑھاپے یا ایسی دائمی بیماری کی وجہ سے روزہ رکھنے سے قاصر ہو جس سے صحت یابی کی امید نہ ہو۔</p>
+<ul>
+<li><strong>مقدار فی دن:</strong> تقریباً 1.75 کلو گرام گندم یا اس کی موجودہ بازاری قیمت۔</li>
+<li><strong>مثال (موجودہ قیمت):</strong> تقریباً 90 پاکستانی روپے فی دن۔</li>
+</ul>
+</details>
+<details>
+<summary><strong>کفارہ (Expiation)</strong>: گناہوں یا ٹوٹی ہوئی قسموں کا ازالہ</summary>
+<h4 style="margin-top:0.5rem; font-size:0.9rem;">کفارہ کی اقسام:</h4>
+<ul>
+<li><strong>روزہ توڑنا (جان بوجھ کر):</strong> ایک غلام آزاد کریں، یا 60 دن لگاتار روزے رکھیں، یا 60 مسکینوں کو کھانا کھلائیں۔</li>
+<li><strong>قسم توڑنا / ایلاء:</strong> ایک غلام آزاد کریں، یا 10 مسکینوں کو کھانا کھلائیں، یا 10 مسکینوں کو کپڑے پہنائیں، یا 3 دن روزے رکھیں۔</li>
+<li><strong>ظہار (بیوی کو ماں جیسا کہنا):</strong> ایک غلام آزاد کریں، یا 60 دن لگاتار روزے رکھیں، یا 60 مسکینوں کو کھانا کھلائیں۔</li>
+</ul>
+</details>
+</div>
+</div>
+</div>
 <div class="tab-content card" id="ushr">
-<h2>عشر کیلکولیٹر (زرعی پیداوار پر زکوٰۃ)</h2>
-<div class="info-area">
-<i class="bi bi-info-circle"></i> عشر اس زرعی پیداوار پر واجب ہوتا ہے جو زمین سے حاصل ہوتی ہے۔ اس کا
-                    نصاب 5 وسق (تقریباً 653 کلوگرام) ہے۔ (1 من = 40 کلوگرام)
-                </div>
-<form class="form-grid single-col" id="ushr-form" style="margin-top: 1.5rem;">
+<div class="tab-head-bar">
+<h2><i class="bi bi-tree-fill"></i> عشر کیلکولیٹر (زرعی پیداوار پر زکوٰۃ)</h2>
+<p class="tab-head-sub">نصاب: 5 وسق (653 کلوگرام / تقریباً 16.33 من)</p>
+</div>
+<div class="tool-split-grid">
+<div class="sub-panel">
+<form class="form-grid single-col" id="ushr-form">
 <div class="form-group">
 <label for="produce-amount"><i class="bi bi-basket-fill"></i> کل پیداوار (کلوگرام میں):</label>
-<input id="produce-amount" inputmode="decimal" required="" step="any" type="number"/>
+<input id="produce-amount" inputmode="decimal" placeholder="مثلاً 1000" required="" step="any" type="number"/>
 <span class="real-time-value" id="produce-amount-mann-display"></span>
 </div>
+<div class="calc-row-2">
 <div class="form-group">
 <label for="price-per-kg"><i class="bi bi-tag-fill"></i> فی کلو قیمت:</label>
-<input id="price-per-kg" inputmode="decimal" required="" step="any" type="number"/>
+<input id="price-per-kg" inputmode="decimal" placeholder="مثلاً 120" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
 <label for="irrigation-type"><i class="bi bi-droplet-half"></i> آبپاشی کی قسم:</label>
@@ -1301,14 +2943,25 @@
 <option value="0.05">مصنوعی (ٹیوب ویل، نہری پانی) - 5%</option>
 </select>
 </div>
+</div>
 <div class="form-actions">
 <button type="submit"><i class="bi bi-calculator"></i> عشر کا حساب لگائیں</button>
 </div>
 </form>
+</div>
+<div>
+<div class="info-area" style="margin-bottom:0.75rem;">
+<i class="bi bi-info-circle"></i> عشر اس زرعی پیداوار پر واجب ہوتا ہے جو زمین سے حاصل ہوتی ہے۔ اس کا نصاب 5 وسق (تقریباً 653 کلوگرام) ہے۔ (1 من = 40 کلوگرام)
+</div>
 <div aria-live="polite" class="result-area" id="ushr-result" style="display:none;"></div>
 </div>
+</div>
+</div>
 <div class="tab-content card" id="dashboard">
-<h2>ڈیش بورڈ</h2>
+<div class="tab-head-bar">
+<h2><i class="bi bi-layout-wtf"></i> ڈیش بورڈ</h2>
+<p class="tab-head-sub">تازہ ترین زکوٰۃ، ادائیگیوں اور پیشرفت کا مکمل خلاصہ</p>
+</div>
 <div class="info-area" id="anniversary-reminder"></div>
 <div aria-label="فوری اقدامات" class="quick-actions no-print" role="group">
 <button class="quick-action" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i><span>نیا حساب</span></button>
@@ -1332,55 +2985,82 @@
 </div>
 </div>
 <div class="summary-card" id="summary-remaining-card">
-<div class="summary-icon" style="background-color:#ffc107"><i class="bi bi-hourglass-split"></i>
-</div>
+<div class="summary-icon" style="background-color:#d97706"><i class="bi bi-hourglass-split"></i></div>
 <div class="summary-content">
 <p>تازہ ترین بقایا رقم</p>
 <h3 id="summary-remaining-amount">کوئی حساب نہیں</h3>
 </div>
 </div>
 </div>
-<h3 class="section-header">آپ کے سنگ میل (Your Milestones)</h3>
-<div class="dashboard-grid" id="milestones-container">
-<p class="placeholder-text full-width">حساب کتاب اور ادائیگیاں شامل کریں تاکہ آپ اپنے سنگ میل دیکھ
-                        سکیں۔</p>
+<div class="dash-progress-card" id="dashboard-progress-wrap">
+<div class="dash-progress-head">
+<span id="dash-progress-label">ادائیگی کی پیشرفت</span>
+<span id="dash-progress-status" style="color:var(--pro-primary);"></span>
 </div>
-<div class="chart-container card" style="margin-top:2rem">
+<div class="dash-progress-track"><div class="dash-progress-fill" id="dash-progress-fill"></div></div>
+</div>
+<div class="dash-bento-lower">
+<div class="chart-container card">
 <h3>ادائیگیوں کا خلاصہ (تازہ ترین سال)</h3>
+<div class="chart-stage">
 <canvas id="payment-category-chart"></canvas>
 <p class="placeholder-text" id="payment-chart-placeholder">ادائیگیوں کا ڈیٹا دستیاب نہیں۔</p>
 </div>
 </div>
+<div class="milestones-panel">
+<h3 class="section-header">آپ کے سنگ میل (Your Milestones)</h3>
+<div class="dashboard-grid" id="milestones-container">
+<p class="placeholder-text full-width">حساب کتاب اور ادائیگیاں شامل کریں تاکہ آپ اپنے سنگ میل دیکھ سکیں۔</p>
+</div>
+</div>
+</div>
+</div>
 <div class="tab-content card" id="calculator">
-<h2>زکوٰۃ کیلکولیٹر</h2>
-<div class="info-area" id="calc-info-prices"></div>
-<form class="form-grid" id="zakat-form">
+<div class="tab-head-bar">
+<h2><i class="bi bi-calculator-fill"></i> زکوٰۃ کیلکولیٹر</h2>
+<p class="tab-head-sub">اپنے اثاثے درج کریں — فوری تخمینہ ساتھ ساتھ دیکھیں</p>
+</div>
+<div class="calc-workspace">
+<form id="zakat-form">
+<div class="calc-form-sections">
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-gem"></i> سال، سونا اور چاندی</div>
+<div class="calc-row-2">
 <div class="form-group">
 <label for="year"><i class="bi bi-calendar-event"></i> سال:</label>
 <input id="year" inputmode="numeric" name="year" placeholder="مثلاً 2026" required="" type="number"/>
 </div>
 <div class="form-group">
-<label for="gold-karat"><i class="bi bi-gem"></i> سونے کا کیرٹ:
-                        </label>
+<label for="gold-karat"><i class="bi bi-gem"></i> سونے کا کیرٹ:</label>
 <select id="gold-karat" name="gold-karat">
 <option value="24">24 (خالص)</option>
 <option value="22">22</option>
 <option value="18">18</option>
 </select>
 </div>
-<div class="form-group full-width">
-<label for="gold"><i class="bi bi-gem"></i> سونا (تولے میں):
-                        </label>
-<input id="gold" inputmode="decimal" name="gold" required="" step="any" type="number" value="0"/><span class="field-hint"><i class="bi bi-info-circle"></i> وزن تولے میں درج کریں۔ نصاب: 7.5 تولے (87.48 گرام)</span><span class="real-time-value" id="gold-value-display"></span>
 </div>
-<div class="form-group full-width">
-<label for="silver"><i class="bi bi-gem" style="opacity:0.7"></i> چاندی (تولے میں):</label>
-<input id="silver" inputmode="decimal" name="silver" required="" step="any" type="number" value="0"/><span class="field-hint"><i class="bi bi-info-circle"></i> نصاب: 52.5 تولے (612.36 گرام)</span><span class="real-time-value" id="silver-value-display"></span>
+<div class="calc-row-2" style="margin-top:0.7rem;">
+<div class="form-group">
+<label for="gold"><i class="bi bi-gem"></i> سونا (تولے میں):</label>
+<input id="gold" inputmode="decimal" name="gold" required="" step="any" type="number" value="0"/>
+<span class="field-hint"><i class="bi bi-info-circle"></i> نصاب: 7.5 تولے (87.48 گرام)</span>
+<span class="real-time-value" id="gold-value-display"></span>
 </div>
 <div class="form-group">
-<label for="cash"><i class="bi bi-wallet2"></i> نقد رقم / بینک بیلنس:
-                        </label>
-<input id="cash" inputmode="decimal" name="cash" required="" step="any" type="number" value="0"/><span class="field-hint"><i class="bi bi-bank"></i> نقد، بینک بیلنس اور سیونگ اکاؤنٹس شامل کریں</span>
+<label for="silver"><i class="bi bi-gem" style="opacity:0.7"></i> چاندی (تولے میں):</label>
+<input id="silver" inputmode="decimal" name="silver" required="" step="any" type="number" value="0"/>
+<span class="field-hint"><i class="bi bi-info-circle"></i> نصاب: 52.5 تولے (612.36 گرام)</span>
+<span class="real-time-value" id="silver-value-display"></span>
+</div>
+</div>
+</div>
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-wallet2"></i> نقد رقم اور کاروباری اثاثے</div>
+<div class="calc-row-3">
+<div class="form-group">
+<label for="cash"><i class="bi bi-wallet2"></i> نقد رقم / بینک بیلنس:</label>
+<input id="cash" inputmode="decimal" name="cash" required="" step="any" type="number" value="0"/>
+<span class="field-hint"><i class="bi bi-bank"></i> نقد، بینک اور سیونگ</span>
 </div>
 <div class="form-group">
 <label for="business-goods"><i class="bi bi-box-seam"></i> مالِ تجارت و سرمایہ کاری:</label>
@@ -1390,53 +3070,82 @@
 <label for="receivables"><i class="bi bi-arrow-down-left-circle"></i> وصول طلب قرضے:</label>
 <input id="receivables" inputmode="decimal" name="receivables" required="" step="any" type="number" value="0"/>
 </div>
-<div class="form-group">
-<label for="liabilities"><i class="bi bi-arrow-up-right-circle"></i> واجب الادا قرضے
-                            (منہا):</label>
-<input id="liabilities" inputmode="decimal" name="liabilities" required="" step="any" type="number" value="0"/><span class="field-hint"><i class="bi bi-info-circle"></i> صرف وہ قرضے جو فوری ادا کرنے ہوں</span>
 </div>
-<div class="form-actions full-width">
-<button type="submit"><i class="bi bi-play-fill"></i> حساب لگائیں
-                        </button>
-<button class="secondary" id="save-calc-btn" onclick="saveCalculation()" style="display:none" type="button"><i class="bi bi-save-fill"></i> حساب محفوظ کریں
-                        </button>
-<button class="secondary" id="create-plan-btn" style="display:none; background-color: var(--success-color);" type="button"><i class="bi bi-calendar2-week-fill"></i> ادائیگی کا پلان بنائیں</button>
+</div>
+<div class="sub-panel deduction-panel">
+<div class="sub-panel-title"><i class="bi bi-arrow-up-right-circle"></i> واجب الادا قرضے (منہا)</div>
+<div class="form-group">
+<label for="liabilities"><i class="bi bi-arrow-up-right-circle"></i> فوری واجب الادا قرضے اور بل:</label>
+<input id="liabilities" inputmode="decimal" name="liabilities" required="" step="any" type="number" value="0"/>
+<span class="field-hint"><i class="bi bi-info-circle"></i> صرف وہ قرضے جو فوری ادا کرنے ہوں</span>
+</div>
+</div>
+<div class="form-actions">
+<button type="submit"><i class="bi bi-play-fill"></i> حتمی حساب لگائیں</button>
+<button class="secondary" id="save-calc-btn" onclick="saveCalculation()" style="display:none" type="button"><i class="bi bi-save-fill"></i> حساب محفوظ کریں</button>
+<button class="secondary" id="create-plan-btn" style="display:none; background-color: var(--success-color); color:#fff; border-color:transparent;" type="button"><i class="bi bi-calendar2-week-fill"></i> ادائیگی کا پلان بنائیں</button>
+<button class="secondary" id="calc-reset-btn" type="button"><i class="bi bi-arrow-counterclockwise"></i> صاف کریں</button>
+</div>
 </div>
 </form>
+<div class="calc-side-panel">
+<div class="live-preview-card no-print" id="live-zakat-preview">
+<div class="live-preview-top">
+<span class="live-preview-label"><i class="bi bi-lightning-charge"></i> فوری تخمینہ (لائیو)</span>
+<span class="live-badge" id="live-nisab-badge">تفصیلات درج کریں</span>
+</div>
+<div class="live-zakat-amount" id="live-zakat-amount">0 PKR</div>
+<div class="live-stats-row">
+<div><span>کل اثاثے</span><strong id="live-total-assets">0</strong></div>
+<div><span>خالص قابلِ زکوٰۃ مال</span><strong id="live-net-wealth">0</strong></div>
+</div>
+</div>
+<div class="prices-strip-wrap">
+<div class="info-area" id="calc-info-prices"></div>
+<button class="btn-ghost no-print" onclick="showTab('settings')" style="width:100%;" type="button"><i class="bi bi-sliders"></i> سونے/چاندی کی قیمتیں اپڈیٹ کریں</button>
+</div>
 <div aria-live="polite" class="result-area" id="zakat-result" style="display:none"></div>
 </div>
-<div class="tab-content card" id="payments">
-<h2>ادائیگیوں کا ریکارڈ</h2>
-<div id="upcoming-installments-area" style="margin-bottom: 2rem;">
 </div>
-<h3>نئی ادائیگی شامل کریں</h3>
+</div>
+<div class="tab-content card" id="payments">
+<div class="tab-head-bar">
+<h2><i class="bi bi-cash-coin"></i> ادائیگیوں کا ریکارڈ</h2>
+<p class="tab-head-sub">نئی ادائیگی محفوظ کریں یا پچھلا ریکارڈ تلاش کریں</p>
+</div>
+<div id="upcoming-installments-area" style="margin-bottom: 1rem;"></div>
+<div class="payments-workspace">
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-plus-circle-fill"></i> نئی ادائیگی شامل کریں</div>
 <form id="payment-form">
 <div class="form-grid">
 <div class="form-group">
-<label for="payment-year"><i class="bi bi-calendar-check"></i> سال (جس سال کی زکوٰۃ
-                                ہے):</label>
+<label for="payment-year"><i class="bi bi-calendar-check"></i> سال (زکوٰۃ کا سال):</label>
 <select id="payment-year" required="">
 <option value="">سال منتخب کریں</option>
 </select>
 </div>
 <div class="form-group">
-<label for="payment-amount"><i class="bi bi-cash"></i> رقم:
-                            </label>
-<input id="payment-amount" inputmode="decimal" required="" step="any" type="number"/>
-</div>
-<div class="form-group">
-<label for="payment-date"><i class="bi bi-calendar-plus"></i> تاریخ:
-                            </label>
+<label for="payment-date"><i class="bi bi-calendar-plus"></i> تاریخ:</label>
 <input id="payment-date" required="" type="date"/>
 </div>
+<div class="form-group full-width">
+<label for="payment-amount"><i class="bi bi-cash"></i> رقم:</label>
+<input id="payment-amount" inputmode="decimal" placeholder="رقم درج کریں" required="" step="any" type="number"/>
+<div class="preset-chips-bar no-print" style="margin:0.4rem 0 0;">
+<button class="chip-btn pay-amt-chip" data-mode="remaining" type="button">بقایا پوری رقم</button>
+<button class="chip-btn pay-amt-chip" data-add="1000" type="button">+1,000</button>
+<button class="chip-btn pay-amt-chip" data-add="5000" type="button">+5,000</button>
+<button class="chip-btn pay-amt-chip" data-add="10000" type="button">+10,000</button>
+</div>
+</div>
 <div class="form-group">
-<label for="payment-recipient"><i class="bi bi-person-fill"></i> وصول کنندہ:
-                            </label>
-<input id="payment-recipient" list="recipient-suggestions" type="text"/>
+<label for="payment-recipient"><i class="bi bi-person-fill"></i> وصول کنندہ:</label>
+<input id="payment-recipient" list="recipient-suggestions" placeholder="نام یا ادارہ" type="text"/>
 <datalist id="recipient-suggestions"></datalist>
+</div>
 <div class="form-group">
-<label for="payment-impact-tag"><i class="bi bi-award-fill"></i> اثرات کا ٹیگ
-                                    (اختیاری):</label>
+<label for="payment-impact-tag"><i class="bi bi-award-fill"></i> اثرات کا ٹیگ (اختیاری):</label>
 <select id="payment-impact-tag">
 <option value="none">منتخب کریں</option>
 <option value="خوراک/راشن">خوراک/راشن</option>
@@ -1447,29 +3156,42 @@
 <option value="عمومی مدد">عمومی مدد</option>
 </select>
 </div>
-</div>
 <div class="form-group full-width">
-<label for="payment-category"><i class="bi bi-tags-fill"></i> کیٹیگری:
-                            </label>
+<label for="payment-category"><i class="bi bi-tags-fill"></i> کیٹیگری:</label>
 <input id="payment-category" placeholder="مثلاً: غریب، رشتہ دار، ادارہ" type="text"/>
+<div class="preset-chips-bar no-print" style="margin:0.4rem 0 0;">
+<button class="chip-btn pay-cat-chip" data-cat="غریب" type="button">غریب</button>
+<button class="chip-btn pay-cat-chip" data-cat="رشتہ دار" type="button">رشتہ دار</button>
+<button class="chip-btn pay-cat-chip" data-cat="ادارہ" type="button">ادارہ</button>
+<button class="chip-btn pay-cat-chip" data-cat="یتیم خانہ" type="button">یتیم خانہ</button>
+<button class="chip-btn pay-cat-chip" data-cat="طالب علم" type="button">طالب علم</button>
+</div>
 </div>
 <div class="form-group full-width">
 <label for="payment-notes"><i class="bi bi-pencil-square"></i> نوٹس:</label>
-<textarea id="payment-notes"></textarea>
+<textarea id="payment-notes" placeholder="اختیاری تفصیل..."></textarea>
 </div>
 </div>
 <div class="form-actions">
-<button type="submit"><i class="bi bi-plus-circle-fill"></i> ادائیگی محفوظ کریں
-                        </button>
+<button style="width:100%;" type="submit"><i class="bi bi-plus-circle-fill"></i> ادائیگی محفوظ کریں</button>
 </div>
 </form>
-<h3 class="table-header">ادائیگیوں کی تفصیل</h3>
+</div>
+<div>
+<div class="sub-panel-title" style="justify-content:space-between;">
+<span><i class="bi bi-list-check"></i> ادائیگیوں کی تفصیل <span class="count-pill" id="payment-count-badge">0</span></span>
+</div>
+<div class="payments-history-toolbar no-print">
 <div class="form-group">
-<label for="payment-history-year-filter">سال کے لحاظ سے فلٹر کریں:
-                    </label>
+<label for="payment-history-year-filter">سال کے لحاظ سے فلٹر:</label>
 <select id="payment-history-year-filter" onchange="renderPaymentHistory()">
 <option value="">تمام سال</option>
 </select>
+</div>
+<div class="form-group">
+<label for="payment-search-input"><i class="bi bi-search"></i> فوری تلاش:</label>
+<input id="payment-search-input" placeholder="وصول کنندہ، کیٹیگری یا نوٹس تلاش کریں..." type="search"/>
+</div>
 </div>
 <div class="table-container">
 <table id="payment-history-list">
@@ -1488,6 +3210,8 @@
 </table>
 </div>
 </div>
+</div>
+</div>
 <div class="tab-content card" id="history">
 <h2>حساب کتاب کی تاریخ</h2>
 <div id="history-list">
@@ -1495,31 +3219,40 @@
 </div>
 </div>
 <div class="tab-content card" id="reports">
-<h2>رپورٹس</h2>
-<div class="form-group no-print">
+<div class="tab-head-bar">
+<h2><i class="bi bi-bar-chart-line-fill"></i> رپورٹس اور بیک اپ</h2>
+<p class="tab-head-sub">سالانہ زکوٰۃ رپورٹ پرنٹ کریں یا اپنا ڈیٹا محفوظ/بحال کریں</p>
+</div>
+<div class="reports-toolbar no-print">
+<div class="form-group">
 <label for="report-year-filter">سالانہ رپورٹ دیکھیں:</label>
 <select id="report-year-filter" onchange="generateReport()">
 <option value="">سال منتخب کریں</option>
 </select>
 </div>
-<div aria-live="polite" id="report-area" style="display:none"></div>
-<div class="report-actions no-print">
-<button onclick="window.print()"><i class="bi bi-printer-fill"></i> رپورٹ پرنٹ کریں</button>
+<div class="reports-toolbar-actions">
+<div class="report-actions">
+<button onclick="window.print()" type="button"><i class="bi bi-printer-fill"></i> پرنٹ</button>
 </div>
-<div class="chart-container card no-print" style="margin-top:2rem">
-<h3>سالانہ زکوٰۃ کا موازنہ</h3>
-<canvas id="yearly-comparison-chart"></canvas>
-<p class="placeholder-text" id="yearly-chart-placeholder">موازنہ کے لیے کم از کم ایک سال کا ڈیٹا
-                        درکار ہے۔</p>
-</div>
-<h3 class="section-header no-print">ڈیٹا ایکسپورٹ / امپورٹ</h3>
-<div class="data-actions no-print">
-<button onclick="exportData()"><i class="bi bi-download"></i> ڈیٹا ایکسپورٹ کریں (JSON)</button>
+<div class="data-actions">
+<button class="secondary" onclick="exportData()" type="button"><i class="bi bi-download"></i> بیک اپ (JSON)</button>
 <div class="import-group">
-<label class="button-like-label" for="import-file"><i class="bi bi-upload"></i> فائل منتخب
-                            کریں...</label>
-<input accept=".json" id="import-file" onchange="importData()" type="file"/><span id="import-filename">کوئی فائل منتخب
-                            نہیں</span>
+<label class="button-like-label secondary" for="import-file" style="background:#f1f5f9; color:var(--pro-text); border:1px solid var(--pro-border-strong);"><i class="bi bi-upload"></i> امپورٹ کریں</label>
+<input accept=".json" id="import-file" onchange="importData()" type="file"/><span id="import-filename" style="font-size:0.78rem; margin-right:0.4rem;">کوئی فائل منتخب نہیں</span>
+</div>
+</div>
+</div>
+</div>
+<div class="reports-bento">
+<div>
+<div aria-live="polite" id="report-area" style="display:none"></div>
+</div>
+<div class="chart-container card no-print">
+<h3>سالانہ زکوٰۃ کا موازنہ</h3>
+<div class="chart-stage">
+<canvas id="yearly-comparison-chart"></canvas>
+<p class="placeholder-text" id="yearly-chart-placeholder">موازنہ کے لیے کم از کم ایک سال کا ڈیٹا درکار ہے۔</p>
+</div>
 </div>
 </div>
 </div>
@@ -1656,24 +3389,32 @@
 </div>
 </div>
 <div class="tab-content card" id="settings">
-<h2>سیٹنگز</h2>
+<div class="tab-head-bar">
+<h2><i class="bi bi-gear-fill"></i> سیٹنگز</h2>
+<p class="tab-head-sub">سونے اور چاندی کی قیمتیں، کرنسی اور زکوٰۃ کا طریقہ ترتیب دیں</p>
+</div>
 <form id="settings-form">
+<div class="settings-grid">
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-currency-exchange"></i> بازار کی قیمتیں اور کرنسی</div>
 <div class="form-grid single-col">
 <div class="form-group">
-<label for="gold-price"><i class="bi bi-currency-dollar"></i> سونے کی قیمت (فی تولہ، 24
-                                کیرٹ):</label>
+<label for="gold-price"><i class="bi bi-currency-dollar"></i> سونے کی قیمت (فی تولہ، 24 کیرٹ):</label>
 <input id="gold-price" inputmode="decimal" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
-<label for="silver-price"><i class="bi bi-currency-dollar"></i> چاندی کی قیمت (فی
-                                تولہ):</label>
+<label for="silver-price"><i class="bi bi-currency-dollar"></i> چاندی کی قیمت (فی تولہ):</label>
 <input id="silver-price" inputmode="decimal" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
-<label for="currency-symbol"><i class="bi bi-translate"></i> کرنسی کی علامت:
-                            </label>
+<label for="currency-symbol"><i class="bi bi-translate"></i> کرنسی کی علامت:</label>
 <input id="currency-symbol" required="" type="text" value="PKR"/>
 </div>
+</div>
+</div>
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-sliders2"></i> حساب کا طریقہ اور تاریخ</div>
+<div class="form-grid single-col">
 <div class="form-group">
 <label for="calculation-method"><i class="bi bi-intersect"></i> حساب کا طریقہ:</label>
 <select id="calculation-method" name="calculation-method">
@@ -1682,26 +3423,33 @@
 </select>
 </div>
 <div class="form-group">
-<label for="zakat-anniversary"><i class="bi bi-calendar-heart"></i> زکوٰۃ کی سالگرہ کی
-                                تاریخ:</label>
+<label for="zakat-anniversary"><i class="bi bi-calendar-heart"></i> زکوٰۃ کی سالگرہ کی تاریخ:</label>
 <input id="zakat-anniversary" type="date"/>
+<span class="field-hint"><i class="bi bi-info-circle"></i> یاد دہانی کے لیے اپنی سالانہ تاریخ منتخب کریں</span>
 </div>
-</div>
-<div class="form-actions">
+<div class="form-actions" style="margin-top:0.5rem;">
 <button type="submit"><i class="bi bi-check-lg"></i> سیٹنگز محفوظ کریں</button>
-<button class="secondary" id="fetch-prices-btn" type="button"><i class="bi bi-cloud-download"></i> تازہ
-                            ترین قیمتیں حاصل کریں</button>
+<button class="secondary" id="fetch-prices-btn" type="button"><i class="bi bi-cloud-download"></i> تازہ ترین قیمتیں حاصل کریں</button>
+</div>
+</div>
+</div>
 </div>
 </form>
-<h3 class="section-header no-print">اطلاعات (Notifications)</h3>
-<div class="data-actions no-print">
-<button id="enable-notifications-btn"><i class="bi bi-bell-fill"></i> یاد دہانی کے لیے اطلاعات فعال
-                        کریں</button>
+<div class="settings-extras-grid no-print">
+<div class="sub-panel">
+<div class="sub-panel-title"><i class="bi bi-bell-fill" style="color:#d97706;"></i> اطلاعات (Notifications)</div>
+<p style="font-size:0.83rem; color:var(--pro-text-subtle);">زکوٰۃ کی سالگرہ اور قسطوں کی بروقت یاد دہانی حاصل کریں۔</p>
+<div class="data-actions">
+<button id="enable-notifications-btn" type="button"><i class="bi bi-bell-fill"></i> یاد دہانی کے لیے اطلاعات فعال کریں</button>
 </div>
-<h3 class="section-header no-print">ایپلی کیشن</h3>
-<div class="data-actions no-print">
-<button class="danger" id="clear-data-btn"><i class="bi bi-trash3-fill"></i> تمام ڈیٹا حذف
-                        کریں</button>
+</div>
+<div class="sub-panel deduction-panel">
+<div class="sub-panel-title"><i class="bi bi-exclamation-triangle-fill"></i> ایپلی کیشن ڈیٹا (احتیاط)</div>
+<p style="font-size:0.83rem; color:var(--pro-text-subtle);">ڈیٹا حذف کرنے سے پہلے رپورٹس ٹیب سے JSON بیک اپ محفوظ کر لیں۔</p>
+<div class="data-actions">
+<button class="danger" id="clear-data-btn" type="button"><i class="bi bi-trash3-fill"></i> تمام ڈیٹا حذف کریں</button>
+</div>
+</div>
 </div>
 </div>
 </main>
@@ -1729,5 +3477,437 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script defer="" src="app.js"></script>
 <script defer="" src="ui-enhancements.js"></script>
+<div aria-label="فوری موبائل نیویگیشن" class="mobile-bottom-nav no-print" id="mobile-bottom-nav" role="navigation">
+<button class="mob-nav-btn" data-mob-tab="dashboard" onclick="showTab('dashboard')" type="button"><i class="bi bi-grid-1x2-fill"></i><span>ڈیش بورڈ</span></button>
+<button class="mob-nav-btn" data-mob-tab="calculator" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i><span>کیلکولیٹر</span></button>
+<button class="mob-nav-btn" data-mob-tab="payments" onclick="showTab('payments')" type="button"><i class="bi bi-cash-coin"></i><span>ادائیگیاں</span></button>
+<button class="mob-nav-btn" data-mob-tab="reports" onclick="showTab('reports')" type="button"><i class="bi bi-bar-chart-line-fill"></i><span>رپورٹس</span></button>
+<button class="mob-nav-btn" data-mob-tab="more" id="mob-more-btn" type="button"><i class="bi bi-grid-fill"></i><span>مزید</span></button>
+</div>
+<div class="mobile-sheet-backdrop no-print" id="mobile-more-backdrop"></div>
+<div aria-label="تمام ٹولز" aria-modal="true" class="mobile-more-sheet no-print" id="mobile-more-sheet" role="dialog">
+<div class="sheet-handle"></div>
+<div class="sheet-header">
+<h3>تمام ٹولز اور حصے</h3>
+<button aria-label="بند کریں" class="sheet-close-btn" id="mob-sheet-close" type="button"><i class="bi bi-x-lg"></i></button>
+</div>
+<div class="sheet-apps-grid">
+<button class="sheet-app-tile" data-sheet-tab="ushr" type="button"><i class="bi bi-tree-fill" style="color:#16a34a;"></i><span>عشر کیلکولیٹر</span></button>
+<button class="sheet-app-tile" data-sheet-tab="fidya-kaffara" type="button"><i class="bi bi-shield-fill-exclamation" style="color:#dc2626;"></i><span>فدیہ/کفارہ</span></button>
+<button class="sheet-app-tile" data-sheet-tab="miras" type="button"><i class="bi bi-diagram-3-fill" style="color:#7c3aed;"></i><span>میراث</span></button>
+<button class="sheet-app-tile" data-sheet-tab="hijri-age" type="button"><i class="bi bi-calendar-heart" style="color:#ea580c;"></i><span>ہجری عمر</span></button>
+<button class="sheet-app-tile" data-sheet-tab="history" type="button"><i class="bi bi-clock-history" style="color:#2563eb;"></i><span>تاریخ</span></button>
+<button class="sheet-app-tile" data-sheet-tab="charities" type="button"><i class="bi bi-building" style="color:#047857;"></i><span>عطیہ دہندگان</span></button>
+<button class="sheet-app-tile" data-sheet-tab="info" type="button"><i class="bi bi-info-circle-fill" style="color:#0891b2;"></i><span>معلومات</span></button>
+<button class="sheet-app-tile" data-sheet-tab="settings" type="button"><i class="bi bi-gear-fill" style="color:#475569;"></i><span>سیٹنگز</span></button>
+<button class="sheet-app-tile" id="mob-font-toggle" type="button"><i class="bi bi-fonts" style="color:#b45309;"></i><span>خط بدلیں</span></button>
+</div>
+</div>
+<script id="pro-ux-controller">
+(function () {
+  const TAB_TITLES = {
+    dashboard: 'ڈیش بورڈ',
+    calculator: 'زکوٰۃ کیلکولیٹر',
+    ushr: 'عشر کیلکولیٹر',
+    'fidya-kaffara': 'فدیہ و کفارہ',
+    'hijri-age': 'ہجری عمر',
+    miras: 'میراث کیلکولیٹر',
+    payments: 'ادائیگیوں کا ریکارڈ',
+    history: 'حساب کتاب کی تاریخ',
+    reports: 'رپورٹس اور بیک اپ',
+    charities: 'عطیہ دہندگان',
+    info: 'زکوٰۃ کے بارے میں',
+    settings: 'سیٹنگز'
+  };
+  const PRIMARY_MOB_TABS = new Set(['dashboard', 'calculator', 'payments', 'reports']);
+
+  function parseNum(v) {
+    const n = parseFloat(String(v == null ? '' : v).replace(/[^\d.-]/g, ''));
+    return Number.isFinite(n) ? Math.max(0, n) : 0;
+  }
+  function extractMoney(text) {
+    if (!text) return null;
+    const m = String(text).replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : null;
+  }
+  function fmtMoney(num, cur) {
+    return Math.round(num).toLocaleString('en-US') + (cur ? ' ' + cur : '');
+  }
+
+  function initProUX() {
+    const sheet = document.getElementById('mobile-more-sheet');
+    const backdrop = document.getElementById('mobile-more-backdrop');
+    const moreBtn = document.getElementById('mob-more-btn');
+    const closeBtn = document.getElementById('mob-sheet-close');
+    const screenTitleEl = document.getElementById('mobile-screen-title');
+
+    function openSheet() {
+      if (!sheet || !backdrop) return;
+      sheet.classList.add('open');
+      backdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeSheet() {
+      if (!sheet || !backdrop) return;
+      sheet.classList.remove('open');
+      backdrop.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    if (moreBtn) moreBtn.addEventListener('click', openSheet);
+    if (closeBtn) closeBtn.addEventListener('click', closeSheet);
+    if (backdrop) backdrop.addEventListener('click', closeSheet);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSheet();
+    });
+
+    document.querySelectorAll('.sheet-app-tile[data-sheet-tab]').forEach(function (tile) {
+      tile.addEventListener('click', function () {
+        const t = tile.getAttribute('data-sheet-tab');
+        closeSheet();
+        if (typeof window.showTab === 'function' && t) window.showTab(t);
+      });
+    });
+
+    /* Sidebar Collapse Persistence */
+    const sidebarBtn = document.getElementById('sidebar-toggle-btn');
+    if (localStorage.getItem('zm_sidebar_collapsed') === '1') {
+      document.body.classList.add('sidebar-collapsed');
+    }
+    if (sidebarBtn) {
+      sidebarBtn.addEventListener('click', function () {
+        const collapsed = document.body.classList.toggle('sidebar-collapsed');
+        localStorage.setItem('zm_sidebar_collapsed', collapsed ? '1' : '0');
+      });
+    }
+
+    /* Font Style Toggle (Modern UI vs Nastaliq) */
+    function syncFontToggleLabel() {
+      const isN = document.body.classList.contains('font-nastaliq');
+      const dBtn = document.getElementById('font-style-toggle');
+      if (dBtn) {
+        const sp = dBtn.querySelector('span');
+        if (sp) sp.textContent = isN ? 'جدید خط' : 'نستعلیق';
+      }
+    }
+    if (localStorage.getItem('zm_font_nastaliq') === '1') {
+      document.body.classList.add('font-nastaliq');
+    }
+    syncFontToggleLabel();
+    function toggleFont() {
+      const isN = document.body.classList.toggle('font-nastaliq');
+      localStorage.setItem('zm_font_nastaliq', isN ? '1' : '0');
+      syncFontToggleLabel();
+    }
+    const fontBtn = document.getElementById('font-style-toggle');
+    const mobFontBtn = document.getElementById('mob-font-toggle');
+    if (fontBtn) fontBtn.addEventListener('click', toggleFont);
+    if (mobFontBtn) mobFontBtn.addEventListener('click', function () { toggleFont(); closeSheet(); });
+
+    /* Sync Mobile Bottom Nav & Screen Title on ANY Tab Switch */
+    function syncActiveTabUI() {
+      const activeTab = document.querySelector('.tab-content.active');
+      if (!activeTab) return;
+      const id = activeTab.id;
+      if (screenTitleEl && TAB_TITLES[id]) screenTitleEl.textContent = TAB_TITLES[id];
+      document.querySelectorAll('.mob-nav-btn').forEach(function (b) {
+        const target = b.getAttribute('data-mob-tab');
+        const isMatch = PRIMARY_MOB_TABS.has(id) ? target === id : target === 'more';
+        b.classList.toggle('active', isMatch);
+      });
+      document.querySelectorAll('.sheet-app-tile[data-sheet-tab]').forEach(function (t) {
+        t.classList.toggle('active', t.getAttribute('data-sheet-tab') === id);
+      });
+      if (id === 'calculator') updateLiveZakatPreview();
+      if (id === 'payments') ensureTodayPaymentDate();
+      if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const tabObserver = new MutationObserver(syncActiveTabUI);
+    document.querySelectorAll('.tab-content').forEach(function (el) {
+      tabObserver.observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+    syncActiveTabUI();
+
+    /* Zero-Friction Numeric Inputs: Auto-select 0 on focus & disable accidental wheel edits */
+    document.querySelectorAll('input[type="number"]').forEach(function (inp) {
+      inp.addEventListener('focus', function () {
+        if (inp.value === '0' || inp.value === '0.00') {
+          setTimeout(function () { inp.select(); }, 0);
+        }
+      });
+      inp.addEventListener('wheel', function (e) {
+        if (document.activeElement === inp) e.preventDefault();
+      }, { passive: false });
+    });
+
+    /* Sensible Defaults: Current Year in Calculator & Today in Payment Date */
+    const yearInput = document.getElementById('year');
+    if (yearInput && !yearInput.value) yearInput.value = String(new Date().getFullYear());
+    function ensureTodayPaymentDate() {
+      const pd = document.getElementById('payment-date');
+      if (pd && !pd.value) {
+        const now = new Date();
+        const iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+        pd.value = iso;
+      }
+    }
+    ensureTodayPaymentDate();
+
+    /* Live Zakat Instant Estimate Preview */
+    function updateLiveZakatPreview() {
+      const goldPrice = parseNum(document.getElementById('gold-price') && document.getElementById('gold-price').value);
+      const silverPrice = parseNum(document.getElementById('silver-price') && document.getElementById('silver-price').value);
+      const currency = (document.getElementById('currency-symbol') && document.getElementById('currency-symbol').value || 'PKR').trim();
+      const method = (document.getElementById('calculation-method') && document.getElementById('calculation-method').value) || 'value';
+      const karat = parseNum(document.getElementById('gold-karat') && document.getElementById('gold-karat').value) || 24;
+      const gold = parseNum(document.getElementById('gold') && document.getElementById('gold').value);
+      const silver = parseNum(document.getElementById('silver') && document.getElementById('silver').value);
+      const cash = parseNum(document.getElementById('cash') && document.getElementById('cash').value);
+      const goods = parseNum(document.getElementById('business-goods') && document.getElementById('business-goods').value);
+      const recv = parseNum(document.getElementById('receivables') && document.getElementById('receivables').value);
+      const liab = parseNum(document.getElementById('liabilities') && document.getElementById('liabilities').value);
+
+      const goldVal = gold * (karat / 24) * goldPrice;
+      const silverVal = silver * silverPrice;
+      const totalAssets = goldVal + silverVal + cash + goods + recv;
+      const netWealth = Math.max(0, totalAssets - liab);
+
+      let isEligible = false;
+      let badgeText = 'تفصیلات درج کریں';
+      let badgeCls = 'live-badge';
+
+      if (totalAssets > 0) {
+        if (goldPrice <= 0 && silverPrice <= 0) {
+          badgeText = 'سیٹنگز میں قیمتیں درج کریں';
+          badgeCls = 'live-badge below';
+        } else {
+          const onlyGold = gold > 0 && silver === 0 && cash === 0 && goods === 0 && recv === 0;
+          if (onlyGold) {
+            isEligible = (gold * (karat / 24)) >= 7.5 && netWealth >= (7.5 * goldPrice);
+          } else if (method === 'quantity' && goldPrice > 0 && silverPrice > 0) {
+            const fGold = (gold * (karat / 24)) / 7.5;
+            const fSilver = silver / 52.5;
+            const fCash = (cash + goods + recv - liab) / (52.5 * silverPrice);
+            isEligible = (fGold + fSilver + fCash) >= 1;
+          } else {
+            const silverNisab = 52.5 * silverPrice;
+            isEligible = silverPrice > 0 ? netWealth >= silverNisab : false;
+          }
+          badgeText = isEligible ? 'صاحبِ نصاب (2.5% واجب)' : 'نصاب سے کم';
+          badgeCls = isEligible ? 'live-badge eligible' : 'live-badge below';
+        }
+      }
+      const estZakat = isEligible ? netWealth * 0.025 : 0;
+      const amtEl = document.getElementById('live-zakat-amount');
+      const totEl = document.getElementById('live-total-assets');
+      const netEl = document.getElementById('live-net-wealth');
+      const badgeEl = document.getElementById('live-nisab-badge');
+      if (amtEl) amtEl.textContent = fmtMoney(estZakat, currency);
+      if (totEl) totEl.textContent = fmtMoney(totalAssets, currency);
+      if (netEl) netEl.textContent = fmtMoney(netWealth, currency);
+      if (badgeEl) { badgeEl.textContent = badgeText; badgeEl.className = badgeCls; }
+    }
+    const zakatForm = document.getElementById('zakat-form');
+    if (zakatForm) {
+      zakatForm.addEventListener('input', updateLiveZakatPreview);
+      zakatForm.addEventListener('change', updateLiveZakatPreview);
+    }
+    const calcResetBtn = document.getElementById('calc-reset-btn');
+    if (calcResetBtn) {
+      calcResetBtn.addEventListener('click', function () {
+        ['gold', 'silver', 'cash', 'business-goods', 'receivables', 'liabilities'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) { el.value = '0'; el.dispatchEvent(new Event('input', { bubbles: true })); }
+        });
+        updateLiveZakatPreview();
+      });
+    }
+    setTimeout(updateLiveZakatPreview, 350);
+
+    /* Dashboard Progress Bar & Guided Next-Step Sync */
+    function updateDashboardInsights() {
+      const dueTxt = document.getElementById('summary-due-amount') ? document.getElementById('summary-due-amount').textContent : '';
+      const paidTxt = document.getElementById('summary-paid-amount') ? document.getElementById('summary-paid-amount').textContent : '';
+      const remTxt = document.getElementById('summary-remaining-amount') ? document.getElementById('summary-remaining-amount').textContent : '';
+      const due = extractMoney(dueTxt);
+      const paid = extractMoney(paidTxt);
+      const rem = extractMoney(remTxt);
+      window.__zakatRemainingVal = rem;
+
+      const wrap = document.getElementById('dashboard-progress-wrap');
+      const fill = document.getElementById('dash-progress-fill');
+      const label = document.getElementById('dash-progress-label');
+      const status = document.getElementById('dash-progress-status');
+      if (wrap && fill && label && status) {
+        if (due !== null && due > 0) {
+          const p = paid !== null ? Math.max(0, paid) : 0;
+          const pct = Math.min(100, Math.max(0, Math.round((p / due) * 100)));
+          wrap.style.display = 'block';
+          fill.style.width = pct + '%';
+          label.textContent = 'سالانہ زکوٰۃ ادائیگی کی پیشرفت: ' + pct + '%';
+          status.textContent = pct >= 100 ? 'ماشاءاللہ! مکمل ادا ہو چکی' : (100 - pct) + '% باقی';
+        } else {
+          wrap.style.display = 'none';
+        }
+      }
+
+      const goldPrice = parseNum(document.getElementById('gold-price') && document.getElementById('gold-price').value);
+      const s1 = document.getElementById('wf-step-1');
+      const s2 = document.getElementById('wf-step-2');
+      const s3 = document.getElementById('wf-step-3');
+      const s4 = document.getElementById('wf-step-4');
+      [s1, s2, s3, s4].forEach(function (s) { if (s) { s.classList.remove('wf-done', 'wf-next'); } });
+      if (goldPrice > 0) {
+        if (s1) s1.classList.add('wf-done');
+        if (due !== null && due > 0) {
+          if (s2) s2.classList.add('wf-done');
+          if (rem !== null && rem <= 0) {
+            if (s3) s3.classList.add('wf-done');
+            if (s4) s4.classList.add('wf-next');
+          } else {
+            if (s3) s3.classList.add('wf-next');
+          }
+        } else {
+          if (s2) s2.classList.add('wf-next');
+        }
+      } else {
+        if (s1) s1.classList.add('wf-next');
+      }
+    }
+    const dashObs = new MutationObserver(updateDashboardInsights);
+    ['summary-due-amount', 'summary-paid-amount', 'summary-remaining-amount'].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (el) dashObs.observe(el, { childList: true, characterData: true, subtree: true });
+    });
+    setTimeout(updateDashboardInsights, 400);
+
+    /* Payments Quick Chips & Live Table Search */
+    document.querySelectorAll('.pay-cat-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const catInp = document.getElementById('payment-category');
+        if (catInp) { catInp.value = btn.getAttribute('data-cat') || ''; catInp.focus(); }
+      });
+    });
+    document.querySelectorAll('.pay-amt-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const amtInp = document.getElementById('payment-amount');
+        if (!amtInp) return;
+        if (btn.getAttribute('data-mode') === 'remaining') {
+          const r = window.__zakatRemainingVal;
+          if (r && r > 0) amtInp.value = Math.round(r * 100) / 100;
+        } else {
+          const add = parseNum(btn.getAttribute('data-add'));
+          amtInp.value = parseNum(amtInp.value) + add;
+        }
+        amtInp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+    const searchInp = document.getElementById('payment-search-input');
+    const tbody = document.getElementById('payment-history-table-body');
+    const countBadge = document.getElementById('payment-count-badge');
+    function applyPaymentSearch() {
+      if (!tbody) return;
+      const q = (searchInp ? searchInp.value : '').trim().toLowerCase();
+      let visible = 0;
+      Array.from(tbody.querySelectorAll('tr')).forEach(function (tr) {
+        const isEmptyRow = tr.children.length === 1;
+        if (isEmptyRow) { tr.style.display = ''; return; }
+        const match = !q || tr.textContent.toLowerCase().indexOf(q) !== -1;
+        tr.style.display = match ? '' : 'none';
+        if (match) visible++;
+      });
+      if (countBadge) countBadge.textContent = String(visible);
+    }
+    if (searchInp) searchInp.addEventListener('input', applyPaymentSearch);
+    if (tbody) {
+      new MutationObserver(applyPaymentSearch).observe(tbody, { childList: true });
+      setTimeout(applyPaymentSearch, 350);
+    }
+
+    /* Fidya & Kaffara Quick Presets */
+    document.querySelectorAll('.fk-preset').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const typeSel = document.getElementById('fk-type');
+        const qtyInp = document.getElementById('fk-quantity');
+        if (typeSel) {
+          typeSel.value = btn.getAttribute('data-type');
+          typeSel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        if (qtyInp) {
+          qtyInp.value = btn.getAttribute('data-qty');
+          qtyInp.dispatchEvent(new Event('input', { bubbles: true }));
+        }
+        document.querySelectorAll('.fk-preset').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+      });
+    });
+
+    /* Miras Steppers, Net Estate Preview & Smart Heir Visual Hints */
+    document.querySelectorAll('.stepper-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const inp = document.getElementById(btn.getAttribute('data-target'));
+        if (!inp) return;
+        const step = parseInt(btn.getAttribute('data-step'), 10) || 0;
+        const min = parseInt(inp.getAttribute('min') || '0', 10);
+        const next = Math.max(min, (parseInt(inp.value, 10) || 0) + step);
+        inp.value = String(next);
+        inp.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+    function updateMirasLiveHelpers() {
+      const estate = parseNum(document.getElementById('miras-estate') && document.getElementById('miras-estate').value);
+      const funeral = parseNum(document.getElementById('miras-funeral') && document.getElementById('miras-funeral').value);
+      const debt = parseNum(document.getElementById('miras-debt') && document.getElementById('miras-debt').value);
+      const will = parseNum(document.getElementById('miras-will') && document.getElementById('miras-will').value);
+      const afterDebts = Math.max(0, estate - funeral - debt);
+      const maxWill = afterDebts / 3;
+      const appliedWill = Math.min(will, maxWill);
+      const net = Math.max(0, afterDebts - appliedWill);
+      const netEl = document.getElementById('miras-net-value');
+      const warnEl = document.getElementById('miras-will-warn');
+      if (netEl) netEl.textContent = Math.round(net).toLocaleString('en-US');
+      if (warnEl) {
+        if (will > maxWill + 0.01 && afterDebts > 0) {
+          warnEl.style.display = 'inline';
+          warnEl.textContent = 'تنبیہ: وصیت باقی ترکہ کے 1/3 (' + Math.round(maxWill).toLocaleString('en-US') + ') تک نافذ ہوگی';
+        } else {
+          warnEl.style.display = 'none';
+        }
+      }
+      const father = document.getElementById('miras-father') && document.getElementById('miras-father').checked;
+      const mother = document.getElementById('miras-mother') && document.getElementById('miras-mother').checked;
+      const lPgf = document.getElementById('lbl-miras-pgf');
+      const lMgm = document.getElementById('lbl-miras-mgm');
+      const lPgm = document.getElementById('lbl-miras-pgm');
+      if (lPgf) lPgf.classList.toggle('is-dimmed', !!father);
+      if (lMgm) lMgm.classList.toggle('is-dimmed', !!mother);
+      if (lPgm) lPgm.classList.toggle('is-dimmed', !!mother);
+      const wivesInp = document.getElementById('miras-wives');
+      const wifeRadio = document.querySelector('input[name="spouse"][value="wife"]');
+      if (wivesInp && wifeRadio) wivesInp.style.opacity = wifeRadio.checked ? '1' : '0.45';
+    }
+    const mirasForm = document.getElementById('miras-form');
+    if (mirasForm) {
+      mirasForm.addEventListener('input', updateMirasLiveHelpers);
+      mirasForm.addEventListener('change', updateMirasLiveHelpers);
+      updateMirasLiveHelpers();
+    }
+    const mirasResetBtn = document.getElementById('miras-reset-btn');
+    if (mirasResetBtn && mirasForm) {
+      mirasResetBtn.addEventListener('click', function () {
+        mirasForm.reset();
+        const res = document.getElementById('miras-result-area');
+        if (res) res.style.display = 'none';
+        updateMirasLiveHelpers();
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(initProUX, 0); });
+  } else {
+    setTimeout(initProUX, 0);
+  }
+})();
+</script>
 <script src="./pwa-register.js" type="module"></script></body>
 </html>
