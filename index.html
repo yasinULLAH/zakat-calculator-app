@@ -283,6 +283,10 @@ header .header-subtitle {
 .topbar-btn:hover { background: var(--surface-muted); color: var(--ink); border-color: var(--line-strong); }
 .topbar-btn.topbar-cta { background: var(--accent); color: #ffffff; border-color: var(--accent); }
 .topbar-btn.topbar-cta:hover { background: var(--accent-hover); color: #ffffff; }
+.topbar-icon-btn { width: 32px; height: 32px; padding: 0; flex-shrink: 0; }
+@media (display-mode: standalone), (display-mode: fullscreen), (display-mode: minimal-ui), (display-mode: window-controls-overlay) {
+  #fullscreen-toggle-btn { display: none !important; }
+}
 .cmd-kbd {
   font-family: var(--font-ui);
   font-size: 0.68rem;
@@ -1363,6 +1367,7 @@ tbody tr:hover { background: var(--surface-subtle); }
 <button class="topbar-btn topbar-desktop-only" id="font-style-toggle" title="خط تبدیل کریں (جدید / نستعلیق)" type="button"><i class="bi bi-fonts"></i> <span>نستعلیق</span></button>
 <button class="topbar-btn topbar-desktop-only" onclick="showTab('payments')" type="button"><i class="bi bi-plus-circle"></i> ادائیگی</button>
 <button class="topbar-btn topbar-cta topbar-desktop-only" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i> نیا حساب</button>
+<button aria-label="مکمل اسکرین" class="topbar-btn topbar-icon-btn" id="fullscreen-toggle-btn" title="مکمل اسکرین (Fullscreen)" type="button"><i class="bi bi-arrows-fullscreen"></i></button>
 <button aria-label="سیٹنگز" class="topbar-btn mobile-settings-shortcut" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i></button>
 </div>
 </header>
@@ -4149,6 +4154,67 @@ tbody tr:hover { background: var(--surface-subtle); }
     }
     document.getElementById('font-style-toggle').addEventListener('click', toggleFont);
 
+    const fsBtn = document.getElementById('fullscreen-toggle-btn');
+    if (fsBtn) {
+      const ua = navigator.userAgent || '';
+      const isInstalledPwa =
+        (window.matchMedia && (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches ||
+          window.matchMedia('(display-mode: minimal-ui)').matches ||
+          window.matchMedia('(display-mode: window-controls-overlay)').matches
+        )) ||
+        window.navigator.standalone === true ||
+        (document.referrer && document.referrer.startsWith('android-app://'));
+      const isNativeOrWebView =
+        !!(window.Capacitor && (!window.Capacitor.isNativePlatform || window.Capacitor.isNativePlatform())) ||
+        !!window.cordova ||
+        !!window.ReactNativeWebView ||
+        /;\s*wv\)/i.test(ua) ||
+        (/\bAndroid\b/i.test(ua) && /\bVersion\/\d/i.test(ua) && !/\bSamsungBrowser\b/i.test(ua)) ||
+        /\bElectron\b/i.test(ua) ||
+        location.protocol === 'app:' ||
+        location.protocol === 'capacitor:' ||
+        location.protocol === 'ionic:';
+      const fsSupported = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+      if (isInstalledPwa || isNativeOrWebView || !fsSupported) {
+        fsBtn.hidden = true;
+        fsBtn.style.display = 'none';
+      } else {
+        function syncFsBtn() {
+          const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+          fsBtn.title = active ? 'مکمل اسکرین بند کریں' : 'مکمل اسکرین (Fullscreen)';
+          fsBtn.setAttribute('aria-label', active ? 'مکمل اسکرین بند کریں' : 'مکمل اسکرین');
+          fsBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          fsBtn.innerHTML = '<i class="bi ' + (active ? 'bi-fullscreen-exit' : 'bi-arrows-fullscreen') + '"></i>';
+          hydrateIcons(fsBtn);
+        }
+        fsBtn.addEventListener('click', function () {
+          const active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+          if (!active) {
+            const el = document.documentElement;
+            const req = el.requestFullscreen || el.webkitRequestFullscreen;
+            if (req) Promise.resolve(req.call(el)).catch(function () {});
+          } else {
+            const exit = document.exitFullscreen || document.webkitExitFullscreen;
+            if (exit) Promise.resolve(exit.call(document)).catch(function () {});
+          }
+        });
+        document.addEventListener('fullscreenchange', syncFsBtn);
+        document.addEventListener('webkitfullscreenchange', syncFsBtn);
+        if (window.matchMedia) {
+          const mq = window.matchMedia('(display-mode: standalone)');
+          if (mq && mq.addEventListener) {
+            mq.addEventListener('change', function (e) {
+              if (e.matches) { fsBtn.hidden = true; fsBtn.style.display = 'none'; }
+            });
+          }
+        }
+        syncFsBtn();
+      }
+    }
+
     // Mobile Bottom Sheet
     const sheet = document.getElementById('mobile-more-sheet');
     const backdrop = document.getElementById('mobile-more-backdrop');
@@ -4406,6 +4472,8 @@ tbody tr:hover { background: var(--surface-subtle); }
      ========================================================================== */
   const SVG_ICONS = {
     'moon-stars-fill': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" fill="currentColor" stroke="none"/><path d="M19 3v4M21 5h-4"/>',
+    'arrows-fullscreen': '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+    'fullscreen-exit': '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
     'layout-sidebar-inset-reverse': '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/>',
     'layout-wtf': '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
     'grid-1x2-fill': '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
