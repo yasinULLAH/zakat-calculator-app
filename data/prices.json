@@ -1,1 +1,8 @@
-{"gold_price_gram":0,"gold_price_tola":0,"silver_price_gram":0,"silver_price_tola":0}
+{
+  "gold_price_tola": 395500,
+  "gold_price_gram": 33908.32,
+  "silver_price_tola": 6774,
+  "silver_price_gram": 580.77,
+  "date": "2026-12-03",
+  "source": "https://gold.pk/"
+}

@@ -4,95 +4,128 @@ const path = require('path');
 const axios = require('axios');
 const cheerio = require('cheerio');
 
-const SCRAPE_URL = 'https://www.forex.pk/bullion-rates.php';
+const SCRAPE_URL = 'https://gold.pk/';
 const HISTORY_FILE_PATH = path.join(process.cwd(), 'prices-history.json');
+const LATEST_FILE_PATH = path.join(process.cwd(), 'data', 'prices.json');
+
+const GRAMS_PER_TOLA = 11.6638038; // standard tola weight
+const MAX_SOURCE_AGE_DAYS = 2; // reject the source if its "As on" date is older than this
+
+const MONTHS = {
+    jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+    jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
+};
+
+function todayInPkt() {
+    // en-CA formats as YYYY-MM-DD
+    return new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Karachi',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).format(new Date());
+}
+
+function daysBetween(fromIso, toIso) {
+    return Math.round((Date.parse(toIso) - Date.parse(fromIso)) / 86400000);
+}
+
+function parsePrice(priceString) {
+    const cleaned = String(priceString).replace(/,/g, '').replace(/[^\d.]/g, '');
+    if (cleaned === '') return NaN;
+    return parseFloat(cleaned);
+}
+
+// "As on Thu, Dec 03 2026, 11:03 PST" -> "2026-12-03"
+function parseSourceDate(text) {
+    const match = String(text).match(/([A-Za-z]{3})[a-z]*\s+(\d{1,2}),?\s+(\d{4})/);
+    if (!match) return null;
+    const month = MONTHS[match[1].toLowerCase()];
+    if (!month) return null;
+    return `${match[3]}-${month}-${match[2].padStart(2, '0')}`;
+}
+
+function writeGitHubOutput(name, value) {
+    if (process.env.GITHUB_OUTPUT) {
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, `${name}=${value}\n`);
+    }
+}
 
 async function fetchAndSaveDailyPrices() {
-    console.log(`--- Starting daily price scrape ---`);
+    console.log('--- Starting daily price scrape ---');
     console.log(`Scraping URL: ${SCRAPE_URL}`);
 
     try {
         const response = await axios.get(SCRAPE_URL, {
             headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
-            }
+                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+                'Accept-Language': 'en-US,en;q=0.9'
+            },
+            timeout: 30000
         });
-        const html = response.data;
+
+        const $ = cheerio.load(response.data);
         console.log('HTML fetched successfully. Parsing with Cheerio...');
-        // Uncomment to see partial HTML in logs for debugging, but keep it commented for normal runs
-        // console.log('--- HTML Content Snippet (first 2000 chars) ---');
-        // console.log(html.substring(0, 2000));
-        // console.log('------------------------------------');
 
-        const $ = cheerio.load(html);
-
-        let goldPrice = null;
-        let silverPrice = null;
-
-        // --- THE MOST CRITICAL CHANGE: Target the correct table precisely ---
-        // Find the <h2> tag, then find the FIRST table that comes after it. This is more resilient.
-        // --- FIX APPLIED HERE ---
-        const bullionTable = $('h2:contains("Bullion / Gold Price Today")').nextAll('table').first();
-
-        if (bullionTable.length === 0) {
-            throw new Error('Could not find the "Bullion / Gold Price Today" table. Website structure might have changed.');
+        // The page publishes the market timestamp as "As on Thu, Dec 03 2026, 11:03 PST".
+        const asOnText = $('span:contains("As on")').first().text().replace(/\s+/g, ' ').trim();
+        const sourceDate = parseSourceDate(asOnText);
+        if (!sourceDate) {
+            throw new Error(`Could not read the market date from the page. Found: "${asOnText}"`);
         }
 
-        console.log('Found bullion table. Iterating through rows...');
-        bullionTable.find('tr').each((i, row) => {
-            const columns = $(row).find('td');
-            // Ensure there are at least 4 columns (Metal, Symbol, 10 Gm, 1 Tola)
-            if (columns.length >= 4) { // Increased to 4 because we're looking at 1 Tola (4th column in header row if 1-indexed)
-                const metalName = columns.eq(0).text().trim(); // e.g., "Gold", "Silver"
-                const tolaPriceText = columns.eq(3).text().trim(); // This is the "PKR for 1 Tola" column (index 3)
+        const today = todayInPkt();
+        const sourceAge = daysBetween(sourceDate, today);
+        console.log(`Source market date: ${sourceDate} | today (PKT): ${today} | age: ${sourceAge} day(s)`);
 
-                // Log raw extracted text for debugging
-                console.log(`Row ${i}: Metal Name: '${metalName}', 1 Tola Price Raw: '${tolaPriceText}' (from col 3)`);
+        if (sourceAge > MAX_SOURCE_AGE_DAYS) {
+            throw new Error(
+                `Source data is stale: gold.pk reports ${sourceDate}, which is ${sourceAge} days old. ` +
+                `Refusing to record it as today's price.`
+            );
+        }
 
-                // Identify Gold
-                if (metalName.toLowerCase() === 'gold') {
-                    goldPrice = parsePrice(tolaPriceText);
-                    console.log(`-> Identified Gold. Parsed Price: ${goldPrice}`);
-                }
-                // Identify Silver
-                else if (metalName.toLowerCase() === 'silver') {
-                    silverPrice = parsePrice(tolaPriceText);
-                    console.log(`-> Identified Silver. Parsed Price: ${silverPrice}`);
-                }
-            }
+        // Bullion table rows: symbol (XAUP gold / XAGP silver) then bidding price.
+        const bullion = {};
+        $('.table-row').each((i, row) => {
+            const symbol = $(row).find('.column15').first().text().trim().toUpperCase();
+            const bidding = $(row).find('.column20').first().text().trim();
+            if (symbol) bullion[symbol] = parsePrice(bidding);
         });
 
-        // Helper function to clean and parse price strings
-        function parsePrice(priceString) {
-            // Remove commas and any non-digit/non-dot characters.
-            let cleanedPrice = priceString.replace(/,/g, '').replace(/[^\d.]/g, '');
-            if (cleanedPrice === '') {
-                console.warn(`Attempted to parse empty string for price.`);
-                return NaN;
-            }
-            return parseFloat(cleanedPrice);
+        let goldTola = bullion.XAUP;
+        let silverTola = bullion.XAGP;
+
+        // Fallback for gold: the "24 Karat Gold Rate (1 Tola)" headline block.
+        if (!(goldTola > 0)) {
+            $('.single-defination').each((i, card) => {
+                const label = $(card).find('p').last().text().replace(/\s+/g, ' ').trim();
+                if (/(1\s*Tola)/i.test(label)) {
+                    goldTola = parsePrice($(card).find('.goldratehome').first().text());
+                }
+            });
         }
 
-        // --- Final Validation after scraping ---
-        if (goldPrice === null || isNaN(goldPrice) || goldPrice <= 0) {
-            throw new Error(`Failed to scrape valid Gold price. Value: ${goldPrice}. Ensure 'Gold' row is found and its 1 Tola price is valid.`);
+        if (!(goldTola > 0)) {
+            throw new Error(`Failed to scrape a valid Gold price per tola. Value: ${goldTola}`);
         }
-        if (silverPrice === null || isNaN(silverPrice) || silverPrice <= 0) {
-            throw new Error(`Failed to scrape valid Silver price. Value: ${silverPrice}. Ensure 'Silver' row is found and its 1 Tola price is valid.`);
+        if (!(silverTola > 0)) {
+            throw new Error(`Failed to scrape a valid Silver price per tola. Value: ${silverTola}`);
         }
-        // --- End Validation ---
+
+        const goldGram = Math.round((goldTola / GRAMS_PER_TOLA) * 100) / 100;
+        const silverGram = Math.round((silverTola / GRAMS_PER_TOLA) * 100) / 100;
 
         const dailyPrice = {
-            date: new Date().toISOString().slice(0, 10), // YYYY-MM-DD
-            gold: goldPrice,
-            silver: silverPrice,
-            unit: "PKR per Tola", // Confirmed from the table's header
-            timestamp: new Date().toLocaleString("en-PK", { timeZone: "Asia/Karachi" })
+            date: sourceDate,
+            gold: goldTola,
+            silver: silverTola,
+            unit: 'PKR per Tola',
+            timestamp: asOnText.replace(/^As on\s*/i, '')
         };
+        console.log('Scraped and processed daily price:', dailyPrice);
 
-        console.log('Scraped and Processed daily price:', dailyPrice);
-
-        // Read existing history, append, and write back
+        // --- prices-history.json: append one entry per market date ---
         let history = [];
         if (fs.existsSync(HISTORY_FILE_PATH)) {
             const fileContent = fs.readFileSync(HISTORY_FILE_PATH, 'utf8');
@@ -106,20 +139,48 @@ async function fetchAndSaveDailyPrices() {
             }
         }
 
-        const lastEntryDate = history.length > 0 ? history[history.length - 1].date : null;
-        if (lastEntryDate !== dailyPrice.date) {
+        let historyUpdated = false;
+        const lastEntry = history.length > 0 ? history[history.length - 1] : null;
+        if (!lastEntry || dailyPrice.date > lastEntry.date) {
             history.push(dailyPrice);
             fs.writeFileSync(HISTORY_FILE_PATH, JSON.stringify(history, null, 2), 'utf8');
-            console.log('Successfully updated prices-history.json locally.');
-            console.log('::set-output name=prices_updated::true');
+            console.log(`Appended ${dailyPrice.date} to prices-history.json (${history.length} entries total).`);
+            historyUpdated = true;
         } else {
-            console.log('Prices for today already recorded, no file update needed.');
-            console.log('::set-output name=prices_updated::false');
+            console.log(`prices-history.json already contains ${dailyPrice.date}; no history change needed.`);
         }
+
+        // --- data/prices.json: latest snapshot consumed by index4.php ---
+        const latest = {
+            gold_price_tola: goldTola,
+            gold_price_gram: goldGram,
+            silver_price_tola: silverTola,
+            silver_price_gram: silverGram,
+            date: sourceDate,
+            source: SCRAPE_URL
+        };
+
+        let latestUpdated = false;
+        const previousLatest = fs.existsSync(LATEST_FILE_PATH)
+            ? JSON.parse(fs.readFileSync(LATEST_FILE_PATH, 'utf8') || '{}')
+            : {};
+        if (previousLatest.gold_price_tola !== latest.gold_price_tola ||
+            previousLatest.silver_price_tola !== latest.silver_price_tola ||
+            previousLatest.silver_price_gram !== latest.silver_price_gram ||
+            previousLatest.gold_price_gram !== latest.gold_price_gram ||
+            previousLatest.date !== latest.date) {
+            fs.mkdirSync(path.dirname(LATEST_FILE_PATH), { recursive: true });
+            fs.writeFileSync(LATEST_FILE_PATH, JSON.stringify(latest, null, 2), 'utf8');
+            console.log('Updated data/prices.json:', latest);
+            latestUpdated = true;
+        } else {
+            console.log('data/prices.json is already up to date.');
+        }
+
+        writeGitHubOutput('prices_updated', historyUpdated || latestUpdated ? 'true' : 'false');
 
     } catch (error) {
         console.error('An error occurred during the web scrape:', error.message);
-        console.error('Stack trace:', error.stack);
         process.exit(1);
     }
 }
