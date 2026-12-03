@@ -358,8 +358,6 @@ body.sidebar-collapsed nav ul li.nav-section-label { display: none; }
 body.sidebar-collapsed nav ul li button { justify-content: center; padding: 0.52rem; }
 body.sidebar-collapsed nav ul li button span { display: none; }
 
-.mobile-quick-strip { display: none; }
-
 /* Main Workspace */
 main {
   grid-area: main;
@@ -1015,20 +1013,6 @@ tbody tr:hover { background: var(--surface-subtle); }
   #islamic-date-display { font-size: 0.7rem; padding: 0.2rem 0.48rem; max-width: 130px; overflow: hidden; text-overflow: ellipsis; }
   nav { display: none !important; }
 
-  .mobile-quick-strip {
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    overflow-x: auto;
-    padding: 0.45rem 0.75rem;
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    scrollbar-width: none;
-  }
-  .mobile-quick-strip::-webkit-scrollbar { display: none; }
-  .mq-pill { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.32rem; padding: 0.34rem 0.72rem; border-radius: 999px; background: var(--surface-subtle); color: var(--ink-2); border: 1px solid var(--line); font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
-  .mq-pill.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
-
   main { padding: 0.65rem; }
   .tab-content.card { padding: 0.85rem; }
 
@@ -1299,7 +1283,7 @@ tbody tr:hover { background: var(--surface-subtle); }
 }
 
 @media print {
-  .no-print, nav, header, #toast-container, .modal-overlay, .mobile-bottom-nav, .mobile-sheet-backdrop, .mobile-more-sheet, .mobile-quick-strip, .mobile-calc-sticky-bar, .workflow-stepper, .quick-actions, .reports-toolbar, .live-preview-card, .preset-chips-bar { display: none !important; }
+  .no-print, nav, header, #toast-container, .modal-overlay, .mobile-bottom-nav, .mobile-sheet-backdrop, .mobile-more-sheet, .mobile-calc-sticky-bar, .workflow-stepper, .quick-actions, .reports-toolbar, .live-preview-card, .preset-chips-bar { display: none !important; }
   html, body { overflow: visible !important; height: auto !important; }
   body { background: #ffffff; }
   .container, .reports-bento { display: block !important; height: auto !important; padding: 0 !important; }
@@ -1371,21 +1355,6 @@ tbody tr:hover { background: var(--surface-subtle); }
 <button aria-label="سیٹنگز" class="topbar-btn mobile-settings-shortcut" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i></button>
 </div>
 </header>
-<!-- Mobile Quick Strip -->
-<div aria-label="فوری ٹول پٹی" class="mobile-quick-strip no-print" id="mobile-quick-strip">
-<button class="mq-pill" data-mq-tab="dashboard" onclick="showTab('dashboard')" type="button"><i class="bi bi-grid-1x2-fill"></i> ڈیش بورڈ</button>
-<button class="mq-pill" data-mq-tab="calculator" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i> زکوٰۃ</button>
-<button class="mq-pill" data-mq-tab="payments" onclick="showTab('payments')" type="button"><i class="bi bi-cash-coin"></i> ادائیگیاں</button>
-<button class="mq-pill" data-mq-tab="ushr" onclick="showTab('ushr')" type="button"><i class="bi bi-tree-fill"></i> عشر</button>
-<button class="mq-pill" data-mq-tab="fidya-kaffara" onclick="showTab('fidya-kaffara')" type="button"><i class="bi bi-shield-fill-exclamation"></i> فدیہ</button>
-<button class="mq-pill" data-mq-tab="miras" onclick="showTab('miras')" type="button"><i class="bi bi-diagram-3-fill"></i> میراث</button>
-<button class="mq-pill" data-mq-tab="hijri-age" onclick="showTab('hijri-age')" type="button"><i class="bi bi-calendar-heart"></i> ہجری عمر</button>
-<button class="mq-pill" data-mq-tab="history" onclick="showTab('history')" type="button"><i class="bi bi-clock-history"></i> تاریخ</button>
-<button class="mq-pill" data-mq-tab="reports" onclick="showTab('reports')" type="button"><i class="bi bi-bar-chart-line-fill"></i> رپورٹس</button>
-<button class="mq-pill" data-mq-tab="charities" onclick="showTab('charities')" type="button"><i class="bi bi-building"></i> ادارے</button>
-<button class="mq-pill" data-mq-tab="info" onclick="showTab('info')" type="button"><i class="bi bi-info-circle-fill"></i> معلومات</button>
-<button class="mq-pill" data-mq-tab="settings" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i> سیٹنگز</button>
-</div>
 <nav aria-label="ایپ کے حصے" class="no-print">
 <ul>
 <li aria-hidden="true" class="nav-section-label">مرکزی انتظام</li>
@@ -2498,11 +2467,6 @@ tbody tr:hover { background: var(--surface-subtle); }
     document.querySelectorAll('.mob-nav-btn').forEach(function (b) {
       const t = b.getAttribute('data-mob-tab');
       b.classList.toggle('active', PRIMARY_MOB_TABS.has(tabId) ? t === tabId : t === 'more');
-    });
-    document.querySelectorAll('.mq-pill').forEach(function (p) {
-      const m = p.getAttribute('data-mq-tab') === tabId;
-      p.classList.toggle('active', m);
-      if (m && p.scrollIntoView) p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     });
     document.querySelectorAll('.sheet-app-tile[data-sheet-tab]').forEach(function (t) {
       t.classList.toggle('active', t.getAttribute('data-sheet-tab') === tabId);
