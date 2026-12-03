@@ -7,6 +7,7 @@
 
 [![PWA](https://img.shields.io/badge/PWA-Installable-006400?style=flat-square)](#)
 [![Offline](https://img.shields.io/badge/Works-Offline-28a745?style=flat-square)](#)
+[![Release](https://img.shields.io/github/v/release/yasinULLAH/zakat-calculator-app?style=flat-square&label=release)](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest)
 [![Languages](https://img.shields.io/badge/Info-اردو%20%7C%20English%20%7C%20العربية%20%7C%20پښتو-17a2b8?style=flat-square)](#)
 [![License](https://img.shields.io/badge/License-MIT-ffc107?style=flat-square)](#-لائسنس--license)
 
@@ -16,10 +17,29 @@
 
 ---
 
+<a id="download"></a>
+
+## 📥 ڈاؤن لوڈ | Download
+
+**تازہ ترین ریلیز / Latest release:** [github.com/yasinULLAH/zakat-calculator-app/releases/latest](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest)
+
+| پلیٹ فارم / Platform | براہ راست ڈاؤن لوڈ / Direct download | تفصیل / Details |
+|---|---|---|
+| 📱 **Android APK** | [**ZakatManager-latest.apk**](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest.apk) | مکمل آف لائن، مکمل اسکرین، انسٹال کے قابل APK (Android 6.0+)۔ / Fully offline, full-screen, installable APK (Android 6.0+). |
+| 💻 **Windows (Portable EXE)** | [**ZakatManager-latest-portable.exe**](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest-portable.exe) | ایک ہی فائل، کوئی انسٹالیشن نہیں، ڈیٹا EXE کے ساتھ `ZakatManagerData` میں۔ / Single file, no installer, data kept in `ZakatManagerData` beside the EXE. |
+| ✅ **Checksums** | [SHA256SUMS.txt](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/SHA256SUMS.txt) | ڈاؤن لوڈ کی تصدیق کے لیے۔ / Verify your download. |
+| 🗂️ **All versions** | [Releases page](https://github.com/yasinULLAH/zakat-calculator-app/releases) | ہر ورژن کے نوٹس اور پرانی فائلیں۔ / Release notes and older files. |
+
+> 📴 **APK اور EXE دونوں میں ہر چیز شامل ہے** — فونٹس، آئیکنز، چارٹس، قیمتیں اور آف لائن ہجری تاریخ۔ پہلی بار کھولنے پر بھی انٹرنیٹ کی ضرورت نہیں۔
+> 📴 **Both the APK and EXE contain everything** — fonts, icons, charts, prices and offline Hijri conversion. No internet is needed, not even on the first launch.
+
+---
+
 ## 📑 فہرست | Table of Contents
 
 | اردو | English |
 |---|---|
+| [📥 ڈاؤن لوڈ](#download) | [📥 Download](#download) |
 | [تعارف](#ur-intro) | [Introduction](#en-intro) |
 | [ایک نظر میں](#ur-glance) | [At a Glance](#en-glance) |
 | [ماڈیولز کی مکمل تفصیل](#ur-modules) | [Complete Module Guide](#en-modules) |
@@ -286,7 +306,7 @@
 **اہم باتیں:**
 
 - اسلامی تاریخ آن لائن خدمت سے حاصل ہوتی ہے اور آلے میں محفوظ (کیش) ہو جاتی ہے۔
-- پہلی بار انٹرنیٹ نہ ہو تو تاریخ نہیں آ سکتی؛ بعد میں ایک بار آن لائن کھولنے پر محفوظ ہو جاتی ہے۔
+- انٹرنیٹ نہ ہو تو `offline-hijri.js` آلے کے Umm al-Qura کیلنڈر سے تاریخ نکال لیتا ہے، اس لیے یہ فیچر آف لائن بھی کام کرتا ہے۔
 - یہ عمر تقریبی ہے، قمری سال 354/355 دن کا ہوتا ہے۔
 
 ---
@@ -603,12 +623,12 @@ flowchart TD
 ### بیرونی رابطے
 
 - **قیمتیں:** `prices-history.json` (اسی ایپ کی فائل، GitHub Action روزانہ اپڈیٹ کرتا ہے)۔
-- **ہجری تاریخ:** aladhan.com کی تبدیلی خدمت۔
-- **چارٹ:** Chart.js CDN۔
-- **آئیکنز:** Bootstrap Icons CDN۔
-- **فونٹ:** Google Fonts (Noto Nastaliq Urdu)۔
+- **ہجری تاریخ:** aladhan.com؛ انٹرنیٹ نہ ہو تو `offline-hijri.js` مقامی Umm al-Qura کیلنڈر سے تاریخ نکالتا ہے۔
+- **چارٹ:** Chart.js — اب `assets/js/chart.js` میں مقامی طور پر شامل ہے۔
+- **آئیکنز:** Bootstrap Icons — CSS اور فونٹس `assets/css/` میں مقامی ہیں۔
+- **فونٹ:** Google Fonts — PWA میں آن لائن؛ **APK/EXE میں فونٹس بھی شامل** ہیں۔
 
-انٹرنیٹ نہ ہو تو حساب، ریکارڈ اور رپورٹس پھر بھی کام کرتے ہیں؛ صرف پہلی بار ہجری تاریخ اور تازہ قیمتیں نہیں آئیں گی۔
+**APK اور Portable EXE مکمل آف لائن ہیں:** ان میں ایپ، چارٹ، آئیکنز، فونٹس، قیمتیں اور ہجری تاریخ کا مقامی حساب سب شامل ہے۔ انٹرنیٹ صرف PWA کے پہلے دورے یا نئی قیمتیں لینے کے لیے درکار ہو سکتا ہے۔
 
 ### حفاظت کی حقیقت
 
@@ -622,7 +642,23 @@ flowchart TD
 
 ## 7. صارف کے لیے انسٹالیشن
 
-### موبائل (Android)
+### Android APK (مکمل آف لائن، مکمل اسکرین)
+
+1. [**ZakatManager-latest.apk**](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest.apk) ڈاؤن لوڈ کریں۔
+2. فائل کھولیں۔ اگر Android پوچھے تو اپنے براؤزر یا فائل مینیجر کو **Install unknown apps** کی اجازت دیں۔
+3. **Install** → **Open** دبائیں۔ ایپ مکمل اسکرین میں کھلے گی، کوئی انٹرنیٹ درکار نہیں۔
+4. نیا ورژن اسی APK پر انسٹال ہو کر پرانا ڈیٹا برقرار رکھتا ہے۔
+5. فون بدلنے سے پہلے **رپورٹس → ڈیٹا ایکسپورٹ** سے بیک اپ ضرور لیں۔
+
+### Windows (Portable EXE)
+
+1. [**ZakatManager-latest-portable.exe**](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest-portable.exe) ڈاؤن لوڈ کریں اور کسی بھی فولڈر میں رکھیں۔
+2. ڈبل کلک کریں — کوئی انسٹالیشن یا ایڈمن حق نہیں چاہیے۔
+3. آپ کا ڈیٹا EXE کے ساتھ بننے والے `ZakatManagerData` فولڈر میں رہتا ہے، اس لیے پورا فولڈر کسی دوسرے کمپیوٹر پر بھی لے جایا جا سکتا ہے۔
+4. **F11** یا **Esc** سے فل اسکرین آن/آف کریں۔
+5. Windows SmartScreen انتباہ دے تو **More info → Run anyway** منتخب کریں (EXE code-signed نہیں)۔
+
+### موبائل (Android) — براؤزر سے PWA
 
 1. ایپ کا لنک Chrome میں کھولیں۔
 2. اوپر دائیں کونے کے تین نقطوں پر کلک کریں۔
@@ -686,11 +722,16 @@ npx http-server -p 8000
 | `app.js` | تمام منطق: ڈیٹا، حساب، رینڈرنگ، رپورٹس |
 | `app-ux.css` | جدید UX، موبائل شیل، پرنٹ، رسائی |
 | `ui-enhancements.js` | ڈیپ لنکس، کی بورڈ نیویگیشن، آف لائن چپ |
+| `offline-hijri.js` | انٹرنیٹ کے بغیر ہجری تاریخ (Umm al-Qura) |
 | `sw.js` | سروس ورکر (Workbox precache) |
 | `pwa-register.js` | ورژن چیک اور اپڈیٹ |
 | `manifest.json` | ایپ نام، آئیکنز، تھیم |
 | `prices-history.json` | روزانہ سونا/چاندی قیمتیں |
 | `version.json` | کیشے توڑنے کے لیے ورژن |
+| `scripts/build-web.js` | مکمل آف لائن ویب بنڈل بناتا ہے |
+| `mobile/capacitor.config.json` | Android APK ریپر کی ترتیب |
+| `desktop/main.js` | Windows Portable EXE (Electron) شیل |
+| `.github/workflows/build-and-release.yml` | خودکار ورژن + APK/EXE ریلیز |
 | `.github/workflows/daily-price-update.yml` | روزانہ قیمت اپڈیٹ |
 | `.github/scripts/fetch-and-save-prices.js` | gold.pk سے قیمت لانے والا اسکرپٹ |
 | `tools/seed-sample-data.js` | ڈیمو ڈیٹا بنانے کا اسکرپٹ |
@@ -709,17 +750,27 @@ stores: settings (key: id), calculations (key: year),
 - HTML5 + CSS3 (RTL، mobile-first)
 - Vanilla JavaScript (ES6+)، BigInt کسر حساب کے لیے
 - IndexedDB
-- Chart.js (CDN)
-- Bootstrap Icons (CDN)
-- Google Fonts — Noto Nastaliq Urdu
+- Chart.js 4 (مقامی `assets/js/chart.js`)
+- Bootstrap Icons (مقامی CSS + فونٹس)
+- Google Fonts — Noto Nastaliq Urdu (APK/EXE میں شامل)
 - Workbox 7 (PWA)
-- GitHub Actions + Node.js (axios، cheerio)
+- Capacitor 7 (Android APK) + Electron (Windows Portable EXE)
+- GitHub Actions + Node.js (axios، cheerio، build-web)
 
 ### ڈپلائے (GitHub Pages)
 
 1. Settings → Pages → Branch: `main`، فولڈر: root۔
 2. `index.html` میں `<base href="./">` ہے، اس لیے root یا subfolder دونوں چل سکتے ہیں۔
 3. اپڈیٹ کے بعد `version.json` کا نمبر بدلیں تاکہ صارفین کو نیا ورژن ملے۔
+
+### خودکار APK + EXE ریلیز
+
+- `main` پر ہر commit کے بعد [`.github/workflows/build-and-release.yml`](.github/workflows/build-and-release.yml) خود بخود چلتا ہے۔
+- ورژن خود بڑھتا ہے: آخری `v*` ٹیگ سے patch +1 (مثلاً `v1.0.4` → `v1.0.5`)۔ دستی طور پر `workflow_dispatch` سے ورژن بھی دیا جا سکتا ہے۔
+- ایک ہی آف لائن ویب بنڈل سے **APK** (Capacitor) اور **Portable EXE** (Electron) بنتے ہیں، پھر GitHub Release شائع ہوتی ہے۔
+- ہر ریلیز میں versioned فائلیں، مستقل `ZakatManager-latest.*` نام، اور `SHA256SUMS.txt` شامل ہوتے ہیں۔
+- Android signing key بذریعہ ڈیفالٹ `build/android/keystore/zakat-release.jks` استعمال ہوتی ہے تاکہ اپڈیٹس اسی ایپ پر انسٹال ہوں۔ اپنی key کے لیے repository secrets: `ANDROID_KEYSTORE_BASE64`، `ANDROID_KEYSTORE_PASSWORD`، `ANDROID_KEY_ALIAS`، `ANDROID_KEY_PASSWORD`۔
+- صرف `.md` فائلیں بدلنے پر build نہیں چلتا؛ ایپ کی کسی بھی تبدیلی پر چلتا ہے۔
 
 ---
 
@@ -761,7 +812,7 @@ stores: settings (key: id), calculations (key: year),
 | ایپ نہیں کھلتی / سفید صفحہ | پرائیویٹ موڈ یا IndexedDB بند | عام موڈ میں کھولیں، ڈیٹا کی اجازت دیں |
 | "قیمتیں درکار ہیں" | سونا/چاندی کی قیمت صفر | سیٹنگز میں قیمت درج کریں |
 | نصاب غلط لگتا ہے | چاندی کی قیمت پرانا/غلط | قیمت اپڈیٹ کریں؛ یاد رہے نصاب چاندی سے لگتا ہے |
-| اسلامی تاریخ نہیں آ رہی | انٹرنیٹ نہیں یا سروس مصروف | ایک بار آن لائن کھولیں؛ بعد میں کیش سے آئے گی |
+| اسلامی تاریخ نہیں آ رہی | انٹرنیٹ نہیں یا سروس مصروف | آف لائن موڈ میں مقامی Umm al-Qura حساب استعمال ہوتا ہے؛ پھر بھی نہ آئے تو ایپ دوبارہ کھولیں |
 | اطلاعات نہیں آ رہیں | اجازت نہیں / ایپ بند | سیٹنگز سے اجازت دیں، ایپ کھلی رکھیں |
 | قسطیں نظر نہیں آ رہیں | پلان نہیں بنا یا سب ادا ہیں | کیلکولیٹر سے پلان بنائیں |
 | ڈیٹا غائب | براؤزر ڈیٹا صاف ہوا | بیک اپ سے امپورٹ کریں |
@@ -853,7 +904,7 @@ stores: settings (key: id), calculations (key: year),
 2. بیک اپ میں قسطوں کے پلان شامل نہیں۔
 3. "حساب کا طریقہ" محفوظ ہوتا ہے مگر نصاب ہمیشہ چاندی کی قیمت سے لگتا ہے۔
 4. میراث میں باپ شریک بھائی/بہنیں مکمل تقسیم میں شامل نہیں۔
-5. ہجری تاریخ کے لیے پہلی بار انٹرنیٹ درکار۔
+5. ہجری تاریخ انٹرنیٹ کے بغیر بھی مقامی Umm al-Qura حساب سے کام کرتی ہے۔
 6. ایک ہی وقت میں ایک صارف۔
 7. صرف ہلکا تھیم (ڈارک موڈ نہیں)۔
 8. فدیہ/کفارہ اور عشر خود بخود زکوٰۃ ریکارڈ میں نہیں جاتے۔
@@ -1132,7 +1183,7 @@ The top navigation has twelve buttons; each opens a separate page.
 **Notes:**
 
 - The conversion uses an online service and caches the result on the device.
-- Without internet on the first attempt, the date cannot be fetched; it works later after one successful online request.
+- When offline, `offline-hijri.js` computes the date on-device with the Umm al-Qura calendar, so the feature keeps working without internet.
 - The age is approximate because a lunar year is 354/355 days.
 
 ---
@@ -1419,7 +1470,7 @@ flowchart TD
 | payments | Every payment |
 | plans | Installment plans |
 
-**External requests:** the local `prices-history.json` price feed, aladhan.com for Hijri conversion, Chart.js and Bootstrap Icons CDNs, and Google Fonts. Offline, calculations, records and reports still work; only first-time Hijri dates and fresh prices are unavailable.
+**External requests:** the local `prices-history.json` price feed, aladhan.com for Hijri conversion (with an on-device Umm al-Qura fallback), and Google Fonts. Chart.js and Bootstrap Icons ship locally. Offline, calculations, records and reports still work; the **APK and EXE bundle everything** (fonts, icons, charts, prices and Hijri conversion), so they work with no internet at all — including the first launch.
 
 **Security reality:** data is stored **unencrypted**. Clearing browser data, pressing "Clear all data", or using private mode can erase it. Take regular backups.
 
@@ -1429,7 +1480,25 @@ flowchart TD
 
 ## 7. Install as an App
 
-**Android (Chrome):** open the link → three-dot menu → **Add to Home screen / Install app** → confirm.
+### Android APK (fully offline, full screen)
+
+1. Download [**ZakatManager-latest.apk**](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest.apk).
+2. Open the file. If Android asks, allow **Install unknown apps** for your browser or file manager.
+3. Tap **Install** → **Open**. The app runs full-screen and needs no internet at all.
+4. New versions install over the old APK and keep your data.
+5. Before changing phones, use **Reports → Export data** to make a backup.
+
+### Windows (portable EXE)
+
+1. Download [**ZakatManager-latest-portable.exe**](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest-portable.exe) and put it in any folder.
+2. Double-click it — no installer and no admin rights are required.
+3. Your data lives in a `ZakatManagerData` folder next to the EXE, so the whole folder can be moved to another PC.
+4. Press **F11** or **Esc** to toggle full screen.
+5. If Windows SmartScreen warns (the EXE is not code-signed), choose **More info → Run anyway**.
+
+### Android (browser PWA)
+
+Open the link in Chrome → three-dot menu → **Add to Home screen / Install app** → confirm.
 
 **iPhone/iPad (Safari):** open the link → **Share** → **Add to Home Screen** → **Add**.
 
@@ -1461,11 +1530,16 @@ Open `http://localhost:8000`. Opening via `file://` disables the service worker,
 | `app.js` | All logic: data, calculation, rendering, reports |
 | `app-ux.css` | Modern UX, mobile shell, print, accessibility |
 | `ui-enhancements.js` | Deep links, keyboard navigation, offline chip |
+| `offline-hijri.js` | On-device Hijri conversion (Umm al-Qura) when offline |
 | `sw.js` | Workbox service worker |
 | `pwa-register.js` | Version check and auto-update |
 | `manifest.json` | App name, icons, theme |
 | `prices-history.json` | Daily gold/silver price history |
 | `version.json` | Cache-busting version |
+| `scripts/build-web.js` | Builds the fully self-contained offline bundle |
+| `mobile/capacitor.config.json` | Android APK wrapper configuration |
+| `desktop/main.js` | Windows portable EXE (Electron) shell |
+| `.github/workflows/build-and-release.yml` | Auto-versioning + APK/EXE releases |
 | `.github/workflows/daily-price-update.yml` | Daily price automation |
 | `.github/scripts/fetch-and-save-prices.js` | gold.pk scraper |
 | `tools/seed-sample-data.js` | Demo-data helper |
@@ -1479,9 +1553,11 @@ stores: settings (key: id), calculations (key: year),
         payments (key: id, index: year_idx), plans (key: year)
 ```
 
-**Stack:** HTML5, CSS3 (RTL, mobile-first), vanilla ES6+ JavaScript, BigInt fraction arithmetic, IndexedDB, Chart.js, Bootstrap Icons, Noto Nastaliq Urdu, Workbox 7, GitHub Actions with Node.js (axios, cheerio).
+**Stack:** HTML5, CSS3 (RTL, mobile-first), vanilla ES6+ JavaScript, BigInt fraction arithmetic, IndexedDB, Chart.js 4 (local), Bootstrap Icons (local fonts), Noto Nastaliq Urdu, Workbox 7, Capacitor 7 (Android APK), Electron (portable Windows EXE), GitHub Actions with Node.js (axios, cheerio).
 
 **Deploy (GitHub Pages):** Settings → Pages → branch `main`, folder root. `<base href="./">` supports root or subfolder hosting. Bump `version.json` after an update so clients receive the new build.
+
+**Automated APK + EXE releases:** [`.github/workflows/build-and-release.yml`](.github/workflows/build-and-release.yml) runs on every push to `main` that changes the app. It builds one fully offline bundle, wraps it with Capacitor (APK) and Electron (portable EXE), auto-increments the patch version from the latest `v*` tag, and publishes a GitHub Release with versioned files, stable `ZakatManager-latest.*` aliases and `SHA256SUMS.txt`. You can also run it manually with a custom version. Android builds use the committed `build/android/keystore/zakat-release.jks` by default so updates install in place; override with the `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD` repository secrets. Documentation-only (`.md`) changes do not create a new build.
 
 ---
 
@@ -1523,7 +1599,7 @@ stores: settings (key: id), calculations (key: year),
 | Blank or broken app | Private mode or IndexedDB blocked | Use a normal window and allow storage |
 | "Prices required" | Gold/silver price is zero | Enter prices in Settings |
 | Nisab looks wrong | Silver price stale or incorrect | Update the price; Nisab uses silver |
-| No Hijri date | Offline or service busy | Open once online; it is cached afterwards |
+| No Hijri date | Offline or service busy | The on-device Umm al-Qura fallback is used; if it still fails, reopen the app |
 | No notifications | Permission denied or app closed | Grant permission and keep the app open |
 | No installments | No plan created, or all paid | Create a plan from the calculator |
 | Data disappeared | Browser storage cleared | Import a backup |
@@ -1591,7 +1667,7 @@ stores: settings (key: id), calculations (key: year),
 2. Backups exclude installment plans.
 3. The "calculation method" preference is stored, but Nisab always uses the silver value.
 4. Paternal half-siblings are not allocated a residue share in inheritance.
-5. Hijri conversion needs internet the first time.
+5. Hijri conversion uses an on-device Umm al-Qura fallback when there is no internet.
 6. Single user at a time.
 7. Light theme only.
 8. Ushr and Fidya/Kaffara are not added to Zakat records automatically.

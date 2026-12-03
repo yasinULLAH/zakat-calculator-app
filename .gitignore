@@ -1,0 +1,20 @@
+# Build outputs (generated in CI and locally; never commit these)
+/dist/
+/web-dist/
+/mobile/www/
+/mobile/android/
+/desktop/www/
+/desktop/dist/
+/node_modules/
+/mobile/node_modules/
+/desktop/node_modules/
+/release-assets/
+release-notes.md
+zakat-aligned.apk
+*.apk
+*.aab
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

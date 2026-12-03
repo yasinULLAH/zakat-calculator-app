@@ -1,0 +1,14 @@
+{
+  "appId": "pk.bannusolutions.zakatmanager",
+  "appName": "Zakat Manager",
+  "webDir": "www",
+  "loggingBehavior": "none",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

@@ -70,7 +70,7 @@ if (workbox) {
     },
     {
         "url": "index.html",
-        "revision": "f51402f8d7b5e3a9baa276fd1e747220"
+        "revision": "8966ea65e00e29032bb356b56f30f7e2"
     },
     {
         "url": "logo.png",
@@ -87,6 +87,10 @@ if (workbox) {
     {
         "url": "offline.html",
         "revision": "ad17d01f02bb01615fbc0509f5aee82a"
+    },
+    {
+        "url": "offline-hijri.js",
+        "revision": "116b22231ea8570ba52e27e723f46965"
     },
     {
         "url": "package.json",
@@ -115,6 +119,14 @@ if (workbox) {
     {
         "url": "assets/css/bootstrap-icons.css",
         "revision": "8f4b242830ec54686815617e7b5a5b1b"
+    },
+    {
+        "url": "assets/css/fonts/bootstrap-icons.woff",
+        "revision": "3d0ec57f40d62ba6a8e0d1857bb8f7d5"
+    },
+    {
+        "url": "assets/css/fonts/bootstrap-icons.woff2",
+        "revision": "a30fb81bd52143bcd4de2898422ac8b9"
     },
     {
         "url": "assets/images/apple-touch-icon.png",

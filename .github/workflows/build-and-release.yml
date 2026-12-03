@@ -1,0 +1,451 @@
+name: Build & Release (APK + Portable EXE)
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - 'legacy/**'
+      - 'data/**'
+      - 'zakat-calculator-app/**'
+      - '.github/workflows/daily-price-update.yml'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Optional version override, for example 1.2.3. Leave empty to auto-increment.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '24'
+
+jobs:
+  # -------------------------------------------------------------------------
+  # Work out the next version and collect the commit list for release notes.
+  # -------------------------------------------------------------------------
+  prepare:
+    name: Prepare version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+      version_code: ${{ steps.version.outputs.version_code }}
+      changelog: ${{ steps.version.outputs.changelog }}
+    steps:
+      - name: Check out repository (with tags)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Calculate version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          bump_patch() {
+            local base="$1"
+            local major="${base%%.*}"
+            local rest="${base#*.}"
+            local minor="${rest%%.*}"
+            local patch="${rest#*.}"
+            patch="${patch%%[!0-9]*}"
+            if [ -z "$major" ] || [ -z "$minor" ] || [ -z "$patch" ]; then
+              echo "1.0.0"
+            else
+              echo "${major}.${minor}.$((patch + 1))"
+            fi
+          }
+
+          OVERRIDE="${{ github.event.inputs.version || '' }}"
+          if [ -n "$OVERRIDE" ]; then
+            VERSION="${OVERRIDE#v}"
+          else
+            LATEST_TAG="$(git tag --list 'v*' --sort=-v:refname | head -n 1 || true)"
+            if [ -z "$LATEST_TAG" ]; then
+              VERSION="1.0.0"
+            else
+              VERSION="$(bump_patch "${LATEST_TAG#v}")"
+            fi
+          fi
+
+          # Never reuse a tag that already exists.
+          while git rev-parse -q --verify "refs/tags/v${VERSION}" >/dev/null; do
+            VERSION="$(bump_patch "$VERSION")"
+          done
+
+          VERSION_CODE=$(( GITHUB_RUN_NUMBER + 1000 ))
+
+          PREV_TAG="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          if [ -n "$PREV_TAG" ]; then
+            RANGE="${PREV_TAG}..HEAD"
+          else
+            RANGE="HEAD"
+          fi
+          CHANGELOG="$(git log "$RANGE" --pretty=format:'- %s (%h)' -n 40 || true)"
+          if [ -z "$CHANGELOG" ]; then
+            CHANGELOG="- Maintenance build"
+          fi
+
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "tag=v${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${VERSION_CODE}" >> "$GITHUB_OUTPUT"
+          {
+            echo 'changelog<<CHANGELOG_EOF'
+            echo "$CHANGELOG"
+            echo 'CHANGELOG_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+          echo "Next version: v${VERSION} (versionCode ${VERSION_CODE})"
+
+  # -------------------------------------------------------------------------
+  # Build one fully self-contained web bundle, reused by both platforms.
+  # -------------------------------------------------------------------------
+  web:
+    name: Build offline web bundle
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Build self-contained bundle
+        run: |
+          node scripts/build-web.js \
+            --out "$GITHUB_WORKSPACE/web-dist" \
+            --version "${{ needs.prepare.outputs.version }}"
+
+      - name: Upload web bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-bundle
+          path: web-dist
+          retention-days: 2
+
+  # -------------------------------------------------------------------------
+  # Android APK (Capacitor + Gradle, signed for in-place updates).
+  # -------------------------------------------------------------------------
+  android:
+    name: Build Android APK
+    needs: [prepare, web]
+    runs-on: ubuntu-latest
+    env:
+      APP_VERSION: ${{ needs.prepare.outputs.version }}
+      ANDROID_VERSION_CODE: ${{ needs.prepare.outputs.version_code }}
+      KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD || 'zakatmanager' }}
+      KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD || 'zakatmanager' }}
+      KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS || 'zakat' }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform and build tools
+        run: |
+          yes | sdkmanager --licenses >/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Download offline web bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: web-bundle
+          path: mobile/www
+
+      - name: Install Capacitor dependencies
+        working-directory: mobile
+        run: npm install --no-audit --no-fund
+
+      - name: Create Android project
+        working-directory: mobile
+        run: npx cap add android
+
+      - name: Apply full-screen, icon and version settings
+        working-directory: mobile
+        run: node ../scripts/android-setup.js
+
+      - name: Sync web assets into Android project
+        working-directory: mobile
+        run: npx cap sync android
+
+      - name: Prepare signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEYSTORE_DIR="build/android/keystore"
+          KEYSTORE="${KEYSTORE_DIR}/zakat-release.jks"
+          mkdir -p "$KEYSTORE_DIR"
+          if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
+            echo "Using keystore from repository secrets."
+            printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "$KEYSTORE"
+          fi
+          if [ ! -f "$KEYSTORE" ]; then
+            echo "Using the repository's default signing key."
+            cp "build/android/keystore/zakat-release.jks" "$KEYSTORE" 2>/dev/null || true
+          fi
+          if [ ! -f "$KEYSTORE" ]; then
+            echo "::warning::No signing key found. Generating a temporary one; future updates may require reinstalling the app."
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE" \
+              -alias "$KEY_ALIAS" \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$KEYSTORE_PASSWORD" \
+              -keypass "$KEY_PASSWORD" \
+              -dname "CN=Zakat Manager, OU=Bannu Software Solutions, O=Zakat Manager, L=Bannu, ST=Khyber Pakhtunkhwa, C=PK"
+          fi
+          ls -l "$KEYSTORE"
+
+      - name: Build release APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Align and sign APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-$HOME/android-sdk}}"
+          BUILD_TOOLS="$(ls -d "$SDK_ROOT/build-tools/"* | sort -V | tail -n 1)"
+          echo "Using build tools: $BUILD_TOOLS"
+
+          UNSIGNED_APK="$(find mobile/android/app/build/outputs/apk/release -name 'app-release-unsigned.apk' | head -n 1)"
+          if [ -z "$UNSIGNED_APK" ]; then
+            UNSIGNED_APK="$(find mobile/android/app/build/outputs/apk/release -name '*.apk' | head -n 1)"
+          fi
+          if [ -z "$UNSIGNED_APK" ]; then
+            echo "::error::No APK was produced by Gradle."
+            find mobile/android/app/build/outputs -maxdepth 4 -type f || true
+            exit 1
+          fi
+          echo "Unsigned APK: $UNSIGNED_APK"
+
+          "$BUILD_TOOLS/zipalign" -f -p 4 "$UNSIGNED_APK" zakat-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks build/android/keystore/zakat-release.jks \
+            --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass "pass:$KEYSTORE_PASSWORD" \
+            --key-pass "pass:$KEY_PASSWORD" \
+            --out "ZakatManager-${APP_VERSION}-android.apk" \
+            zakat-aligned.apk
+
+          "$BUILD_TOOLS/apksigner" verify --print-certs "ZakatManager-${APP_VERSION}-android.apk"
+          cp "ZakatManager-${APP_VERSION}-android.apk" "ZakatManager-latest.apk"
+          ls -lh ZakatManager-*.apk
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-apk
+          path: |
+            ZakatManager-${{ needs.prepare.outputs.version }}-android.apk
+            ZakatManager-latest.apk
+          if-no-files-found: error
+
+  # -------------------------------------------------------------------------
+  # Windows portable EXE (Electron).
+  # -------------------------------------------------------------------------
+  windows:
+    name: Build Windows portable EXE
+    needs: [prepare, web]
+    runs-on: windows-latest
+    env:
+      APP_VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Download offline web bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: web-bundle
+          path: desktop/www
+
+      - name: Set package version
+        shell: pwsh
+        run: |
+          node -e "const fs=require('fs');const p='desktop/package.json';const j=JSON.parse(fs.readFileSync(p,'utf8'));j.version=process.env.APP_VERSION;fs.writeFileSync(p, JSON.stringify(j,null,2)+'\n');"
+
+      - name: Install desktop dependencies
+        working-directory: desktop
+        run: npm install --no-audit --no-fund
+
+      - name: Build portable executable
+        working-directory: desktop
+        run: npx electron-builder --win portable --x64 --publish never
+
+      - name: Prepare release files
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem "desktop/dist" -Filter "ZakatManager-*-windows-portable.exe" |
+            Where-Object { $_.Name -notlike "*latest*" } |
+            Select-Object -First 1
+          if (-not $exe) { throw "Portable EXE was not produced." }
+          Copy-Item $exe.FullName "desktop/dist/ZakatManager-latest-portable.exe" -Force
+          Get-ChildItem "desktop/dist" -Filter "*.exe" | Select-Object Name, Length
+
+      - name: Upload portable EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: |
+            desktop/dist/ZakatManager-${{ needs.prepare.outputs.version }}-windows-portable.exe
+            desktop/dist/ZakatManager-latest-portable.exe
+          if-no-files-found: error
+
+  # -------------------------------------------------------------------------
+  # Publish the GitHub release with both binaries and a user-friendly body.
+  # -------------------------------------------------------------------------
+  release:
+    name: Publish GitHub release
+    needs: [prepare, android, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download APK
+        uses: actions/download-artifact@v4
+        with:
+          name: android-apk
+          path: release-assets
+
+      - name: Download portable EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: windows-exe
+          path: release-assets
+
+      - name: Create checksums
+        working-directory: release-assets
+        run: |
+          set -euo pipefail
+          rm -f SHA256SUMS.txt
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          ls -lh
+
+      - name: Write release notes
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+          REPO: ${{ github.repository }}
+          CHANGELOG: ${{ needs.prepare.outputs.changelog }}
+        run: |
+          set -euo pipefail
+          cat > release-notes.md <<'EOF'
+          ## 🕌 زکوٰۃ مینیجر | Zakat Manager — Version __VERSION__
+
+          A complete, private, **fully offline** Zakat manager: calculator, Ushr, Fidya/Kaffara,
+          Hijri age, inheritance, payments, installments, reports, charts and backups.
+
+          > 🔒 No account, no sign-up, no server. All data stays on your own device.
+          > 📴 The APK and EXE include every asset inside the download. No internet is needed — not even on the first launch.
+
+          ### 📥 Downloads / ڈاؤن لوڈ
+
+          | Platform | File | Notes |
+          |---|---|---|
+          | 📱 **Android** | [`ZakatManager-__VERSION__-android.apk`](https://github.com/__REPO__/releases/download/v__VERSION__/ZakatManager-__VERSION__-android.apk) | Full-screen, installable APK (Android 6.0+) |
+          | 💻 **Windows** | [`ZakatManager-__VERSION__-windows-portable.exe`](https://github.com/__REPO__/releases/download/v__VERSION__/ZakatManager-__VERSION__-windows-portable.exe) | Single portable EXE — no installation |
+          | 🔁 Always latest | [APK](https://github.com/__REPO__/releases/latest/download/ZakatManager-latest.apk) · [Portable EXE](https://github.com/__REPO__/releases/latest/download/ZakatManager-latest-portable.exe) | Stable download links |
+          | ✅ Checksums | [`SHA256SUMS.txt`](https://github.com/__REPO__/releases/download/v__VERSION__/SHA256SUMS.txt) | Verify your download |
+
+          ### 📱 Android installation
+
+          1. Download the APK file above.
+          2. Open it; if Android asks, allow **Install unknown apps** for your browser/file manager.
+          3. Tap **Install** → **Open**. The app launches full-screen.
+          4. Your data stays in the app's private storage. Use **Reports → Export data** for backups before changing phones.
+
+          *Updates install over the old version and keep your data. If your phone ever refuses an update, uninstall the old APK first and restore your exported backup.*
+
+          ### 💻 Windows portable EXE
+
+          1. Download the portable EXE and put it in any folder you like (USB stick, Desktop, etc.).
+          2. Double-click it. There is no installer and no admin rights are required.
+          3. App data is stored in a `ZakatManagerData` folder next to the EXE, so the whole folder is portable.
+          4. Press **F11** or **Esc** to leave/enter full screen.
+
+          > 🛡️ Windows SmartScreen may warn because the EXE is not code-signed. Choose **More info → Run anyway**.
+
+          ### ✨ What is inside
+
+          - 🧮 Zakat calculator with Nisab, gold/silver, cash, business goods, receivables and debts
+          - 🌾 Ushr, 🤲 Fidya/Kaffara, 🗓️ Hijri age, ⚖️ Hanafi inheritance calculator
+          - 💳 Payment records, installment plans, 🕘 yearly history, 📊 reports and charts
+          - 🔔 Zakat anniversary reminder, 🔐 100% local IndexedDB storage, 💾 JSON backup/restore
+          - 🌐 Urdu-first RTL interface with English, Arabic and Pashto guidance
+          - 📴 Offline Hijri conversion fallback — no internet required
+
+          ### 🆕 Changes since the previous release
+
+          __CHANGELOG__
+
+          ### ✅ Verify your download
+
+          Open `SHA256SUMS.txt` and compare it with the SHA-256 of the file you downloaded:
+
+          ```bash
+          # Windows PowerShell
+          Get-FileHash .\ZakatManager-latest-portable.exe -Algorithm SHA256
+
+          # Linux / macOS
+          sha256sum ZakatManager-latest.apk
+          ```
+
+          ---
+
+          **License:** MIT · **Built automatically from `main`** · [Source code](https://github.com/__REPO__)
+          EOF
+          sed -i "s|__VERSION__|${VERSION}|g; s|__REPO__|${REPO}|g" release-notes.md
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p = Path("release-notes.md")
+          text = p.read_text(encoding="utf-8")
+          text = text.replace("__CHANGELOG__", os.environ.get("CHANGELOG", "- Maintenance build"))
+          p.write_text(text, encoding="utf-8")
+          PY
+          head -n 20 release-notes.md
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ needs.prepare.outputs.tag }}
+          name: Zakat Manager v${{ needs.prepare.outputs.version }} — APK + Portable EXE
+          body_path: release-notes.md
+          files: |
+            release-assets/ZakatManager-${{ needs.prepare.outputs.version }}-android.apk
+            release-assets/ZakatManager-latest.apk
+            release-assets/ZakatManager-${{ needs.prepare.outputs.version }}-windows-portable.exe
+            release-assets/ZakatManager-latest-portable.exe
+            release-assets/SHA256SUMS.txt
+          draft: false
+          prerelease: false
+          make_latest: true

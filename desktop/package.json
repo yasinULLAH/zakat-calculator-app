@@ -1,0 +1,50 @@
+{
+  "name": "zakat-manager-desktop",
+  "productName": "Zakat Manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portable, fully offline Zakat Manager for Windows",
+  "author": {
+    "name": "Yasin Ullah",
+    "email": "yasincomps@gmail.com"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "pk.bannusolutions.zakatmanager",
+    "productName": "Zakat Manager",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "www/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "../icons/icon-512x512.png",
+      "artifactName": "ZakatManager-${version}-windows-portable.${ext}"
+    },
+    "portable": {
+      "requestExecutionLevel": "user",
+      "unpackDirName": "ZakatManager"
+    }
+  }
+}
