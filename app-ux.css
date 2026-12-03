@@ -1,0 +1,437 @@
+/* =====================================================================
+   app-ux.css — additive, mobile-first design layer for زکوٰۃ مینیجر
+   Loaded after the inline styles in index.html, so it refines them.
+   Nothing here removes markup, screens or behaviour; it only makes the
+   existing UI easier to read, reach and operate on a phone.
+   ===================================================================== */
+
+/* ---------- 1. Design tokens (refreshed, same semantic names) ---------- */
+:root {
+  --primary-color: #0b7a3f;
+  --primary-light: #12924c;
+  --primary-dark: #065c30;
+  --secondary-color: #f4f7f5;
+  --background-color: #ffffff;
+  --text-color: #16241b;
+  --text-light: #5d6f63;
+  --border-color: #dde5df;
+  --shadow-color: rgba(11, 42, 25, 0.08);
+  --error-color: #c8342c;
+  --success-color: #17803d;
+  --warning-color: #b97b00;
+  --info-color: #0f6f9c;
+
+  /* New scale tokens used by this layer only */
+  --space-1: .375rem;
+  --space-2: .75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --line: var(--border-color);
+  --surface: var(--background-color);
+  --surface-2: #f7faf8;
+  --surface-3: #eef3ef;
+  --ink-muted: var(--text-light);
+  --touch: 48px;
+  --nav-h: 64px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --shadow-1: 0 1px 2px rgba(11, 42, 25, .06), 0 6px 18px rgba(11, 42, 25, .06);
+  --shadow-2: 0 2px 6px rgba(11, 42, 25, .08), 0 14px 32px rgba(11, 42, 25, .10);
+  --ring: 0 0 0 3px rgba(11, 122, 63, .25);
+}
+
+html { -webkit-text-size-adjust: 100%; }
+body { min-height: 100dvh; }
+
+/* ---------- 2. Accessibility helpers ---------- */
+.skip-link {
+  position: absolute;
+  right: .75rem;
+  top: -4rem;
+  z-index: 2000;
+  background: var(--primary-dark);
+  color: #fff;
+  padding: .7rem 1.1rem;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 700;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: .75rem; }
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Visible, consistent keyboard focus everywhere */
+:where(a, button, .button-like-label, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--primary-light);
+  outline-offset: 2px;
+}
+:where(h2:focus, #zakat-result:focus, #ushr-result:focus, #fk-result:focus,
+       #hijri-age-result:focus, #miras-result-area:focus, #report-area:focus) {
+  outline: none;
+}
+
+/* ---------- 3. Header ---------- */
+header { position: relative; }
+.header-subtitle {
+  margin-top: .25rem;
+  font-size: .86rem;
+  opacity: .92;
+  line-height: 1.6;
+}
+.offline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .55rem;
+  padding: .3rem .7rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .18);
+  border: 1px solid rgba(255, 255, 255, .35);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.offline-chip[hidden] { display: none; }
+
+/* ---------- 4. Cards, headings, rhythm ---------- */
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-1);
+  padding: var(--space-4);
+}
+.card + .card { margin-top: var(--space-3); }
+h2 { font-size: 1.35rem; line-height: 1.5; }
+h3.section-header { font-size: 1.15rem; }
+
+/* The decorative underline on section/table headings is `position: absolute`
+   in the base styles, but the heading was never a positioning context — so the
+   line escaped and floated near the top of the page. Anchor it to its heading. */
+h3.table-header,
+h3.section-header {
+  position: relative;
+}
+.card > p { color: var(--ink-muted); }
+
+/* ---------- 5. Forms: bigger targets, clearer hierarchy ---------- */
+.form-group { margin-bottom: var(--space-2); }
+.form-group label {
+  font-size: .95rem;
+  margin-bottom: .4rem;
+  color: var(--text-color);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+  min-height: var(--touch);
+  font-size: 16px;              /* stops iOS auto-zoom on focus */
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background: var(--surface);
+  padding: .7rem .85rem;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: var(--ring);
+}
+.form-group input::placeholder { color: #97a6a0; }
+
+/* Gentle, non-punishing validation state (progressive enhancement) */
+.form-group input:user-invalid {
+  border-color: var(--error-color);
+  background: #fff7f6;
+}
+
+.field-hint {
+  display: block;
+  margin-top: .3rem;
+  font-size: .8rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.field-hint i { margin-inline-end: .25rem; }
+
+/* Buttons */
+button, .button-like-label {
+  min-height: var(--touch);
+  border-radius: var(--radius-md);
+  padding: .7rem 1.15rem;
+  font-weight: 700;
+}
+button:active, .button-like-label:active { transform: translateY(1px); }
+button.secondary { background-color: #5c6b62; }
+button.danger { background-color: var(--error-color); }
+.form-actions { flex-wrap: wrap; gap: .6rem; }
+
+/* ---------- 6. Results: make the answer the hero ---------- */
+.result-area {
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--success-color);
+  background: linear-gradient(180deg, #edf8f1, #ffffff 70%);
+  padding: var(--space-3);
+  box-shadow: var(--shadow-1);
+}
+.result-area h3 {
+  border-bottom: 1px solid rgba(23, 128, 61, .25);
+  font-size: 1.1rem;
+  margin-bottom: var(--space-2);
+}
+.result-area ul { font-size: .97rem; }
+.result-area li { padding: .45rem 0; }
+.result-area h4 {
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px dashed var(--success-color);
+  border-radius: var(--radius-md);
+  font-size: 1.15rem;
+  text-align: center;
+}
+.result-area h4 strong { font-size: 1.35rem; }
+
+/* ---------- 7. Dashboard quick actions ---------- */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+  margin: var(--space-3) 0 var(--space-4);
+}
+.quick-action {
+  flex-direction: column;
+  gap: .35rem;
+  min-height: 84px;
+  padding: .7rem .4rem;
+  background: var(--surface);
+  color: var(--primary-dark);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-1);
+  font-size: .82rem;
+  line-height: 1.35;
+  text-align: center;
+}
+.quick-action i { font-size: 1.45rem; color: var(--primary-color); }
+.quick-action:hover, .quick-action:focus-visible {
+  background: var(--surface-3);
+  color: var(--primary-dark);
+}
+.quick-action:active { transform: scale(.98); }
+
+/* ---------- 8. Tables: readable on small screens ---------- */
+.table-container {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  -webkit-overflow-scrolling: touch;
+  background: var(--surface);
+}
+thead th { position: sticky; top: 0; z-index: 1; }
+td .danger, td .secondary { min-height: 36px; border-radius: var(--radius-sm); }
+
+/* ---------- 9. Mobile app-like shell ---------- */
+@media (max-width: 768px) {
+  .container { padding: 0 .7rem; margin: .5rem auto; }
+
+  /* Compact hero */
+  header {
+    padding: .9rem;
+    border-radius: var(--radius-md);
+    margin-bottom: .6rem;
+    text-align: center;
+  }
+  header h1 { font-size: 1.3rem; gap: .35rem; }
+  #islamic-date-display { font-size: .78rem !important; margin-bottom: 0 !important; }
+  .header-subtitle { font-size: .78rem; }
+  .offline-chip { font-size: .72rem; padding: .25rem .6rem; }
+
+  /* Sticky, thumb-friendly tab bar with visible labels */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    margin: 0 -.7rem var(--space-3);
+    padding: .35rem .35rem calc(.35rem + 0px);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: color-mix(in srgb, var(--background-color) 94%, transparent);
+    backdrop-filter: saturate(160%) blur(10px);
+    box-shadow: 0 6px 18px rgba(11, 42, 25, .10);
+  }
+  nav ul {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    gap: .35rem;
+    padding: .15rem .2rem .3rem;
+    scrollbar-width: none;
+  }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav ul li { flex: 0 0 auto; scroll-snap-align: center; }
+  nav ul li button {
+    flex-direction: column;
+    gap: .15rem;
+    min-width: 72px;
+    min-height: 56px;
+    padding: .35rem .5rem;
+    font-size: .72rem;
+    line-height: 1.15;
+    border-radius: var(--radius-md);
+    white-space: nowrap;
+  }
+  nav ul li button span { display: block; }       /* keep labels visible */
+  nav ul li button i { font-size: 1.2rem; }
+  nav ul li button.active {
+    box-shadow: 0 4px 12px rgba(11, 122, 63, .30);
+    transform: none;
+  }
+
+  /* One column, comfortable spacing */
+  .form-grid { grid-template-columns: 1fr; gap: .9rem; }
+  .form-grid.single-col { max-width: none; }
+  .card { padding: var(--space-3); border-radius: var(--radius-md); }
+
+  /* Primary actions always within reach */
+  .form-actions {
+    position: sticky;
+    bottom: calc(var(--safe-bottom) + .5rem);
+    z-index: 5;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff 40%);
+    padding: .5rem;
+    margin-inline: -.35rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgba(11, 42, 25, .10);
+  }
+  .form-actions button { flex: 1 1 auto; min-width: 0; }
+  .form-actions.full-width > button { width: 100%; }
+
+  /* Quick actions: 2x2 grid reads better than 4 tiny columns */
+  .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .quick-action { min-height: 72px; flex-direction: row; justify-content: flex-start; text-align: start; padding: .8rem .9rem; font-size: .88rem; }
+
+  /* Dashboard cards stack tight */
+  .dashboard-grid { grid-template-columns: 1fr; gap: .75rem; }
+  .summary-card { padding: .9rem 1rem; border-radius: var(--radius-md); }
+  .summary-icon { min-width: 44px; height: 44px; font-size: 1.25rem; }
+  .summary-content h3 { font-size: 1.3rem; }
+
+  /* Tables scroll with a clear edge */
+  .table-container { margin-top: var(--space-2); }
+  table { min-width: 560px; }
+  th, td { padding: .65rem .7rem; font-size: .9rem; }
+
+  /* Snackbar-style toasts at the bottom, above the safe area */
+  #toast-container {
+    top: auto;
+    bottom: calc(var(--safe-bottom) + .75rem);
+    left: .7rem;
+    right: .7rem;
+    width: auto;
+  }
+  .toast { max-width: 100%; }
+  .toast {
+    transform: translateY(140%);
+    border-radius: var(--radius-md);
+    margin-bottom: .5rem;
+  }
+  .toast.show { transform: translateY(0); }
+
+  /* Modals become bottom sheets */
+  .modal-overlay { align-items: flex-end; }
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    padding: 1.1rem 1.1rem calc(1.1rem + var(--safe-bottom));
+    animation: sheetUp .28s ease-out;
+  }
+  .modal-actions { flex-direction: column-reverse; gap: .55rem; }
+  .modal-actions button { width: 100%; }
+
+  /* Info blocks and installments */
+  .info-area { font-size: .9rem; padding: .8rem .9rem; }
+  .installment-item { flex-direction: column; align-items: flex-start; gap: .6rem; }
+  .installment-actions { width: 100%; }
+  .installment-actions button { width: 100%; }
+  .history-item { flex-direction: column; align-items: flex-start; gap: .35rem; }
+  .data-actions { flex-direction: column; align-items: stretch; }
+  .data-actions button, .data-actions .button-like-label { width: 100%; }
+  .lang-switcher { flex-wrap: wrap; }
+  .report-actions button { width: 100%; }
+
+  /* Keep the chart container sane on small screens */
+  .chart-container { padding: .5rem; }
+}
+
+@keyframes sheetUp {
+  from { transform: translateY(18px); opacity: .6; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* Tablet: two comfortable columns instead of a cramped grid */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .quick-actions { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- 10. Desktop refinements ---------- */
+@media (min-width: 769px) {
+  nav {
+    position: sticky;
+    top: var(--space-3);
+    max-height: calc(100dvh - var(--space-4));
+    overflow-y: auto;
+  }
+  /* Toasts sat on top of the header; keep them clear of it on desktop too */
+  #toast-container {
+    top: auto;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    width: 340px;
+  }
+  .toast { transform: translateY(140%); }
+  .toast.show { transform: translateY(0); }
+  /* The three metric cards stay on one row instead of 2 + 1 with a gap */
+  #dashboard > .dashboard-grid:not(#milestones-container) {
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  }
+  nav ul li button { width: 100%; justify-content: flex-start; }
+  nav ul li button.active { box-shadow: inset -4px 0 0 rgba(255, 255, 255, .55), 0 2px 10px rgba(11, 122, 63, .25); }
+  .card { padding: var(--space-4) var(--space-4) var(--space-4); }
+}
+
+/* ---------- 11. Light-only guard ---------- */
+/* The app intentionally has ONE light theme. Forcing `color-scheme: light`
+   stops browsers from auto-darkening the page on dark-mode systems, so the
+   design always looks the same. */
+html { color-scheme: light; }
+
+/* Empty helper blocks (e.g. the anniversary reminder before it has content)
+   should not leave a hollow bordered box on the page. */
+.info-area:empty,
+#anniversary-reminder:empty,
+#calc-info-prices:empty,
+#upcoming-installments-area:empty {
+  display: none;
+}
+
+/* ---------- 12. Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}

@@ -2,13 +2,17 @@
 
 // 1. CHANGE THIS: Increment the version number every time you update the app.
 // This is the trigger for the service worker update process.
-const CACHE_NAME = 'zakat-manager-v7'; 
+const CACHE_NAME = 'zakat-manager-v8'; 
 
 const urlsToCache = [
   './',
   './index.html',
   './manifest.json',
   './favicon.ico',
+  './app.js',
+  './app-ux.css',
+  './ui-enhancements.js',
+  './pwa-register.js',
   './prices-history.json', // 2. ADD THIS: Cache the essential data file for offline use.
   './icons/icon-192x192.png',
   './icons/icon-512x512.png',

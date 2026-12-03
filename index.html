@@ -2,9 +2,10 @@
 
 <html dir="rtl" lang="ur">
 <head>
-<base href="/zakat-calculator-app/"/>
+<base href="./"/>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="light" name="color-scheme"/>
 <title>زکوٰۃ مینیجر</title>
 <link href="favicon.ico" rel="icon" type="image/x-icon"/>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
@@ -1011,8 +1012,11 @@
             background-color: var(--success-color);
         }
     </style>
+<link href="app-ux.css" rel="stylesheet"/>
 </head>
 <body>
+<a class="skip-link" href="#main-content">مرکزی مواد پر جائیں</a>
+<div aria-live="polite" class="sr-only" id="ux-live-region" role="status"></div>
 <div class="modal-overlay no-print" id="plan-modal">
 <div class="modal-content">
 <h3>ادائیگی کا پلان بنائیں</h3>
@@ -1037,8 +1041,10 @@
 <header class="no-print">
 <p id="islamic-date-display" style="text-align: left; font-size: 0.9em; margin-bottom: -10px; min-height: 1.2em;"></p>
 <h1><i class="bi bi-moon-stars-fill"></i> زکوٰۃ مینیجر</h1>
+<p class="header-subtitle">حساب، ادائیگی کا ریکارڈ اور رپورٹس — سب ایک ہی جگہ</p>
+<p class="offline-chip" hidden="" id="offline-chip"><i class="bi bi-cloud-slash"></i> آف لائن موڈ — آپ کا ڈیٹا محفوظ ہے</p>
 </header>
-<nav class="no-print">
+<nav aria-label="ایپ کے حصے" class="no-print">
 <ul>
 <li>
 <button id="tab-dash" onclick="showTab('dashboard')"><i class="bi bi-layout-wtf"></i> <span>ڈیش
@@ -1099,7 +1105,7 @@
 <div class="form-grid single-col">
 <div class="form-group">
 <label for="miras-estate"><i class="bi bi-bank"></i> کل قابلِ تقسیم جائیداد (ترکہ):</label>
-<input id="miras-estate" required="" step="any" type="number"/>
+<input id="miras-estate" inputmode="decimal" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
 <label for="miras-funeral"><i class="bi bi-box-seam"></i> تجہیز و تکفین کے اخراجات:</label>
@@ -1197,7 +1203,7 @@
 <button style="font-size: 1.2em; padding: 1rem 2rem;" type="submit"><i class="bi bi-calculator-fill"></i> حصوں کا حساب لگائیں</button>
 </div>
 </form>
-<div id="miras-result-area" style="display:none; margin-top: 2rem;"></div>
+<div aria-live="polite" id="miras-result-area" style="display:none; margin-top: 2rem;"></div>
 </div>
 <div class="tab-content card" id="hijri-age">
 <h2>ہجری عمر کا کیلکولیٹر</h2>
@@ -1212,7 +1218,7 @@
 <button type="submit"><i class="bi bi-calculator"></i> عمر کا حساب لگائیں</button>
 </div>
 </form>
-<div class="result-area" id="hijri-age-result" style="display:none;"></div>
+<div aria-live="polite" class="result-area" id="hijri-age-result" style="display:none;"></div>
 </div>
 <div class="tab-content card" id="charities">
 <h2>توثیق شدہ عطیہ دہندگان</h2>
@@ -1270,7 +1276,7 @@
 </div>
 </div>
 </form>
-<div class="result-area" id="fk-result" style="display:none"></div>
+<div aria-live="polite" class="result-area" id="fk-result" style="display:none"></div>
 </div>
 <div class="tab-content card" id="ushr">
 <h2>عشر کیلکولیٹر (زرعی پیداوار پر زکوٰۃ)</h2>
@@ -1281,12 +1287,12 @@
 <form class="form-grid single-col" id="ushr-form" style="margin-top: 1.5rem;">
 <div class="form-group">
 <label for="produce-amount"><i class="bi bi-basket-fill"></i> کل پیداوار (کلوگرام میں):</label>
-<input id="produce-amount" required="" step="any" type="number"/>
+<input id="produce-amount" inputmode="decimal" required="" step="any" type="number"/>
 <span class="real-time-value" id="produce-amount-mann-display"></span>
 </div>
 <div class="form-group">
 <label for="price-per-kg"><i class="bi bi-tag-fill"></i> فی کلو قیمت:</label>
-<input id="price-per-kg" required="" step="any" type="number"/>
+<input id="price-per-kg" inputmode="decimal" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
 <label for="irrigation-type"><i class="bi bi-droplet-half"></i> آبپاشی کی قسم:</label>
@@ -1299,11 +1305,17 @@
 <button type="submit"><i class="bi bi-calculator"></i> عشر کا حساب لگائیں</button>
 </div>
 </form>
-<div class="result-area" id="ushr-result" style="display:none;"></div>
+<div aria-live="polite" class="result-area" id="ushr-result" style="display:none;"></div>
 </div>
 <div class="tab-content card" id="dashboard">
 <h2>ڈیش بورڈ</h2>
 <div class="info-area" id="anniversary-reminder"></div>
+<div aria-label="فوری اقدامات" class="quick-actions no-print" role="group">
+<button class="quick-action" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i><span>نیا حساب</span></button>
+<button class="quick-action" onclick="showTab('payments')" type="button"><i class="bi bi-cash-coin"></i><span>ادائیگی درج کریں</span></button>
+<button class="quick-action" onclick="showTab('reports')" type="button"><i class="bi bi-bar-chart-line-fill"></i><span>رپورٹ دیکھیں</span></button>
+<button class="quick-action" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i><span>قیمتیں اپڈیٹ کریں</span></button>
+</div>
 <div class="dashboard-grid">
 <div class="summary-card" id="summary-due-card">
 <div class="summary-icon" style="background-color:#dc3545"><i class="bi bi-exclamation-triangle-fill"></i></div>
@@ -1345,7 +1357,7 @@
 <form class="form-grid" id="zakat-form">
 <div class="form-group">
 <label for="year"><i class="bi bi-calendar-event"></i> سال:</label>
-<input id="year" name="year" required="" type="number"/>
+<input id="year" inputmode="numeric" name="year" placeholder="مثلاً 2026" required="" type="number"/>
 </div>
 <div class="form-group">
 <label for="gold-karat"><i class="bi bi-gem"></i> سونے کا کیرٹ:
@@ -1359,29 +1371,29 @@
 <div class="form-group full-width">
 <label for="gold"><i class="bi bi-gem"></i> سونا (تولے میں):
                         </label>
-<input id="gold" name="gold" required="" step="any" type="number" value="0"/><span class="real-time-value" id="gold-value-display"></span>
+<input id="gold" inputmode="decimal" name="gold" required="" step="any" type="number" value="0"/><span class="field-hint"><i class="bi bi-info-circle"></i> وزن تولے میں درج کریں۔ نصاب: 7.5 تولے (87.48 گرام)</span><span class="real-time-value" id="gold-value-display"></span>
 </div>
 <div class="form-group full-width">
 <label for="silver"><i class="bi bi-gem" style="opacity:0.7"></i> چاندی (تولے میں):</label>
-<input id="silver" name="silver" required="" step="any" type="number" value="0"/><span class="real-time-value" id="silver-value-display"></span>
+<input id="silver" inputmode="decimal" name="silver" required="" step="any" type="number" value="0"/><span class="field-hint"><i class="bi bi-info-circle"></i> نصاب: 52.5 تولے (612.36 گرام)</span><span class="real-time-value" id="silver-value-display"></span>
 </div>
 <div class="form-group">
 <label for="cash"><i class="bi bi-wallet2"></i> نقد رقم / بینک بیلنس:
                         </label>
-<input id="cash" name="cash" required="" step="any" type="number" value="0"/>
+<input id="cash" inputmode="decimal" name="cash" required="" step="any" type="number" value="0"/><span class="field-hint"><i class="bi bi-bank"></i> نقد، بینک بیلنس اور سیونگ اکاؤنٹس شامل کریں</span>
 </div>
 <div class="form-group">
 <label for="business-goods"><i class="bi bi-box-seam"></i> مالِ تجارت و سرمایہ کاری:</label>
-<input id="business-goods" name="business-goods" required="" step="any" type="number" value="0"/>
+<input id="business-goods" inputmode="decimal" name="business-goods" required="" step="any" type="number" value="0"/>
 </div>
 <div class="form-group">
 <label for="receivables"><i class="bi bi-arrow-down-left-circle"></i> وصول طلب قرضے:</label>
-<input id="receivables" name="receivables" required="" step="any" type="number" value="0"/>
+<input id="receivables" inputmode="decimal" name="receivables" required="" step="any" type="number" value="0"/>
 </div>
 <div class="form-group">
 <label for="liabilities"><i class="bi bi-arrow-up-right-circle"></i> واجب الادا قرضے
                             (منہا):</label>
-<input id="liabilities" name="liabilities" required="" step="any" type="number" value="0"/>
+<input id="liabilities" inputmode="decimal" name="liabilities" required="" step="any" type="number" value="0"/><span class="field-hint"><i class="bi bi-info-circle"></i> صرف وہ قرضے جو فوری ادا کرنے ہوں</span>
 </div>
 <div class="form-actions full-width">
 <button type="submit"><i class="bi bi-play-fill"></i> حساب لگائیں
@@ -1391,7 +1403,7 @@
 <button class="secondary" id="create-plan-btn" style="display:none; background-color: var(--success-color);" type="button"><i class="bi bi-calendar2-week-fill"></i> ادائیگی کا پلان بنائیں</button>
 </div>
 </form>
-<div class="result-area" id="zakat-result" style="display:none"></div>
+<div aria-live="polite" class="result-area" id="zakat-result" style="display:none"></div>
 </div>
 <div class="tab-content card" id="payments">
 <h2>ادائیگیوں کا ریکارڈ</h2>
@@ -1410,7 +1422,7 @@
 <div class="form-group">
 <label for="payment-amount"><i class="bi bi-cash"></i> رقم:
                             </label>
-<input id="payment-amount" required="" step="any" type="number"/>
+<input id="payment-amount" inputmode="decimal" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
 <label for="payment-date"><i class="bi bi-calendar-plus"></i> تاریخ:
@@ -1490,7 +1502,7 @@
 <option value="">سال منتخب کریں</option>
 </select>
 </div>
-<div id="report-area" style="display:none"></div>
+<div aria-live="polite" id="report-area" style="display:none"></div>
 <div class="report-actions no-print">
 <button onclick="window.print()"><i class="bi bi-printer-fill"></i> رپورٹ پرنٹ کریں</button>
 </div>
@@ -1650,12 +1662,12 @@
 <div class="form-group">
 <label for="gold-price"><i class="bi bi-currency-dollar"></i> سونے کی قیمت (فی تولہ، 24
                                 کیرٹ):</label>
-<input id="gold-price" required="" step="any" type="number"/>
+<input id="gold-price" inputmode="decimal" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
 <label for="silver-price"><i class="bi bi-currency-dollar"></i> چاندی کی قیمت (فی
                                 تولہ):</label>
-<input id="silver-price" required="" step="any" type="number"/>
+<input id="silver-price" inputmode="decimal" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
 <label for="currency-symbol"><i class="bi bi-translate"></i> کرنسی کی علامت:
@@ -1694,7 +1706,7 @@
 </div>
 </main>
 </div>
-<div id="toast-container"></div>
+<div aria-atomic="false" aria-live="polite" id="toast-container" role="status"></div>
 <div class="modal-overlay no-print" id="confirmation-modal">
 <div class="modal-content">
 <h3 id="modal-title">تصدیق</h3>
@@ -1716,5 +1728,7 @@
 </div>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
+<script defer="" src="app.js"></script>
+<script defer="" src="ui-enhancements.js"></script>
 <script src="./pwa-register.js" type="module"></script></body>
 </html>

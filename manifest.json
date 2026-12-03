@@ -1,8 +1,8 @@
 {
   "name": "Zakat Manager",
   "short_name": "Zakat",
-  "scope": "/zakat-calculator-app/",
-  "start_url": "/zakat-calculator-app/",
+  "scope": "./",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#006400",
