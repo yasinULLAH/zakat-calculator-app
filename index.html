@@ -1326,6 +1326,49 @@ tbody tr:hover { background: var(--surface-subtle); }
   .result-area, .result-step, .sub-panel, .receipt-card { break-inside: avoid; }
 }
 .print-doc-header { display: none; }
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.shortcut-group {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 0.65rem 0.78rem;
+}
+.shortcut-group h4 {
+  font-size: 0.8rem;
+  color: var(--accent);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+  margin-bottom: 0.45rem;
+}
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.24rem 0;
+  font-size: 0.76rem;
+  color: var(--ink-2);
+}
+.shortcut-kbd {
+  font-family: var(--font-ui);
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0.08rem 0.38rem;
+  direction: ltr;
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .shortcuts-grid { grid-template-columns: 1fr; }
+}
 .dash-mini-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1663,11 +1706,12 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <div class="header-meta-actions">
 <p id="islamic-date-display"></p>
 <p class="offline-chip" hidden="" id="offline-chip"><i class="bi bi-cloud-slash"></i> آف لائن</p>
-<button aria-label="فوری تلاش" class="topbar-btn" id="open-cmd-btn" title="فوری تلاش (Ctrl+K)" type="button"><i class="bi bi-search"></i> <span class="topbar-desktop-only">تلاش</span> <span class="cmd-kbd topbar-desktop-only">Ctrl+K</span></button>
-<button class="topbar-btn topbar-desktop-only" id="font-style-toggle" title="خط تبدیل کریں (جدید / نستعلیق)" type="button"><i class="bi bi-fonts"></i> <span>نستعلیق</span></button>
-<button class="topbar-btn topbar-desktop-only" onclick="showTab('payments')" type="button"><i class="bi bi-plus-circle"></i> ادائیگی</button>
-<button class="topbar-btn topbar-cta topbar-desktop-only" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i> نیا حساب</button>
-<button aria-label="ایپ لاک کریں" class="topbar-btn topbar-icon-btn" id="lock-app-btn" style="display:none;" title="ایپ لاک کریں" type="button"><i class="bi bi-lock-fill"></i></button>
+<button aria-label="فوری تلاش" class="topbar-btn" id="open-cmd-btn" title="فوری تلاش (Ctrl+K یا /)" type="button"><i class="bi bi-search"></i> <span class="topbar-desktop-only">تلاش</span> <span class="cmd-kbd topbar-desktop-only">Ctrl+K</span></button>
+<button aria-label="کی بورڈ شارٹ کٹس" class="topbar-btn topbar-desktop-only" id="open-shortcuts-btn" title="کی بورڈ شارٹ کٹس (? یا F1)" type="button"><i class="bi bi-keyboard"></i> <span class="cmd-kbd">?</span></button>
+<button class="topbar-btn topbar-desktop-only" id="font-style-toggle" title="خط تبدیل کریں (Alt+F)" type="button"><i class="bi bi-fonts"></i> <span>نستعلیق</span></button>
+<button class="topbar-btn topbar-desktop-only" onclick="showTab('payments')" title="ادائیگیاں (Alt+3)" type="button"><i class="bi bi-plus-circle"></i> ادائیگی</button>
+<button class="topbar-btn topbar-cta topbar-desktop-only" onclick="showTab('calculator')" title="نیا حساب (Alt+2)" type="button"><i class="bi bi-calculator-fill"></i> نیا حساب</button>
+<button aria-label="ایپ لاک کریں" class="topbar-btn topbar-icon-btn" id="lock-app-btn" style="display:none;" title="ایپ لاک کریں (Alt+L)" type="button"><i class="bi bi-lock-fill"></i></button>
 <button aria-label="مکمل اسکرین" class="topbar-btn topbar-icon-btn" id="fullscreen-toggle-btn" title="مکمل اسکرین (Fullscreen)" type="button"><i class="bi bi-arrows-fullscreen"></i></button>
 <button aria-label="سیٹنگز" class="topbar-btn mobile-settings-shortcut" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i></button>
 </div>
@@ -2901,6 +2945,50 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <button class="secondary" id="pin-setup-cancel-btn" type="button">منسوخ کریں</button>
 </div>
 </form>
+</div>
+</div>
+<div aria-modal="true" class="modal-overlay no-print" id="shortcuts-modal" role="dialog">
+<div class="modal-content" style="max-width:680px;">
+<h3><i class="bi bi-keyboard"></i> ڈیسک ٹاپ کی بورڈ شارٹ کٹس</h3>
+<div class="shortcuts-grid">
+<div class="shortcut-group">
+<h4>نیویگیشن اور عالمی شارٹ کٹس</h4>
+<div class="shortcut-row"><span>فوری تلاش / کمانڈ مینو</span><span class="shortcut-kbd">Ctrl + K / /</span></div>
+<div class="shortcut-row"><span>شارٹ کٹس کی فہرست</span><span class="shortcut-kbd">? یا F1</span></div>
+<div class="shortcut-row"><span>ڈیش بورڈ تا مستحقین</span><span class="shortcut-kbd">Alt + 1 .. 0</span></div>
+<div class="shortcut-row"><span>معلومات / سیٹنگز</span><span class="shortcut-kbd">Alt + I / Alt + S</span></div>
+<div class="shortcut-row"><span>پچھلا / اگلا ٹیب</span><span class="shortcut-kbd">Alt + [ / Alt + ]</span></div>
+<div class="shortcut-row"><span>سائیڈبار مختصر/مکمل</span><span class="shortcut-kbd">Alt + B / Ctrl + B</span></div>
+<div class="shortcut-row"><span>خط بدلیں (نستعلیق/جدید)</span><span class="shortcut-kbd">Alt + F</span></div>
+<div class="shortcut-row"><span>ایپ لاک کریں (اگر PIN ہو)</span><span class="shortcut-kbd">Alt + L</span></div>
+<div class="shortcut-row"><span>ونڈو/ماڈل بند کریں</span><span class="shortcut-kbd">Esc</span></div>
+</div>
+<div class="shortcut-group">
+<h4>حساب، فارمز اور بیک اپ</h4>
+<div class="shortcut-row"><span>فعال فارم کا حساب لگائیں / جمع کریں</span><span class="shortcut-kbd">Ctrl + Enter</span></div>
+<div class="shortcut-row"><span>موجودہ حساب / سیٹنگز محفوظ کریں</span><span class="shortcut-kbd">Ctrl + S</span></div>
+<div class="shortcut-row"><span>JSON بیک اپ ڈاؤن لوڈ</span><span class="shortcut-kbd">Ctrl + Shift + E</span></div>
+<div class="shortcut-row"><span>پرنٹ کریں</span><span class="shortcut-kbd">Ctrl + P</span></div>
+<div class="shortcut-row"><span>فارم ری سیٹ / ترمیم منسوخ</span><span class="shortcut-kbd">Alt + R</span></div>
+</div>
+<div class="shortcut-group">
+<h4>زکوٰۃ کیلکولیٹر اور سیٹنگز</h4>
+<div class="shortcut-row"><span>وزن کی اکائی بدلیں (تولہ/گرام/اونس)</span><span class="shortcut-kbd">Alt + U</span></div>
+<div class="shortcut-row"><span>مختلف کیرٹ سونا جمع / قیمتیں لائیں</span><span class="shortcut-kbd">Alt + G</span></div>
+<div class="shortcut-row"><span>قضا زکوٰۃ کیلکولیٹر</span><span class="shortcut-kbd">Alt + Q</span></div>
+<div class="shortcut-row"><span>قسطوں کا پلان بنائیں</span><span class="shortcut-kbd">Alt + P</span></div>
+</div>
+<div class="shortcut-group">
+<h4>ادائیگیاں، ہجری اور ادارے</h4>
+<div class="shortcut-row"><span>ادائیگی رقم خانہ فوکس</span><span class="shortcut-kbd">Alt + A</span></div>
+<div class="shortcut-row"><span>بقایا پوری رقم بھریں</span><span class="shortcut-kbd">Alt + M</span></div>
+<div class="shortcut-row"><span>ادائیگیاں CSV ایکسپورٹ</span><span class="shortcut-kbd">Alt + C</span></div>
+<div class="shortcut-row"><span>ذیلی ٹیب بدلیں (ہجری / ادارے)</span><span class="shortcut-kbd">1 / 2 / 3</span></div>
+</div>
+</div>
+<div class="modal-actions">
+<button class="secondary" id="shortcuts-close-btn" type="button">بند کریں (Esc)</button>
+</div>
 </div>
 </div>
 <div aria-modal="true" class="pin-lock-overlay no-print" id="pin-lock-overlay" role="dialog">
@@ -4692,7 +4780,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       const badge = c.zakatDue <= 0 ? '<span class="tag-badge">نصاب سے کم</span>'
         : sum.remaining <= 0 ? '<span class="rem-pill paid-ok">مکمل ادا شدہ ✓</span>'
         : '<span class="rem-pill">بقایا: ' + formatMoney(sum.remaining, c.currency) + '</span>';
-      return '<div class="history-item" data-year="' + escapeHtml(yr) + '">' +
+      return '<div class="history-item" data-year="' + escapeHtml(yr) + '" role="button" tabindex="0">' +
         '<div class="history-item-top"><h3><i class="bi bi-calendar-check"></i> سال ' + escapeHtml(yr) + '</h3>' + badge + '</div>' +
         '<div class="history-item-meta"><span>کل اثاثے: <strong>' + formatMoney(c.totalAssets, c.currency) + '</strong></span>' +
         '<span>زکوٰۃ: <strong style="color:var(--accent);">' + formatMoney(c.zakatDue, c.currency) + '</strong></span></div>' +
@@ -4702,6 +4790,12 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 
     listEl.querySelectorAll('.history-item').forEach(function (card) {
       card.addEventListener('click', function () { showYearDetails(card.getAttribute('data-year')); });
+      card.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showYearDetails(card.getAttribute('data-year'));
+        }
+      });
     });
   }
 
@@ -6272,21 +6366,22 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
   }
 
   const CMD_ITEMS = [
-    { label: 'ڈیش بورڈ', tag: 'خلاصہ', icon: 'bi-layout-wtf', keys: 'dashboard home ڈیش بورڈ', run: function () { showTab('dashboard'); } },
-    { label: 'زکوٰۃ کیلکولیٹر (نیا حساب)', tag: 'حساب', icon: 'bi-calculator-fill', keys: 'calculator zakat gold silver سونا چاندی زکوٰۃ', run: function () { showTab('calculator'); } },
-    { label: 'قضا زکوٰۃ کیلکولیٹر (پچھلے سال)', tag: 'حساب', icon: 'bi-calendar-range', keys: 'qaza missed years قضا', run: function () { showTab('calculator'); document.getElementById('open-qaza-modal-btn').click(); } },
-    { label: 'ادائیگیاں درج کریں', tag: 'ریکارڈ', icon: 'bi-cash-coin', keys: 'payments pay record ادائیگی رقم', run: function () { showTab('payments'); } },
-    { label: 'حساب کتاب کی تاریخ', tag: 'ریکارڈ', icon: 'bi-clock-history', keys: 'history past تاریخ', run: function () { showTab('history'); } },
-    { label: 'رپورٹس اور بیک اپ', tag: 'رپورٹ', icon: 'bi-bar-chart-line-fill', keys: 'reports backup json print رپورٹ بیک اپ', run: function () { showTab('reports'); } },
-    { label: 'عشر کیلکولیٹر (زرعی پیداوار)', tag: 'ٹول', icon: 'bi-tree-fill', keys: 'ushr crop عشر زرعی', run: function () { showTab('ushr'); } },
-    { label: 'فدیہ، کفارہ اور فطرانہ', tag: 'ٹول', icon: 'bi-shield-fill-exclamation', keys: 'fidya kaffara fitrana فدیہ کفارہ فطرانہ', run: function () { showTab('fidya-kaffara'); } },
-    { label: 'میراث کیلکولیٹر (فقہ حنفی)', tag: 'ٹول', icon: 'bi-diagram-3-fill', keys: 'miras inheritance estate میراث وراثت', run: function () { showTab('miras'); } },
-    { label: 'ہجری عمر، کنورٹر اور حول', tag: 'ٹول', icon: 'bi-calendar-heart', keys: 'hijri age birth hawl ہجری عمر حول', run: function () { showTab('hijri-age'); } },
-    { label: 'ادارے اور میرے مستحقین', tag: 'رہنمائی', icon: 'bi-building', keys: 'charities donate mustahiqeen عطیہ مستحقین', run: function () { showTab('charities'); } },
-    { label: 'زکوٰۃ کے بارے میں (4 زبانیں)', tag: 'معلومات', icon: 'bi-info-circle-fill', keys: 'info guide rules معلومات احکام', run: function () { showTab('info'); } },
-    { label: 'سیٹنگز اور قیمتیں', tag: 'ترتیبات', icon: 'bi-gear-fill', keys: 'settings prices gold silver pin سیٹنگز قیمتیں', run: function () { showTab('settings'); } },
-    { label: 'ڈیٹا بیک اپ ڈاؤن لوڈ کریں (JSON)', tag: 'عمل', icon: 'bi-download', keys: 'export backup بیک اپ', run: function () { exportData(); } },
-    { label: 'موجودہ صفحہ پرنٹ کریں', tag: 'عمل', icon: 'bi-printer-fill', keys: 'print pdf پرنٹ', run: function () { window.print(); } }
+    { label: 'ڈیش بورڈ', tag: 'Alt+1', icon: 'bi-layout-wtf', keys: 'dashboard home ڈیش بورڈ', run: function () { showTab('dashboard'); } },
+    { label: 'زکوٰۃ کیلکولیٹر (نیا حساب)', tag: 'Alt+2', icon: 'bi-calculator-fill', keys: 'calculator zakat gold silver سونا چاندی زکوٰۃ', run: function () { showTab('calculator'); } },
+    { label: 'قضا زکوٰۃ کیلکولیٹر (پچھلے سال)', tag: 'Alt+Q', icon: 'bi-calendar-range', keys: 'qaza missed years قضا', run: function () { showTab('calculator'); document.getElementById('open-qaza-modal-btn').click(); } },
+    { label: 'ادائیگیاں درج کریں', tag: 'Alt+3', icon: 'bi-cash-coin', keys: 'payments pay record ادائیگی رقم', run: function () { showTab('payments'); } },
+    { label: 'حساب کتاب کی تاریخ', tag: 'Alt+4', icon: 'bi-clock-history', keys: 'history past تاریخ', run: function () { showTab('history'); } },
+    { label: 'رپورٹس اور بیک اپ', tag: 'Alt+5', icon: 'bi-bar-chart-line-fill', keys: 'reports backup json print رپورٹ بیک اپ', run: function () { showTab('reports'); } },
+    { label: 'عشر کیلکولیٹر (زرعی پیداوار)', tag: 'Alt+6', icon: 'bi-tree-fill', keys: 'ushr crop عشر زرعی', run: function () { showTab('ushr'); } },
+    { label: 'فدیہ، کفارہ اور فطرانہ', tag: 'Alt+7', icon: 'bi-shield-fill-exclamation', keys: 'fidya kaffara fitrana فدیہ کفارہ فطرانہ', run: function () { showTab('fidya-kaffara'); } },
+    { label: 'میراث کیلکولیٹر (فقہ حنفی)', tag: 'Alt+8', icon: 'bi-diagram-3-fill', keys: 'miras inheritance estate میراث وراثت', run: function () { showTab('miras'); } },
+    { label: 'ہجری عمر، کنورٹر اور حول', tag: 'Alt+9', icon: 'bi-calendar-heart', keys: 'hijri age birth hawl ہجری عمر حول', run: function () { showTab('hijri-age'); } },
+    { label: 'ادارے اور میرے مستحقین', tag: 'Alt+0', icon: 'bi-building', keys: 'charities donate mustahiqeen عطیہ مستحقین', run: function () { showTab('charities'); } },
+    { label: 'زکوٰۃ کے بارے میں (4 زبانیں)', tag: 'Alt+I', icon: 'bi-info-circle-fill', keys: 'info guide rules معلومات احکام', run: function () { showTab('info'); } },
+    { label: 'سیٹنگز اور قیمتیں', tag: 'Alt+S', icon: 'bi-gear-fill', keys: 'settings prices gold silver pin سیٹنگز قیمتیں', run: function () { showTab('settings'); } },
+    { label: 'کی بورڈ شارٹ کٹس کی فہرست', tag: '? / F1', icon: 'bi-keyboard', keys: 'shortcuts keys help keyboard شارٹ کٹس', run: function () { document.getElementById('shortcuts-modal').classList.add('active'); } },
+    { label: 'ڈیٹا بیک اپ ڈاؤن لوڈ کریں (JSON)', tag: 'Ctrl+Shift+E', icon: 'bi-download', keys: 'export backup بیک اپ', run: function () { exportData(); } },
+    { label: 'موجودہ صفحہ پرنٹ کریں', tag: 'Ctrl+P', icon: 'bi-printer-fill', keys: 'print pdf پرنٹ', run: function () { window.print(); } }
   ];
 
   function setupSubTabs(containerId) {
@@ -6443,19 +6538,235 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       else if (e.key === 'Enter' && cmdFiltered[cmdIdx]) { e.preventDefault(); const item = cmdFiltered[cmdIdx]; closeCmd(); item.run(); }
     });
 
+    const shortcutsModal = document.getElementById('shortcuts-modal');
+    function openShortcuts() { if (shortcutsModal) shortcutsModal.classList.add('active'); }
+    function closeShortcuts() { if (shortcutsModal) shortcutsModal.classList.remove('active'); }
+    const openShortcutsBtn = document.getElementById('open-shortcuts-btn');
+    if (openShortcutsBtn) openShortcutsBtn.addEventListener('click', openShortcuts);
+    const closeShortcutsBtn = document.getElementById('shortcuts-close-btn');
+    if (closeShortcutsBtn) closeShortcutsBtn.addEventListener('click', closeShortcuts);
+    if (shortcutsModal) shortcutsModal.addEventListener('click', function (e) { if (e.target === shortcutsModal) closeShortcuts(); });
+
+    const navListEl = document.querySelector('nav ul');
+    if (navListEl) {
+      navListEl.addEventListener('keydown', function (e) {
+        const buttons = Array.from(navListEl.querySelectorAll('button'));
+        const idx = buttons.indexOf(document.activeElement);
+        if (idx === -1) return;
+        let next = null;
+        if (e.key === 'ArrowDown') next = buttons[(idx + 1) % buttons.length];
+        else if (e.key === 'ArrowUp') next = buttons[(idx - 1 + buttons.length) % buttons.length];
+        else if (e.key === 'Home') next = buttons[0];
+        else if (e.key === 'End') next = buttons[buttons.length - 1];
+        if (next) {
+          e.preventDefault();
+          next.focus();
+          next.click();
+        }
+      });
+    }
+
+    const TAB_ORDER = Object.keys(TAB_META);
+    const ALT_TAB_MAP = {
+      '1': 'dashboard', '2': 'calculator', '3': 'payments', '4': 'history', '5': 'reports',
+      '6': 'ushr', '7': 'fidya-kaffara', '8': 'miras', '9': 'hijri-age', '0': 'charities',
+      'i': 'info', 's': 'settings'
+    };
+
+    function getActiveTabId() {
+      const act = document.querySelector('.tab-content.active');
+      return act ? act.id : 'dashboard';
+    }
+
+    function submitActiveTabForm(tabId) {
+      if (tabId === 'calculator') document.getElementById('zakat-form').requestSubmit();
+      else if (tabId === 'payments') document.getElementById('payment-form').requestSubmit();
+      else if (tabId === 'ushr') document.getElementById('ushr-form').requestSubmit();
+      else if (tabId === 'fidya-kaffara') document.getElementById('fk-form').requestSubmit();
+      else if (tabId === 'miras') document.getElementById('miras-form').requestSubmit();
+      else if (tabId === 'settings') document.getElementById('settings-form').requestSubmit();
+      else if (tabId === 'hijri-age') {
+        const pane = document.querySelector('#hijri-age .sub-view-pane.active');
+        if (pane) {
+          const f = pane.querySelector('form');
+          if (f) f.requestSubmit();
+        }
+      } else if (tabId === 'charities') {
+        const pane = document.getElementById('char-pane-mustahiq');
+        if (pane && pane.classList.contains('active')) {
+          document.getElementById('mustahiq-form').requestSubmit();
+        }
+      }
+    }
+
     document.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      const pinOverlay = document.getElementById('pin-lock-overlay');
+      if (pinOverlay && pinOverlay.classList.contains('active')) return;
+
+      const keyLower = (e.key || '').toLowerCase();
+      const target = e.target;
+      const isEditable = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT' || target.isContentEditable);
+      const anyModalOpen = Boolean(document.querySelector('.modal-overlay.active'));
+
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && keyLower === 'k') {
         e.preventDefault();
+        closeShortcuts();
         cmdModal.classList.contains('active') ? closeCmd() : openCmd();
-      } else if (e.key === 'Escape') {
+        return;
+      }
+
+      if (e.key === 'Escape') {
         closeSheet();
         closeCmd();
+        closeShortcuts();
         closeConfirmModal();
         closeDetailsModal();
         ['plan-modal', 'multi-karat-modal', 'qaza-modal', 'installment-pay-modal', 'receipt-modal', 'pin-setup-modal'].forEach(function (id) {
           const el = document.getElementById(id);
           if (el) el.classList.remove('active');
         });
+        return;
+      }
+
+      const confirmModal = document.getElementById('confirmation-modal');
+      if (confirmModal && confirmModal.classList.contains('active') && e.key === 'Enter') {
+        e.preventDefault();
+        document.getElementById('modal-confirm-btn').click();
+        return;
+      }
+
+      if (e.key === 'F1' || (e.key === '?' && !isEditable)) {
+        e.preventDefault();
+        closeCmd();
+        shortcutsModal && shortcutsModal.classList.contains('active') ? closeShortcuts() : openShortcuts();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && keyLower === 'e') {
+        e.preventDefault();
+        exportData();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && keyLower === 's') {
+        e.preventDefault();
+        const tabId = getActiveTabId();
+        if (tabId === 'calculator') saveCalculation();
+        else if (tabId === 'settings') document.getElementById('settings-form').requestSubmit();
+        else if (tabId === 'payments') document.getElementById('payment-form').requestSubmit();
+        else exportData();
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        if (!anyModalOpen) {
+          e.preventDefault();
+          submitActiveTabForm(getActiveTabId());
+        }
+        return;
+      }
+
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && keyLower === 'b' && !isEditable) {
+        e.preventDefault();
+        document.getElementById('sidebar-toggle-btn').click();
+        return;
+      }
+
+      if (e.altKey && !e.ctrlKey && !e.metaKey) {
+        if (ALT_TAB_MAP[keyLower]) {
+          e.preventDefault();
+          showTab(ALT_TAB_MAP[keyLower]);
+          return;
+        }
+        if (e.key === '[' || e.key === ']') {
+          e.preventDefault();
+          const curIdx = TAB_ORDER.indexOf(getActiveTabId());
+          const delta = e.key === ']' ? 1 : -1;
+          const nextTab = TAB_ORDER[(curIdx + delta + TAB_ORDER.length) % TAB_ORDER.length];
+          showTab(nextTab);
+          return;
+        }
+        if (keyLower === 'b') {
+          e.preventDefault();
+          document.getElementById('sidebar-toggle-btn').click();
+          return;
+        }
+        if (keyLower === 'f') {
+          e.preventDefault();
+          toggleFont();
+          return;
+        }
+        if (keyLower === 'l' && appState.settings.pinHash) {
+          e.preventDefault();
+          document.getElementById('lock-app-btn').click();
+          return;
+        }
+
+        const tabId = getActiveTabId();
+        if (keyLower === 'r') {
+          e.preventDefault();
+          if (tabId === 'calculator') document.getElementById('calc-reset-btn').click();
+          else if (tabId === 'miras') document.getElementById('miras-reset-btn').click();
+          else if (tabId === 'payments') resetPaymentForm();
+          return;
+        }
+        if (tabId === 'calculator') {
+          if (keyLower === 'u') {
+            e.preventDefault();
+            const units = ['tola', 'gram', 'oz'];
+            const nextU = units[(units.indexOf(calcWeightUnit) + 1) % units.length];
+            const btn = document.querySelector('#calc-weight-unit-group .unit-pill-btn[data-unit="' + nextU + '"]');
+            if (btn) btn.click();
+          } else if (keyLower === 'g') {
+            e.preventDefault();
+            document.getElementById('open-karat-helper-btn').click();
+          } else if (keyLower === 'q') {
+            e.preventDefault();
+            document.getElementById('open-qaza-modal-btn').click();
+          } else if (keyLower === 'p') {
+            e.preventDefault();
+            openPlanModal();
+          }
+        } else if (tabId === 'payments') {
+          if (keyLower === 'a') {
+            e.preventDefault();
+            document.getElementById('payment-amount').focus();
+          } else if (keyLower === 'm') {
+            e.preventDefault();
+            const remBtn = document.querySelector('.pay-amt-chip[data-mode="remaining"]');
+            if (remBtn) remBtn.click();
+          } else if (keyLower === 'c') {
+            e.preventDefault();
+            exportPaymentsCSV();
+          }
+        } else if (tabId === 'settings' && keyLower === 'g') {
+          e.preventDefault();
+          handleFetchPrices();
+        }
+        return;
+      }
+
+      if (!isEditable && !anyModalOpen && !e.ctrlKey && !e.metaKey) {
+        if (e.key === '/') {
+          e.preventDefault();
+          if (getActiveTabId() === 'payments') {
+            document.getElementById('payment-search-input').focus();
+          } else {
+            openCmd();
+          }
+          return;
+        }
+        if (e.key === '1' || e.key === '2' || e.key === '3') {
+          const tabId = getActiveTabId();
+          const subBar = tabId === 'hijri-age' ? document.getElementById('hijri-sub-tabs')
+            : tabId === 'charities' ? document.getElementById('charities-sub-tabs')
+            : null;
+          if (subBar) {
+            const pills = subBar.querySelectorAll('.sub-tab-pill');
+            const p = pills[parseInt(e.key, 10) - 1];
+            if (p) { e.preventDefault(); p.click(); }
+          }
+        }
       }
     });
 
@@ -6940,6 +7251,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
     'info-circle': '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/>',
     'gear-fill': '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
     'search': '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    'keyboard': '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M7 16h10"/>',
     'fonts': '<path d="M4 20 10 4l6 16M6.5 14h7M17 11h4m-2-2v11"/>',
     'plus-circle': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
     'plus-circle-fill': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
