@@ -1296,13 +1296,36 @@ tbody tr:hover { background: var(--surface-subtle); }
 }
 
 @media print {
-  .no-print, nav, header, #toast-container, .modal-overlay, .mobile-bottom-nav, .mobile-sheet-backdrop, .mobile-more-sheet, .mobile-calc-sticky-bar, .workflow-stepper, .quick-actions, .reports-toolbar, .live-preview-card, .preset-chips-bar { display: none !important; }
-  html, body { overflow: visible !important; height: auto !important; }
-  body { background: #ffffff; }
-  .container, .reports-bento { display: block !important; height: auto !important; padding: 0 !important; }
+  @page { margin: 12mm; }
+  .no-print, .skip-link, .sr-only, nav, header, #toast-container, .modal-overlay, .pin-lock-overlay,
+  .mobile-bottom-nav, .mobile-sheet-backdrop, .mobile-more-sheet, .mobile-calc-sticky-bar,
+  .workflow-stepper, .quick-actions, .reports-toolbar, .live-preview-card, .prices-strip-wrap,
+  .preset-chips-bar, .form-actions, .tab-head-sub, .sub-tab-pills, .unit-inline-bar, .dash-year-bar,
+  #zakat-form, #miras-form, #miras-saved-panel, #payment-form, .payments-history-toolbar-3,
+  .payments-summary-strip, #ushr-form, #fk-form, #hijri-age-form, #g-to-h-form, #h-to-g-form,
+  #hawl-calc-form, #mustahiq-form, #settings-form { display: none !important; }
+  html, body { overflow: visible !important; height: auto !important; background: #ffffff !important; direction: rtl !important; }
+  body, main, .tab-content, .modal-content, h1, h2, h3, h4, p, li, td, th, span, strong, small, div { font-family: 'Noto Sans Arabic', 'Segoe UI', Tahoma, Arial, sans-serif !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .container, .reports-bento, .calc-workspace, .tool-split-grid, .payments-workspace, .miras-desktop-split { display: block !important; height: auto !important; padding: 0 !important; }
+  .calc-side-panel { position: static !important; width: 100% !important; }
+  .table-container { max-height: none !important; overflow: visible !important; border: 1px solid #d1d5db !important; }
+  #payments th:last-child, #payments td:last-child { display: none !important; }
   #info .lang-content.active { display: block !important; }
-  main, #main-content, .tab-content.card { border: none; box-shadow: none; padding: 0; margin: 0; max-width: none; overflow: visible !important; height: auto !important; direction: rtl !important; }
+  .print-doc-header {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #0a6847;
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.85rem;
+    font-size: 0.82rem;
+    color: #0f172a;
+  }
+  .print-doc-header strong { font-size: 1.05rem; color: #0a6847; }
+  main, #main-content, .tab-content.card { border: none !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; max-width: none !important; overflow: visible !important; height: auto !important; direction: rtl !important; }
+  .result-area, .result-step, .sub-panel, .receipt-card { break-inside: avoid; }
 }
+.print-doc-header { display: none; }
 .dash-mini-strip {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1669,6 +1692,10 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 </ul>
 </nav>
 <main id="main-content">
+<div class="print-doc-header" id="print-doc-header">
+<strong><i class="bi bi-moon-stars-fill"></i> زکوٰۃ مینیجر — اسلامی مالیاتی و شرعی کیلکولیٹر</strong>
+<span id="print-doc-date"></span>
+</div>
 <!-- ==================== DASHBOARD ==================== -->
 <div class="tab-content card active" id="dashboard">
 <div class="tab-head-bar">
@@ -5851,8 +5878,11 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
   }
 
   function updateHeaderDate() {
+    const todayH = gregorianToHijri(new Date()).formatted;
     const hijriEl = document.getElementById('islamic-date-display');
-    if (hijriEl) hijriEl.textContent = gregorianToHijri(new Date()).formatted;
+    if (hijriEl) hijriEl.textContent = todayH;
+    const printDateEl = document.getElementById('print-doc-date');
+    if (printDateEl) printDateEl.textContent = todayH + ' (' + todayISO() + ')';
   }
 
   function handleSettingsSubmit(e) {
