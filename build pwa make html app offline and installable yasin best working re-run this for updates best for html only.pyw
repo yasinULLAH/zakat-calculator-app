@@ -180,6 +180,17 @@ def update_html_files(html_files):
         try:
             with open(html_path, 'r+', encoding='utf-8', errors='ignore') as f:
                 content = f.read()
+
+                # Re-serialising a 120 KB page on every run produced huge noisy
+                # diffs. If everything is already wired up, leave the file
+                # byte-for-byte untouched.
+                has_manifest = 'rel="manifest"' in content or "rel='manifest'" in content
+                has_icon = 'rel="icon"' in content or "rel='icon'" in content
+                has_register = 'pwa-register.js' in content
+                if has_manifest and has_icon and has_register:
+                    print(f"   - {os.path.basename(html_path)} is already up to date.")
+                    continue
+
                 soup = BeautifulSoup(content, 'html.parser')
 
                 # Remove any old inline workbox/sw registration scripts
