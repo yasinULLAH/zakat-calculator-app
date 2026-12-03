@@ -2460,8 +2460,16 @@ tbody tr:hover { background: var(--surface-subtle); }
   };
   const PRIMARY_MOB_TABS = new Set(['dashboard', 'calculator', 'payments', 'reports']);
 
+  const ACTIVE_TAB_KEY = 'zm_active_tab';
+
   function showTab(tabId) {
     if (!TAB_META[tabId]) tabId = 'dashboard';
+    SafeStorage.set(ACTIVE_TAB_KEY, tabId);
+    try {
+      if (location.hash !== '#' + tabId) {
+        history.replaceState(null, '', '#' + tabId);
+      }
+    } catch (e) {}
     document.querySelectorAll('.tab-content').forEach(function (el) {
       el.classList.toggle('active', el.id === tabId);
     });
@@ -4700,7 +4708,14 @@ tbody tr:hover { background: var(--surface-subtle); }
     updateMirasLiveHelpers();
     updateFkUI();
     renderCharities('all');
-    showTab('dashboard');
+    const hashTab = (location.hash || '').replace(/^#/, '');
+    const savedTab = SafeStorage.get(ACTIVE_TAB_KEY, 'dashboard');
+    const initialTab = TAB_META[hashTab] ? hashTab : (TAB_META[savedTab] ? savedTab : 'dashboard');
+    showTab(initialTab);
+    window.addEventListener('hashchange', function () {
+      const nextTab = (location.hash || '').replace(/^#/, '');
+      if (TAB_META[nextTab]) showTab(nextTab);
+    });
     hydrateIcons(document);
     iconObserver.observe(document.body, { childList: true, subtree: true });
     if (appState.settings.priceMode !== 'manual') {
