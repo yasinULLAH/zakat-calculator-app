@@ -1406,6 +1406,93 @@ tbody tr:hover { background: var(--surface-subtle); }
 }
 .dash-mini-stat span { font-size: 0.7rem; color: var(--ink-3); }
 .dash-mini-stat strong { font-size: 0.88rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+.dash-market-panel {
+  margin-top: 0.65rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 0.72rem 0.85rem;
+}
+.dash-market-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.55rem;
+}
+.dash-market-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink);
+  flex-wrap: wrap;
+}
+.dash-market-title i { color: var(--accent); }
+.dash-market-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.dash-market-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.dash-market-tile {
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 0.5rem 0.68rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+.dash-market-tile.is-active-nisab {
+  background: var(--accent-soft);
+  border-color: rgba(10, 104, 71, 0.28);
+}
+.dash-market-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.71rem;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.dash-market-val {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.dash-market-tile.is-gold .dash-market-val { color: #b45309; }
+.dash-market-tile.is-silver .dash-market-val { color: #334155; }
+.dash-market-tile.is-active-nisab .dash-market-val { color: var(--accent); }
+.dash-market-sub {
+  font-size: 0.69rem;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+.dash-mkt-delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 0.05rem 0.36rem;
+  border-radius: 999px;
+  direction: ltr;
+  white-space: nowrap;
+}
+.dash-mkt-delta.up { background: #dcfce7; color: #166534; }
+.dash-mkt-delta.down { background: #fee2e2; color: #991b1b; }
+.dash-mkt-delta.flat { background: var(--surface-muted); color: var(--ink-3); }
 .dash-year-bar {
   display: flex;
   align-items: center;
@@ -1648,8 +1735,11 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
   gap: 0.3rem;
 }
 @media (max-width: 1023px) {
-  .dash-mini-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dash-mini-strip, .dash-market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .payments-summary-strip, .payments-history-toolbar-3, .market-stats-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .dash-market-grid { grid-template-columns: 1fr; }
 }
 @media print {
   body.printing-modal .container,
@@ -1833,6 +1923,41 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <div class="dash-mini-stat"><span>عشر / فطرانہ / نفلی صدقہ</span><strong id="dash-other-charity">0 PKR</strong></div>
 <div class="dash-mini-stat"><span>باقی قسطیں</span><strong id="dash-pending-inst">0</strong></div>
 <div class="dash-mini-stat"><span>محفوظ سالانہ حساب</span><strong id="dash-saved-years">0 سال</strong></div>
+</div>
+<div class="dash-market-panel" id="dash-market-panel">
+<div class="dash-market-head">
+<div class="dash-market-title">
+<i class="bi bi-currency-exchange"></i>
+<span>تازہ ترین صرافہ مارکیٹ ریٹس اور شرعی نصاب</span>
+<span class="tag-badge" id="dash-mkt-meta">تازہ ترین ریٹ</span>
+</div>
+<div class="dash-market-actions no-print">
+<button class="secondary btn-sm" id="dash-refresh-prices-btn" type="button"><i class="bi bi-arrow-repeat"></i> ریٹ اپڈیٹ کریں</button>
+<button class="btn-ghost btn-sm" onclick="showTab('settings')" type="button"><i class="bi bi-graph-up-arrow"></i> چارٹ / سیٹنگز</button>
+</div>
+</div>
+<div class="dash-market-grid">
+<div class="dash-market-tile is-gold">
+<div class="dash-market-label"><span>سونا خالص (24K / فی تولہ)</span><span class="dash-mkt-delta flat" id="dash-mkt-gold-delta" style="display:none;"></span></div>
+<div class="dash-market-val" id="dash-mkt-gold24">—</div>
+<div class="dash-market-sub" id="dash-mkt-gold-sub">10 گرام: —</div>
+</div>
+<div class="dash-market-tile is-gold">
+<div class="dash-market-label"><span>زیورات کا سونا (22K / فی تولہ)</span></div>
+<div class="dash-market-val" id="dash-mkt-gold22">—</div>
+<div class="dash-market-sub" id="dash-mkt-karat-sub">21K: — | 18K: —</div>
+</div>
+<div class="dash-market-tile is-silver">
+<div class="dash-market-label"><span>چاندی خالص (999 / فی تولہ)</span><span class="dash-mkt-delta flat" id="dash-mkt-silver-delta" style="display:none;"></span></div>
+<div class="dash-market-val" id="dash-mkt-silver">—</div>
+<div class="dash-market-sub" id="dash-mkt-silver-sub">10 گرام: —</div>
+</div>
+<div class="dash-market-tile is-active-nisab" id="dash-mkt-nisab-tile">
+<div class="dash-market-label"><span id="dash-mkt-nisab-title">موجودہ شرعی نصاب</span></div>
+<div class="dash-market-val" id="dash-mkt-nisab">—</div>
+<div class="dash-market-sub" id="dash-mkt-nisab-sub">—</div>
+</div>
+</div>
 </div>
 <div class="dash-bento-lower">
 <div class="chart-container">
@@ -4613,8 +4738,109 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
     }
   }
 
+  function setDashMarketDelta(el, currVal, prevVal) {
+    if (!el) return;
+    const c = parseNum(currVal);
+    const p = parseNum(prevVal);
+    if (c <= 0 || p <= 0) {
+      el.style.display = 'none';
+      return;
+    }
+    const pct = ((c - p) / p) * 100;
+    const absTxt = Math.abs(pct).toFixed(1) + '%';
+    if (pct > 0.05) {
+      el.className = 'dash-mkt-delta up';
+      el.textContent = '▲ +' + absTxt;
+    } else if (pct < -0.05) {
+      el.className = 'dash-mkt-delta down';
+      el.textContent = '▼ -' + absTxt;
+    } else {
+      el.className = 'dash-mkt-delta flat';
+      el.textContent = '• 0.0%';
+    }
+    el.style.display = 'inline-flex';
+  }
+
+  function renderDashboardMarketPanel() {
+    const s = appState.settings;
+    const cur = s.currencySymbol || 'PKR';
+    const goldPrice = parseNum(s.goldPrice);
+    const silverPrice = parseNum(s.silverPrice);
+
+    const g24El = document.getElementById('dash-mkt-gold24');
+    const gSubEl = document.getElementById('dash-mkt-gold-sub');
+    const g22El = document.getElementById('dash-mkt-gold22');
+    const kSubEl = document.getElementById('dash-mkt-karat-sub');
+    const sEl = document.getElementById('dash-mkt-silver');
+    const sSubEl = document.getElementById('dash-mkt-silver-sub');
+    const nTile = document.getElementById('dash-mkt-nisab-tile');
+    const nTitle = document.getElementById('dash-mkt-nisab-title');
+    const nVal = document.getElementById('dash-mkt-nisab');
+    const nSub = document.getElementById('dash-mkt-nisab-sub');
+    const metaEl = document.getElementById('dash-mkt-meta');
+    const gDelta = document.getElementById('dash-mkt-gold-delta');
+    const sDelta = document.getElementById('dash-mkt-silver-delta');
+    if (!g24El || !sEl || !nVal) return;
+
+    const tenGramFactor = 10 / GRAMS_PER_TOLA;
+    g24El.textContent = goldPrice > 0 ? formatMoney(goldPrice, cur) : '—';
+    if (gSubEl) gSubEl.textContent = '10 گرام: ' + (goldPrice > 0 ? formatMoney(Math.round(goldPrice * tenGramFactor), cur) : '—');
+
+    if (g22El) g22El.textContent = goldPrice > 0 ? formatMoney(Math.round(goldPrice * (22 / 24)), cur) : '—';
+    if (kSubEl) {
+      kSubEl.textContent = goldPrice > 0
+        ? ('21K: ' + formatMoney(Math.round(goldPrice * (21 / 24)), cur) + ' | 18K: ' + formatMoney(Math.round(goldPrice * (18 / 24)), cur))
+        : '21K: — | 18K: —';
+    }
+
+    sEl.textContent = silverPrice > 0 ? formatMoney(silverPrice, cur) : '—';
+    if (sSubEl) sSubEl.textContent = '10 گرام: ' + (silverPrice > 0 ? formatMoney(Math.round(silverPrice * tenGramFactor), cur) : '—');
+
+    const goldNisab = 7.5 * goldPrice;
+    const silverNisab = 52.5 * silverPrice;
+    const isGoldStd = s.nisabStandard === 'gold';
+    if (nTile) nTile.classList.toggle('is-active-nisab', true);
+    if (nTitle) nTitle.textContent = isGoldStd ? 'موجودہ شرعی نصاب (سونا 7.5 تولے)' : 'موجودہ شرعی نصاب (چاندی 52.5 تولے)';
+    nVal.textContent = isGoldStd
+      ? (goldPrice > 0 ? formatMoney(goldNisab, cur) : '—')
+      : (silverPrice > 0 ? formatMoney(silverNisab, cur) : '—');
+    if (nSub) {
+      nSub.textContent = isGoldStd
+        ? ('چاندی نصاب (52.5 تولے): ' + (silverPrice > 0 ? formatMoney(silverNisab, cur) : '—'))
+        : ('سونا نصاب (7.5 تولے): ' + (goldPrice > 0 ? formatMoney(goldNisab, cur) : '—'));
+    }
+
+    let latestHist = null;
+    let prevHist = null;
+    if (Array.isArray(cachedMarketHistory) && cachedMarketHistory.length) {
+      const sorted = cachedMarketHistory.slice()
+        .filter(function (x) { return x && x.date && parseNum(x.gold) > 0; })
+        .sort(function (a, b) { return String(a.date).localeCompare(String(b.date)); });
+      latestHist = sorted[sorted.length - 1] || null;
+      prevHist = sorted.length > 1 ? sorted[sorted.length - 2] : null;
+    }
+
+    if (s.priceMode !== 'manual' && latestHist && prevHist && (!s.priceDate || latestHist.date === s.priceDate)) {
+      setDashMarketDelta(gDelta, latestHist.gold, prevHist.gold);
+      setDashMarketDelta(sDelta, latestHist.silver, prevHist.silver);
+    } else {
+      setDashMarketDelta(gDelta, 0, 0);
+      setDashMarketDelta(sDelta, 0, 0);
+    }
+
+    if (metaEl) {
+      const modeLbl = s.priceMode === 'manual' ? 'دستی ریٹ' : 'مارکیٹ اپڈیٹ';
+      const dateLbl = s.priceDate ? (' • ' + s.priceDate) : '';
+      const tsLbl = (s.priceMode !== 'manual' && latestHist && latestHist.timestamp && (!s.priceDate || latestHist.date === s.priceDate))
+        ? (' (' + latestHist.timestamp + ')')
+        : '';
+      metaEl.textContent = modeLbl + ' (' + cur + ')' + dateLbl + tsLbl;
+    }
+  }
+
   function renderDashboard() {
     renderAnniversaryBanner();
+    renderDashboardMarketPanel();
     const years = Object.keys(appState.calculations).sort(function (a, b) { return parseNum(b) - parseNum(a); });
     const dashSel = document.getElementById('dash-year-select');
     const selectedYear = dashSel && dashSel.value && appState.calculations[dashSel.value] ? dashSel.value : (years[0] || null);
@@ -6104,6 +6330,9 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
     if (Array.isArray(results[0]) && results[0].length) {
       cachedMarketHistory = results[0];
     }
+    if (Array.isArray(results[2]) && results[2].length && (!Array.isArray(cachedMarketHistory) || results[2].length >= cachedMarketHistory.length)) {
+      cachedMarketHistory = results[2];
+    }
     let best = null;
     results.forEach(function (payload) {
       const entry = pickLatestHistoryEntry(payload);
@@ -6244,6 +6473,8 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       updateLiveZakatPreview();
       updateFkUI();
       renderDashboard();
+    } else {
+      renderDashboardMarketPanel();
     }
 
     if (!silent) {
@@ -6253,15 +6484,20 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
     return true;
   }
 
-  async function handleFetchPrices() {
-    const btn = document.getElementById('fetch-prices-btn');
-    if (btn) btn.disabled = true;
+  async function handleFetchPrices(curOverride) {
+    const btns = [
+      document.getElementById('fetch-prices-btn'),
+      document.getElementById('dash-refresh-prices-btn')
+    ].filter(Boolean);
+    btns.forEach(function (b) { b.disabled = true; });
     showToast('تازہ ترین قیمتیں حاصل کی جا رہی ہیں...', 'info');
     try {
-      const cur = (document.getElementById('currency-symbol').value || 'PKR').trim().toUpperCase();
+      const curSel = document.getElementById('currency-symbol');
+      const rawCur = (typeof curOverride === 'string' && curOverride) ? curOverride : ((curSel && curSel.value) || appState.settings.currencySymbol || 'PKR');
+      const cur = rawCur.trim().toUpperCase();
       await syncMarketPrices({ silent: false, cur: cur });
     } finally {
-      if (btn) btn.disabled = false;
+      btns.forEach(function (b) { b.disabled = false; });
     }
   }
 
@@ -7170,7 +7406,8 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 
     document.getElementById('settings-form').addEventListener('input', updateSettingsNisabPreview);
     document.getElementById('settings-form').addEventListener('submit', handleSettingsSubmit);
-    document.getElementById('fetch-prices-btn').addEventListener('click', handleFetchPrices);
+    document.getElementById('fetch-prices-btn').addEventListener('click', function () { handleFetchPrices(); });
+    document.getElementById('dash-refresh-prices-btn').addEventListener('click', function () { handleFetchPrices(appState.settings.currencySymbol || 'PKR'); });
     document.getElementById('enable-notifications-btn').addEventListener('click', handleNotificationsToggle);
     document.getElementById('test-notification-btn').addEventListener('click', async function () {
       if (!('Notification' in window)) {
