@@ -146,6 +146,15 @@ async function fetchAndSaveDailyPrices() {
             history.push(dailyPrice);
             console.log(`Appended ${dailyPrice.date} to prices-history.json.`);
             historyUpdated = true;
+        } else if (
+            dailyPrice.date === lastEntry.date &&
+            (lastEntry.gold !== dailyPrice.gold ||
+                lastEntry.silver !== dailyPrice.silver ||
+                lastEntry.timestamp !== dailyPrice.timestamp)
+        ) {
+            history[history.length - 1] = dailyPrice;
+            console.log(`Updated ${dailyPrice.date} in prices-history.json.`);
+            historyUpdated = true;
         } else {
             console.log(`prices-history.json already contains ${dailyPrice.date}; no entry added.`);
         }
