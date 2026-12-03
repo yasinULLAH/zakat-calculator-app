@@ -2106,6 +2106,444 @@ html[dir="ltr"] .bi-box-arrow-up-left {
   transform: scaleX(-1);
 }
 
+/* ==========================================================================
+   PRO MOBILE UI/UX OVERHAUL (STRICTLY <= 1023px — DESKTOP >= 1024px UNTOUCHED)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  html, body {
+    overflow-x: clip;
+    background: #f1f5f9;
+  }
+  .container {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Crisp Native-Style Sticky Glass Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    min-height: 54px;
+    padding: calc(0.45rem + env(safe-area-inset-top, 0px)) 0.85rem 0.45rem;
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    gap: 0.45rem;
+  }
+  .header-brand-wrap {
+    min-width: 0;
+    flex: 1 1 auto;
+    gap: 0.45rem;
+  }
+  .brand-titles {
+    min-width: 0;
+    gap: 0.05rem;
+  }
+  header h1 {
+    font-size: 0.96rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-screen-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--ink-3);
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-meta-actions {
+    flex-shrink: 0;
+    gap: 0.3rem;
+    align-items: center;
+  }
+  /* Prevent mobile topbar clutter — Hijri date & fullscreen move out of cramped 360px bar */
+  #islamic-date-display,
+  #fullscreen-toggle-btn {
+    display: none !important;
+  }
+  #open-cmd-btn,
+  .mobile-settings-shortcut,
+  #lock-app-btn {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 10px;
+    justify-content: center;
+    background: var(--surface-subtle, #f8fafc);
+    border: 1px solid var(--line, #e2e8f0);
+  }
+  .global-lang-switcher {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 2px;
+    gap: 1px;
+  }
+  .global-lang-switcher .global-lang-btn {
+    font-size: 0.68rem;
+    padding: 0.22rem 0.42rem;
+    min-height: 26px;
+  }
+
+  /* Main Workspace & Elevated Mobile Cards */
+  main, #main-content {
+    padding: 0.75rem 0.72rem 1.2rem;
+  }
+  .tab-content.card {
+    padding: 1rem 0.9rem;
+    border-radius: 16px;
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+  }
+  .sub-panel {
+    padding: 0.85rem 0.82rem;
+    border-radius: 13px;
+    border: 1px solid #e2e8f0;
+  }
+  .sub-panel-title {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.6rem;
+  }
+
+  /* Tab Header Bar — Clean Stack & Scrollable Pill Strips */
+  .tab-head-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
+  }
+  .tab-head-bar h2 {
+    font-size: 1.12rem;
+    line-height: 1.3;
+  }
+  .tab-head-sub {
+    font-size: 0.79rem;
+    line-height: 1.45;
+  }
+  .unit-inline-bar,
+  .sub-tab-pills,
+  .preset-chips-bar,
+  .charity-filter-bar,
+  .lang-switcher {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.4rem;
+    padding-bottom: 0.15rem;
+  }
+  .unit-inline-bar::-webkit-scrollbar,
+  .sub-tab-pills::-webkit-scrollbar,
+  .preset-chips-bar::-webkit-scrollbar,
+  .charity-filter-bar::-webkit-scrollbar,
+  .lang-switcher::-webkit-scrollbar {
+    display: none;
+  }
+  .unit-inline-bar > *,
+  .sub-tab-pills > *,
+  .preset-chips-bar > *,
+  .charity-filter-bar > *,
+  .lang-switcher > * {
+    flex-shrink: 0;
+  }
+  .dash-year-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: var(--surface-subtle);
+    padding: 0.4rem 0.65rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  .dash-year-bar select {
+    min-height: 36px;
+    font-size: 0.88rem;
+  }
+
+  /* Dashboard Fintech Mobile Hierarchy: Hero KPI + 2-Col Sub-KPIs */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+  .dashboard-grid .summary-card:first-child {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #ecfdf5 0%, #ffffff 100%);
+    border-color: #a7f3d0;
+    padding: 1rem;
+  }
+  .dashboard-grid .summary-card {
+    padding: 0.85rem 0.8rem;
+    border-radius: 14px;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+  }
+  .dashboard-grid .summary-card p,
+  .dashboard-grid .summary-card .amount {
+    font-size: 1.12rem;
+    word-break: break-word;
+  }
+  .dashboard-grid .summary-card:first-child p,
+  .dashboard-grid .summary-card:first-child .amount {
+    font-size: 1.42rem;
+  }
+
+  /* Workflow Stepper & Quick Actions — Crisp 2x2 Touch Tiles */
+  .workflow-stepper,
+  .quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .wf-step,
+  .quick-actions button {
+    padding: 0.72rem 0.7rem;
+    border-radius: 13px;
+    min-height: 58px;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .wf-step:active,
+  .quick-actions button:active,
+  .sheet-app-tile:active,
+  .mob-nav-btn:active {
+    transform: scale(0.97);
+  }
+
+  /* Bullion Market Cards — Clean 2-Column Grid */
+  .dash-market-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .dash-market-card {
+    padding: 0.78rem 0.72rem;
+    border-radius: 12px;
+  }
+  .dash-market-card strong {
+    font-size: 0.96rem;
+    word-break: break-word;
+  }
+  .dash-mini-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  .dash-mini-card {
+    padding: 0.75rem 0.72rem;
+    border-radius: 12px;
+  }
+
+  /* Sticky Calculator Estimate Bar */
+  .mobile-calc-sticky-bar {
+    top: 58px;
+    padding: 0.68rem 0.9rem;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(10, 104, 71, 0.24);
+    margin-bottom: 0.85rem;
+  }
+  .mobile-calc-sticky-bar strong {
+    font-size: 1.16rem;
+  }
+
+  /* Comfortable Touch Inputs & Balanced Form Action Buttons */
+  .form-group label {
+    font-size: 0.82rem;
+    margin-bottom: 0.28rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    min-height: 45px;
+    border-radius: 10px;
+    padding: 0.55rem 0.75rem;
+  }
+  .form-actions {
+    gap: 0.5rem;
+  }
+  .form-actions button,
+  .form-actions .button-like-label {
+    min-height: 45px;
+    border-radius: 11px;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  /* Centered Toast on Mobile in BOTH RTL and LTR */
+  #toast-container,
+  html[dir="ltr"] #toast-container {
+    top: calc(60px + env(safe-area-inset-top, 0px));
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: calc(100% - 24px);
+    max-width: 390px;
+  }
+  .toast,
+  html[dir="ltr"] .toast {
+    transform: translateY(-10px);
+    border-radius: 12px;
+    padding: 0.72rem 0.95rem;
+    font-size: 0.84rem;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+  }
+  .toast.show,
+  html[dir="ltr"] .toast.show {
+    transform: translateY(0);
+  }
+
+  /* Native Bottom Navigation Bar */
+  .mobile-bottom-nav {
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(226, 232, 240, 0.95);
+    box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.06);
+    padding: 0.3rem 0.35rem calc(0.38rem + env(safe-area-inset-bottom, 0px));
+    gap: 0.15rem;
+  }
+  .mob-nav-btn {
+    border-radius: 12px;
+    min-height: 50px;
+    gap: 0.18rem;
+    font-size: 0.67rem;
+    padding: 0.32rem 0.15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mob-nav-btn i {
+    font-size: 1.2rem;
+  }
+  .mob-nav-btn.active {
+    background: rgba(10, 104, 71, 0.1);
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  /* Mobile More Sheet — Native Drawer + Built-in Language Bar */
+  .mobile-more-sheet {
+    border-radius: 24px 24px 0 0;
+    padding: 0.65rem 1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -10px 34px rgba(15, 23, 42, 0.16);
+  }
+  .mobile-sheet-lang-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.4rem;
+    background: #f1f5f9;
+    padding: 0.3rem;
+    border-radius: 12px;
+    margin-bottom: 0.85rem;
+    border: 1px solid #e2e8f0;
+  }
+  .mobile-sheet-lang-bar .global-lang-btn {
+    width: 100%;
+    padding: 0.45rem 0.4rem;
+    font-size: 0.78rem;
+    border-radius: 9px;
+    min-height: 36px;
+    text-align: center;
+  }
+  .sheet-apps-grid {
+    gap: 0.6rem;
+  }
+  .sheet-app-tile {
+    padding: 0.78rem 0.4rem;
+    border-radius: 14px;
+    background: #f8fafc;
+  }
+}
+
+/* Fine-Tuned Phone Breakpoint (<= 640px) */
+@media (max-width: 640px) {
+  /* Keep wide tables (Miras, Reports, Details) horizontally scrollable inside clean cards */
+  .table-container {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #ffffff;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-height: none;
+  }
+  /* Only Payments history table converts to stacked cards */
+  #payments .table-container {
+    border: none;
+    background: transparent;
+    overflow: visible;
+  }
+  #payment-history-list tr {
+    border-radius: 14px;
+    padding: 0.78rem 0.85rem;
+    box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+  }
+
+  /* Native Bottom-Sheet Modals on Phones */
+  .modal-overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 22px 22px 0 0;
+    max-height: 88dvh;
+    padding: 1.15rem 1rem calc(1.15rem + env(safe-area-inset-bottom, 0px));
+    margin: 0;
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.18);
+  }
+  .modal-content h3 {
+    font-size: 1rem;
+  }
+
+  /* Prevent Karat & Miras overflow on narrow 360px phones */
+  .karat-item-row {
+    grid-template-columns: 1fr 1fr auto;
+    gap: 0.35rem;
+  }
+  .miras-estate-grid {
+    grid-template-columns: 1fr;
+  }
+  .miras-heir-box {
+    padding: 0.5rem 0.6rem;
+  }
+  .settings-nisab-strip {
+    grid-template-columns: 1fr;
+  }
+  .reports-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .reports-toolbar > * {
+    width: 100%;
+  }
+  #history-list,
+  #charity-list {
+    grid-template-columns: 1fr;
+  }
+  .result-area ul li {
+    gap: 0.5rem;
+    font-size: 0.83rem;
+  }
+}
+
+@media (max-width: 390px) {
+  header h1 {
+    font-size: 0.88rem;
+  }
+  .global-lang-switcher .global-lang-btn {
+    font-size: 0.63rem;
+    padding: 0.2rem 0.34rem;
+  }
+  .dash-market-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 <link href="manifest.json" rel="manifest"/></head>
 <body>
@@ -3560,6 +3998,7 @@ html[dir="ltr"] .bi-box-arrow-up-left {
 <h3>تمام ٹولز اور حصے</h3>
 <button aria-label="بند کریں" class="sheet-close-btn" id="mob-sheet-close" type="button"><i class="bi bi-x-lg"></i></button>
 </div>
+<div aria-label="Language" class="mobile-sheet-lang-bar" role="group"><button class="global-lang-btn active" data-app-lang="ur" type="button">اردو</button><button class="global-lang-btn" data-app-lang="en" type="button">English</button><button class="global-lang-btn" data-app-lang="ar" type="button">العربية</button></div>
 <div class="sheet-apps-grid">
 <button class="sheet-app-tile" data-sheet-tab="ushr" type="button"><i class="bi bi-tree-fill"></i><span>عشر کیلکولیٹر</span></button>
 <button class="sheet-app-tile" data-sheet-tab="fidya-kaffara" type="button"><i class="bi bi-shield-fill-exclamation"></i><span>فدیہ/کفارہ</span></button>
@@ -3636,7 +4075,7 @@ html[dir="ltr"] .bi-box-arrow-up-left {
     let cur = el;
     while (cur && cur.nodeType === 1) {
       if (cur.tagName === 'SCRIPT' || cur.tagName === 'STYLE') return true;
-      if (cur.classList && (cur.classList.contains('lang-content') || cur.classList.contains('global-lang-switcher') || cur.classList.contains('settings-lang-pills'))) return true;
+      if (cur.classList && (cur.classList.contains('lang-content') || cur.classList.contains('global-lang-switcher') || cur.classList.contains('settings-lang-pills') || cur.classList.contains('mobile-sheet-lang-bar'))) return true;
       cur = cur.parentElement;
     }
     return false;
