@@ -1366,6 +1366,26 @@ tbody tr:hover { background: var(--surface-subtle); }
   direction: ltr;
   white-space: nowrap;
 }
+.shariah-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.42rem;
+  margin-top: 0.55rem;
+  padding: 0.48rem 0.68rem;
+  background: var(--surface-subtle);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-sm);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+.shariah-disclaimer i {
+  color: var(--warn);
+  font-size: 0.85rem;
+  margin-top: 0.14rem;
+  flex-shrink: 0;
+}
+.shariah-disclaimer strong { color: var(--ink-2); }
 @media (max-width: 720px) {
   .shortcuts-grid { grid-template-columns: 1fr; }
 }
@@ -1994,6 +2014,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <button class="btn-ghost no-print" onclick="showTab('settings')" style="width:100%;" type="button"><i class="bi bi-sliders"></i> سونے/چاندی کی قیمتیں اپڈیٹ کریں</button>
 </div>
 <div aria-live="polite" class="result-area" id="zakat-result" style="display:none"></div>
+<p class="shariah-disclaimer no-print"><i class="bi bi-info-circle"></i><span><strong>شرعی احتیاط:</strong> یہ کیلکولیٹر عمومی رہنمائی کے لیے ہے اور اس میں حسابی یا تکنیکی غلطی کا امکان ہو سکتا ہے؛ پیچیدہ یا حتمی شرعی مسائل میں ہمیشہ کسی مستند مفتی صاحب سے رجوع کریں۔</span></p>
 </div>
 </div>
 </div>
@@ -2629,6 +2650,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <summary>زکوٰۃ کس کو دی جا سکتی ہے؟</summary>
 <p style="margin-top:0.45rem;">قرآن مجید (سورۃ التوبہ، آیت 60) میں آٹھ قسم کے لوگوں کا ذکر ہے جنہیں زکوٰۃ دی جا سکتی ہے: فقراء (غریب)، مساکین (انتہائی ضرورت مند)، عاملین (زکوٰۃ جمع کرنے والے)، مؤلفۃ القلوب (نئے مسلمان)، رقاب (غلاموں کو آزاد کرانے کے لیے)، غارمین (قرض دار)، فی سبیل اللہ (اللہ کی راہ میں)، اور ابن السبیل (مسافر)۔</p>
 </details>
+<div class="shariah-disclaimer"><i class="bi bi-info-circle"></i><span><strong>شرعی نوٹ:</strong> یہ ایپ محض سہولت اور رہنمائی کے لیے تیار کی گئی ہے اور اس میں تکنیکی یا حسابی غلطی کا امکان ہو سکتا ہے۔ کسی بھی حتمی شرعی فیصلے یا پیچیدہ مسئلے میں ہمیشہ مستند مفتی صاحب یا عالمِ دین سے مشورہ کریں۔</span></div>
 </div>
 <div class="lang-content" dir="ltr" id="lang-en">
 <details open="">
@@ -2648,6 +2670,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <summary>Who Can Receive Zakat?</summary>
 <p style="margin-top:0.45rem;">The Quran (Surah At-Tawbah, verse 60) specifies eight categories of people who are eligible to receive Zakat: the poor (Fuqara), the needy (Masakin), Zakat administrators (Amilin), those whose hearts are to be reconciled (Mu'allafatul Qulub), for freeing captives (Riqab), those in debt (Gharimin), in the cause of Allah (Fi Sabilillah), and the wayfarer (Ibnus Sabil).</p>
 </details>
+<div class="shariah-disclaimer"><i class="bi bi-info-circle"></i><span><strong>Shariah Note:</strong> This tool is provided for convenience and general guidance and may contain calculation or technical errors. Always consult a qualified Mufti or Islamic scholar for complex cases or final religious rulings.</span></div>
 </div>
 <div class="lang-content" id="lang-ar">
 <details open="">
@@ -2667,6 +2690,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <summary>من هم مستحقو الزكاة؟</summary>
 <p style="margin-top:0.45rem;">حدد القرآن الكريم (سورة التوبة، الآية 60) ثمانية أصناف من الناس الذين تُصرف لهم الزكاة: الفقراء، والمساكين، والعاملين عليها، والمؤلفة قلوبهم، وفي الرقاب، والغارمين، وفي سبيل الله، وابن السبيل.</p>
 </details>
+<div class="shariah-disclaimer"><i class="bi bi-info-circle"></i><span><strong>تنبيه شرعي:</strong> أُعدّ هذا التطبيق للمساعدة والإرشاد العام، وقد يقع فيه خطأ تقني أو حسابي. يُرجى دائمًا استشارة مفتٍ معتمد أو عالم دين في المسائل المعقدة أو الأحكام الشرعية النهائية.</span></div>
 </div>
 <div class="lang-content" id="lang-ps">
 <details open="">
@@ -2686,6 +2710,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <summary>زکات چا ته ورکول کیدای شي؟</summary>
 <p style="margin-top:0.45rem;">قرآن کریم (سورة التوبة، ۶۰ آیت) اته ډوله خلک مشخص کړي چې د زکات مستحق دي: فقراء (غریبان)، مساکین (ډېر اړمن)، عاملین (د زکات راټولوونکي)، مؤلفة القلوب (نوي مسلمانان)، رقاب (د غلامانو ازادولو لپاره)، غارمین (پوروړي)، فی سبیل الله (د الله په لاره کې)، او ابن السبیل (مسافر).</p>
 </details>
+<div class="shariah-disclaimer"><i class="bi bi-info-circle"></i><span><strong>شرعي یادونه:</strong> دا اپلیکیشن یوازې د اسانتیا او عمومي لارښوونې لپاره جوړ شوی او د تخنیکي یا حسابي تېروتنې احتمال پکې شته. د پیچلو مسایلو یا وروستي شرعي حکم لپاره تل له باوري مفتي یا دیني عالم سره مشوره وکړئ.</span></div>
 </div>
 </div>
 <!-- ==================== SETTINGS ==================== -->
@@ -3854,6 +3879,12 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
     if (mobBadge) mobBadge.textContent = badgeText;
   }
 
+  const DEFAULT_SHARIAH_DISCLAIMER = 'نوٹ: یہ حساب سہولت اور رہنمائی کے لیے ہے؛ کسی بھی سافٹ ویئر میں حسابی یا تکنیکی غلطی کا امکان ہو سکتا ہے، لہٰذا حتمی شرعی حکم یا پیچیدہ صورتحال میں مستند مفتی صاحب سے تصدیق ضرور کروائیں۔';
+
+  function shariahDisclaimerHtml(customText) {
+    return '<p class="shariah-disclaimer"><i class="bi bi-info-circle"></i><span>' + escapeHtml(customText || DEFAULT_SHARIAH_DISCLAIMER) + '</span></p>';
+  }
+
   function renderZakatResultBox(res) {
     const box = document.getElementById('zakat-result');
     const cur = res.currency;
@@ -3874,7 +3905,8 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       '</ul>' +
       (res.isEligible
         ? '<p style="margin-top:0.5rem; font-size:0.79rem;">ماشاءاللہ! آپ صاحبِ نصاب ہیں۔ اس حساب کو محفوظ کریں اور ادائیگیوں کا ریکارڈ یا قسطوں کا پلان بنائیں۔</p>'
-        : '<p style="margin-top:0.5rem; font-size:0.79rem;">آپ کا خالص مال نصاب سے کم ہے، اس لیے آپ پر زکوٰۃ واجب نہیں ہے۔</p>');
+        : '<p style="margin-top:0.5rem; font-size:0.79rem;">آپ کا خالص مال نصاب سے کم ہے، اس لیے آپ پر زکوٰۃ واجب نہیں ہے۔</p>') +
+      shariahDisclaimerHtml();
 
     document.getElementById('save-calc-btn').style.display = 'inline-flex';
     document.getElementById('calc-print-btn').style.display = 'inline-flex';
@@ -4002,7 +4034,8 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       '<li><span>کل سال:</span><strong>' + count + ' (' + startYear + ' تا ' + (startYear + count - 1) + ')</strong></li>' +
       '<li><span>فی سال زکوٰۃ (2.5%):</span><strong>' + formatMoney(perYear, cur) + '</strong></li>' +
       '<li><span><strong>مجموعی قضا زکوٰۃ:</strong></span><strong style="color:var(--accent);">' + formatMoney(totalDue, cur) + '</strong></li>' +
-      '</ul>';
+      '</ul>' +
+      shariahDisclaimerHtml();
     document.getElementById('qaza-save-all-btn').style.display = totalDue > 0 ? 'inline-flex' : 'none';
   }
 
@@ -4874,6 +4907,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
     if (!yr) { area.style.display = 'none'; return; }
 
     const cur = appState.settings.currencySymbol || 'PKR';
+    const reportDisclaimer = 'نوٹ: یہ رپورٹ ریکارڈ اور سہولت کے لیے ہے؛ کسی بھی حسابی یا سافٹ ویئر غلطی کے پیشِ نظر اہم شرعی امور میں مستند مفتی صاحب سے رہنمائی ضرور لیں۔';
 
     if (yr === 'ALL') {
       const years = getAllYears().filter(function (y) { return appState.calculations[y] || appState.payments.some(function (p) { return String(p.year) === y; }); });
@@ -4907,6 +4941,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
             return '<tr><td>' + escapeHtml(p.year) + '</td><td>' + escapeHtml(p.date) + '</td><td>' + escapeHtml(PAY_TYPE_LABELS[p.type || 'zakat'] || 'زکوٰۃ') + '</td><td>' + escapeHtml(p.recipient) + '</td><td><strong>' + formatMoney(p.amount, cur) + '</strong></td></tr>';
           }).join('') + '</tbody></table></div>';
       }
+      html += shariahDisclaimerHtml(reportDisclaimer);
       html += '</div>';
       area.innerHTML = html;
       area.style.display = 'block';
@@ -4959,6 +4994,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
           return '<tr><td>' + escapeHtml(p.date) + '</td><td>' + escapeHtml(PAY_TYPE_LABELS[p.type || 'zakat'] || 'زکوٰۃ') + '</td><td>' + escapeHtml(p.recipient) + '</td><td>' + escapeHtml(p.category) + '</td><td><strong>' + formatMoney(p.amount, repCur) + '</strong></td></tr>';
         }).join('') + '</tbody></table></div>';
     }
+    html += shariahDisclaimerHtml(reportDisclaimer);
     html += '</div>';
 
     area.innerHTML = html;
@@ -5124,7 +5160,8 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       '<li><span>شرحِ عشر:</span><strong>' + formatNumber(rate * 100) + '%</strong></li>' +
       '<li><span>واجب عشر (وزن):</span><strong>' + formatNumber(ushrKg) + ' کلو (' + formatNumber(ushrKg / 40) + ' من)</strong></li>' +
       '<li><span><strong>واجب عشر (نقد مالیت):</strong></span><strong style="color:var(--accent); font-size:1.05rem;">' + formatMoney(ushrValue) + '</strong></li>' +
-      '</ul>';
+      '</ul>' +
+      shariahDisclaimerHtml();
     showToast('عشر کا حساب مکمل ہو گیا!', 'success');
   }
 
@@ -5166,7 +5203,8 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       '<li><span>تعداد:</span><strong>' + formatNumber(qty) + '</strong></li>' +
       '<li><span>فی کس / یومیہ شرح:</span><strong>' + formatMoney(cost) + '</strong></li>' +
       '<li><span><strong>مجموعی واجب الادا رقم:</strong></span><strong style="color:var(--accent); font-size:1.08rem;">' + formatMoney(total) + '</strong></li>' +
-      '</ul>';
+      '</ul>' +
+      shariahDisclaimerHtml();
     showToast('حساب مکمل ہو گیا!', 'success');
   }
 
@@ -5675,7 +5713,7 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       '<button class="btn-sm" id="miras-save-case-btn" type="button"><i class="bi bi-save-fill"></i> کیس محفوظ کریں</button>' +
       '<button class="secondary btn-sm" onclick="window.print()" type="button"><i class="bi bi-printer-fill"></i> پرنٹ کریں</button>' +
       '</div>' +
-      '<p style="margin-top:0.55rem; font-size:0.75rem; color:var(--ink-3);"><i class="bi bi-info-circle"></i> نوٹ: پیچیدہ شرعی مسائل یا ذوی الارحام کی صورت میں مقامی مفتی صاحب سے تصدیق ضرور کروائیں۔</p>' +
+      shariahDisclaimerHtml('نوٹ: میراث کی تقسیم ایک نازک شرعی معاملہ ہے اور سافٹ ویئر میں حسابی یا تکنیکی غلطی کا امکان ہو سکتا ہے؛ حتمی تقسیم سے پہلے بالخصوص پیچیدہ صورتحال یا ذوی الارحام کی موجودگی میں مستند مفتی صاحب سے تصدیق ضرور کروائیں۔') +
       '</div>';
 
     out.innerHTML = html;
