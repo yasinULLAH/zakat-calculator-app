@@ -90,6 +90,14 @@
   function scrollToTopOfContent() {
     var main = $('main-content');
     if (!main) return;
+
+    // Desktop uses <main> as its own scroll pane (RTL scrollbar fix);
+    // on mobile the window scrolls instead.
+    var overflowY = getComputedStyle(main).overflowY;
+    if (overflowY === 'auto' || overflowY === 'scroll') {
+      main.scrollTo({ top: 0, behavior: scrollBehavior() });
+    }
+
     var nav = document.querySelector('nav');
     var top = (main.getBoundingClientRect().top + window.pageYOffset) - 12;
     if (nav && getComputedStyle(nav).position === 'sticky') {

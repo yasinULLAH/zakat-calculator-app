@@ -386,13 +386,85 @@ td .danger, td .secondary { min-height: 36px; border-radius: var(--radius-sm); }
 }
 
 /* ---------- 10. Desktop refinements ---------- */
+/* RTL SCROLLBAR FIX (desktop only)
+   In an RTL page a vertical scrollbar sits on the LEFT of its container, so
+   with the sidebar on the right you end up with:
+       [body scrollbar] CONTENT [sidebar scrollbar] SIDEBAR
+   and the scrollbar touching the content scrolls the sidebar instead.
+   Fix: the page itself never scrolls; <main> and <nav> each get their own
+   scrollbar, and `direction: ltr` puts each bar at the RIGHT edge of the
+   pane it controls (content bar next to the content, sidebar bar at the
+   screen edge). Direction is restored to rtl on the children so the Urdu
+   layout is unchanged. Mobile is untouched (touch scrolling). */
 @media (min-width: 769px) {
-  nav {
-    position: sticky;
-    top: var(--space-3);
-    max-height: calc(100dvh - var(--space-4));
-    overflow-y: auto;
+  html,
+  body {
+    overflow: hidden;
+    height: 100dvh;
   }
+
+  .container {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    column-gap: 1.5rem;
+    /* no `align-items: start` — the panes must stretch to the row height so
+       each one scrolls internally instead of overflowing the viewport */
+    height: 100dvh;
+    margin: 0 auto;
+    padding: .75rem 1rem;
+  }
+
+  /* RTL grid: the first column sits at the right, so the sidebar is column 1 */
+  header {
+    grid-column: 1 / -1;
+    margin-bottom: .75rem;
+  }
+
+  nav {
+    grid-row: 2;
+    grid-column: 1;
+    float: none;
+    position: static;
+    width: auto;
+    margin: 0;
+    max-height: none;
+    overflow-y: auto;
+    direction: ltr;   /* scrollbar → right edge of the sidebar */
+  }
+  nav > * { direction: rtl; }
+
+  main#main-content {
+    grid-row: 2;
+    grid-column: 2;
+    min-height: 0;
+    overflow-y: auto;
+    direction: ltr;   /* scrollbar → right edge of the content pane */
+  }
+  main#main-content > * { direction: rtl; }
+
+  /* Subtle, theme-matched scrollbars */
+  nav,
+  main#main-content {
+    scrollbar-width: thin;
+    scrollbar-color: #b7c7bd transparent;
+    scroll-behavior: smooth;
+  }
+  nav::-webkit-scrollbar,
+  main#main-content::-webkit-scrollbar { width: 10px; }
+  nav::-webkit-scrollbar-thumb,
+  main#main-content::-webkit-scrollbar-thumb {
+    background: #b7c7bd;
+    border-radius: 999px;
+    border: 2px solid var(--secondary-color);
+  }
+  nav::-webkit-scrollbar-track,
+  main#main-content::-webkit-scrollbar-track { background: transparent; }
+  /* (the sidebar is now its own scroll pane — see the RTL scrollbar fix above) */
+
+  /* The grid above replaces the old float layout; undo the float-specific bits */
+  main { display: block; }
+
   /* Toasts sat on top of the header; keep them clear of it on desktop too */
   #toast-container {
     top: auto;
@@ -424,6 +496,29 @@ html { color-scheme: light; }
 #calc-info-prices:empty,
 #upcoming-installments-area:empty {
   display: none;
+}
+
+/* ---------- 11b. Printing must not be clipped by the scroll shell ---------- */
+@media print {
+  html,
+  body {
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .container {
+    display: block !important;
+    height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  nav {
+    display: none !important;
+  }
+  main#main-content {
+    overflow: visible !important;
+    height: auto !important;
+    direction: rtl !important;
+  }
 }
 
 /* ---------- 12. Respect reduced motion ---------- */
