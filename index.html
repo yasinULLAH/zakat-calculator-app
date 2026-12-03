@@ -114,7 +114,7 @@ body {
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bi.svg-hydrated::before { content: none !important; }
-.bi.svg-hydrated { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+.bi.svg-hydrated { display: inline-flex; align-items: center; justify-content: center; line-height: 1; font-style: normal; flex-shrink: 0; vertical-align: middle; }
 .bi.svg-hydrated svg { width: 1em; height: 1em; display: block; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 
 .skip-link {
@@ -462,6 +462,7 @@ textarea { resize: vertical; min-height: 52px; }
   border-radius: var(--r-sm);
   font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1.35;
   background-color: var(--accent);
   color: #ffffff;
   border: 1px solid transparent;
@@ -472,6 +473,8 @@ textarea { resize: vertical; min-height: 52px; }
   gap: 0.42rem;
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
 }
+:where(button, .button-like-label):has(> i.bi:only-child) { line-height: 1; }
+:where(button, .button-like-label) > i.bi { flex-shrink: 0; }
 :where(button, .button-like-label):hover { background-color: var(--accent-hover); color: #ffffff; }
 button:active { transform: scale(0.98); }
 button:disabled { background-color: #cbd5e1; color: #475569; cursor: not-allowed; }
@@ -794,30 +797,178 @@ button.btn-sm { padding: 0.28rem 0.58rem; font-size: 0.75rem; border-radius: 6px
 #fidya-kaffara details ul { margin-top: 0.4rem; padding-right: 1.15rem; font-size: 0.81rem; color: var(--ink-2); }
 
 /* Miras */
-.miras-desktop-split { display: grid; grid-template-columns: minmax(300px, 0.86fr) minmax(0, 1.34fr); gap: 0.85rem; align-items: start; }
+.miras-desktop-split { display: grid; grid-template-columns: minmax(300px, 0.84fr) minmax(0, 1.36fr); gap: 0.85rem; align-items: start; }
 .miras-left-col { display: flex; flex-direction: column; gap: 0.65rem; }
 .miras-estate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
 .miras-net-pill { margin-top: 0.55rem; padding: 0.45rem 0.72rem; border-radius: var(--r-sm); background: #ffffff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem; font-size: 0.79rem; color: var(--ink-2); }
 .miras-net-pill strong { color: var(--accent); font-size: 0.92rem; }
 .miras-will-warn { color: var(--danger); font-size: 0.74rem; font-weight: 600; }
-.miras-spouse-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-bottom: 0.65rem; }
-.spouse-pill { display: inline-flex; align-items: center; gap: 0.35rem; background: #ffffff; border: 1px solid var(--line-strong); padding: 0.32rem 0.7rem; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.79rem; color: var(--ink-2); }
+.miras-sections-stack { display: flex; flex-direction: column; gap: 0.4rem; }
+.miras-group-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 0.42rem 0.56rem;
+}
+.miras-spouse-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.38rem 0.6rem;
+}
+.miras-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.34rem;
+  padding-bottom: 0.24rem;
+  border-bottom: 1px solid var(--line);
+}
+.miras-group-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.miras-group-title i { color: var(--accent); font-size: 0.84rem; }
+.miras-group-sub {
+  font-size: 0.67rem;
+  color: var(--ink-3);
+  font-weight: 500;
+}
+.miras-spouse-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.38rem; }
+.spouse-pill { display: inline-flex; align-items: center; gap: 0.32rem; background: var(--surface-subtle); border: 1px solid var(--line-strong); padding: 0.24rem 0.62rem; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: 0.75rem; color: var(--ink-2); transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
 .spouse-pill:hover { background: var(--surface-muted); color: var(--ink); border-color: #94a3b8; }
 .spouse-pill:has(input:checked), .spouse-pill:has(input:checked):hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.miras-heirs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.52rem 0.65rem; }
-.stepper-wrap { display: flex; align-items: center; gap: 0.25rem; }
-.stepper-wrap input { text-align: center !important; font-weight: 700; padding: 0.38rem 0.25rem; }
-.stepper-btn { width: 30px; height: 32px; padding: 0; border-radius: 7px; background: #ffffff; color: var(--ink-2); border: 1px solid var(--line-strong); font-size: 0.95rem; font-weight: 700; flex-shrink: 0; }
+.miras-wives-inline {
+  width: 42px;
+  min-height: 22px !important;
+  padding: 0.04rem 0.2rem !important;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.76rem !important;
+  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+}
+.miras-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.36rem; }
+.miras-gp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.36rem; margin-top: 0.36rem; }
+.miras-heir-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 0.26rem 0.48rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.22rem 0.4rem;
+  margin-bottom: 0 !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.miras-heir-box label {
+  display: flex;
+  align-items: center;
+  gap: 0.26rem;
+  margin-bottom: 0;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.miras-heir-box .stepper-wrap {
+  width: 90px;
+  flex-shrink: 0;
+}
+.miras-heir-box .miras-block-hint {
+  flex: 1 0 100%;
+  margin-top: 0;
+}
+.miras-heir-box.is-active-heir {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.miras-heir-box.is-active-heir label { color: var(--accent); }
+.miras-heir-box.is-blocked {
+  background: var(--surface-subtle);
+  border-style: dashed;
+  border-color: var(--line-strong);
+}
+.miras-heir-box.is-blocked input[type="number"] { opacity: 0.58; color: var(--ink-3); }
+.miras-uterine-card {
+  margin-top: 0.36rem;
+  gap: 0.24rem 0.5rem;
+}
+.miras-uterine-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.miras-uterine-meta small.miras-uterine-note {
+  font-size: 0.67rem;
+  color: var(--ink-3);
+}
+.stepper-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  padding: 2px;
+}
+.miras-heir-box.is-active-heir .stepper-wrap {
+  background: #ffffff;
+  border-color: rgba(10, 104, 71, 0.35);
+}
+.stepper-wrap input {
+  text-align: center !important;
+  font-weight: 700;
+  font-size: 0.8rem !important;
+  padding: 0.14rem 0.12rem !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  min-height: 24px !important;
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.stepper-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 5px;
+  background: #ffffff;
+  color: var(--ink-2);
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.stepper-btn svg { stroke-width: 2.25; }
 .stepper-btn:hover { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
 .stepper-btn:disabled, .stepper-btn:disabled:hover { opacity: 0.42; cursor: not-allowed; background: var(--surface-subtle); color: var(--ink-3); border-color: var(--line); }
-.check-card { display: flex !important; align-items: center; justify-content: space-between; gap: 0.4rem; background: #ffffff; border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 0.44rem 0.65rem; cursor: pointer; margin-bottom: 0 !important; color: var(--ink-2); font-size: 0.77rem; }
+.check-card { display: flex !important; align-items: center; justify-content: space-between; gap: 0.35rem; background: var(--surface-subtle); border: 1px solid var(--line-strong); border-radius: var(--r-sm); padding: 0.34rem 0.54rem; cursor: pointer; margin-bottom: 0 !important; color: var(--ink-2); font-size: 0.74rem; font-weight: 600; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease; }
 .check-card:hover { background: var(--surface-muted); color: var(--ink); border-color: #94a3b8; }
 .check-card:has(input:checked), .check-card:has(input:checked):hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
-.check-card.is-dimmed, .check-card.is-dimmed:hover { opacity: 0.56; cursor: not-allowed; background: var(--surface-subtle); color: var(--ink-3); border-color: var(--line); }
+.check-card.is-dimmed, .check-card.is-dimmed:hover { opacity: 0.58; cursor: not-allowed; background: var(--surface-subtle); color: var(--ink-3); border-style: dashed; border-color: var(--line-strong); }
 .check-card.is-dimmed input.big-checkbox { cursor: not-allowed; }
 .check-card input.big-checkbox { width: 1.05rem; height: 1.05rem; margin: 0; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
-.miras-heirs-grid .form-group.is-blocked input[type="number"] { opacity: 0.58; background: var(--surface-subtle); color: var(--ink-3); }
-.miras-block-hint { display: none; margin-top: 0.18rem; font-size: 0.67rem; color: #b45309; font-weight: 600; line-height: 1.35; }
+.miras-block-hint { display: none; margin-top: 0.1rem; font-size: 0.67rem; color: #b45309; font-weight: 600; line-height: 1.35; }
 .check-card .miras-block-hint { margin-top: 0.12rem; }
 .miras-special-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 
@@ -867,7 +1018,7 @@ button.btn-sm { padding: 0.28rem 0.58rem; font-size: 0.75rem; border-radius: 6px
 .payments-history-toolbar { display: grid; grid-template-columns: minmax(140px, 0.65fr) minmax(0, 1.35fr); gap: 0.6rem; align-items: end; margin-bottom: 0.55rem; }
 .search-input-wrap { position: relative; display: flex; align-items: center; }
 .search-input-wrap input { padding-left: 2rem; }
-.search-clear-btn { position: absolute; left: 6px; width: 24px; height: 24px; padding: 0; border-radius: 999px; background: var(--surface-muted); color: var(--ink-3); border: none; font-size: 0.75rem; display: none; }
+.search-clear-btn { position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; padding: 0; border-radius: 999px; background: var(--surface-muted); color: var(--ink-3); border: none; font-size: 0.75rem; line-height: 1; align-items: center; justify-content: center; display: none; }
 .search-clear-btn:hover { background: #e2e8f0; color: var(--ink); }
 .search-clear-btn.visible { display: inline-flex; }
 
@@ -1049,12 +1200,14 @@ tbody tr:hover { background: var(--surface-subtle); }
   .mobile-calc-sticky-bar strong { font-size: 1.05rem; font-weight: 800; }
   .mobile-calc-sticky-pill { font-size: 0.7rem; font-weight: 700; padding: 0.2rem 0.55rem; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
 
-  .dashboard-grid, .calc-row-2, .calc-row-3, .calc-row-4, .miras-heirs-grid, .miras-special-grid, .settings-grid, .settings-extras-grid, .payments-history-toolbar, .form-grid { grid-template-columns: 1fr; }
+  .dashboard-grid, .calc-row-2, .calc-row-3, .calc-row-4, .miras-grid-2, .miras-gp-grid, .miras-special-grid, .settings-grid, .settings-extras-grid, .payments-history-toolbar, .form-grid { grid-template-columns: 1fr; }
   .miras-estate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   .form-group input, .form-group select, .form-group textarea { min-height: 44px; font-size: 16px; }
   .form-actions button, .form-actions .button-like-label { min-height: 44px; flex: 1 1 auto; }
-  .stepper-btn { width: 40px; height: 42px; font-size: 1.1rem; }
+  .stepper-btn { width: 38px; height: 38px; font-size: 1.05rem; }
+  .stepper-wrap input { min-height: 38px !important; font-size: 0.92rem !important; }
+  .miras-heir-box .stepper-wrap { width: 120px; }
 
   .mobile-bottom-nav {
     display: grid;
@@ -1292,11 +1445,10 @@ tbody tr:hover { background: var(--surface-subtle); }
     gap: 0.5rem;
   }
   .miras-estate-grid {
-    gap: 0.48rem 0.6rem;
+    gap: 0.45rem 0.58rem;
   }
-  .miras-heirs-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.45rem 0.55rem;
+  .miras-sections-stack {
+    gap: 0.36rem;
   }
 }
 
@@ -2481,73 +2633,95 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
 <span class="title-left"><i class="bi bi-2-circle-fill"></i> ورثاء کی تفصیل</span>
 <span class="count-pill" id="miras-heirs-count">0 منتخب</span>
 </div>
+<div class="miras-sections-stack">
+<div class="miras-group-card miras-spouse-card">
+<span class="miras-group-title"><i class="bi bi-heart-fill" style="color:#e11d48;"></i> شریکِ حیات (میاں / بیوی):</span>
 <div class="miras-spouse-row">
-<strong style="font-size:0.8rem; color:var(--ink-2);"><i class="bi bi-heart-fill" style="color:#e11d48;"></i> میاں / بیوی:</strong>
 <label class="spouse-pill"><input checked="" name="spouse" type="radio" value="none"/> کوئی نہیں</label>
 <label class="spouse-pill"><input name="spouse" type="radio" value="husband"/> شوہر</label>
 <label class="spouse-pill">
 <input name="spouse" type="radio" value="wife"/> بیوی
-<input id="miras-wives" max="4" min="1" style="width:50px; min-height:26px; padding:0.1rem 0.25rem; text-align:center;" type="number" value="1"/>
+<span style="font-size:0.7rem; opacity:0.82;">تعداد:</span>
+<input class="miras-wives-inline" id="miras-wives" max="4" min="1" type="number" value="1"/>
 </label>
 </div>
-<div class="miras-heirs-grid">
-<div class="form-group">
-<label for="miras-sons"><i class="bi bi-person-standing"></i> بیٹے:</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-sons" type="button">−</button><input id="miras-sons" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-sons" type="button">+</button></div>
 </div>
-<div class="form-group">
-<label for="miras-daughters"><i class="bi bi-person-standing-dress"></i> بیٹیاں:</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-daughters" type="button">−</button><input id="miras-daughters" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-daughters" type="button">+</button></div>
+<div class="miras-group-card">
+<div class="miras-group-head">
+<span class="miras-group-title"><i class="bi bi-person-up"></i> والدین اور دادا / دادی / نانی (اصول)</span>
+<span class="miras-group-sub">والدین پر دادا/دادی/نانی محجوب</span>
 </div>
-<div class="form-group" id="fg-miras-son-sons">
-<label for="miras-son-sons"><i class="bi bi-person-standing"></i> پوتے (بیٹے کے بیٹے):</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-son-sons" type="button">−</button><input id="miras-son-sons" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-son-sons" type="button">+</button></div>
-<small class="miras-block-hint" id="hint-miras-son-sons"></small>
-</div>
-<div class="form-group" id="fg-miras-son-daughters">
-<label for="miras-son-daughters"><i class="bi bi-person-standing-dress"></i> پوتیاں (بیٹے کی بیٹیاں):</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-son-daughters" type="button">−</button><input id="miras-son-daughters" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-son-daughters" type="button">+</button></div>
-<small class="miras-block-hint" id="hint-miras-son-daughters"></small>
-</div>
-<div class="form-group" id="fg-miras-full-brothers">
-<label for="miras-full-brothers"><i class="bi bi-people"></i> سگے بھائی:</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-full-brothers" type="button">−</button><input id="miras-full-brothers" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-full-brothers" type="button">+</button></div>
-<small class="miras-block-hint" id="hint-miras-full-brothers"></small>
-</div>
-<div class="form-group" id="fg-miras-full-sisters">
-<label for="miras-full-sisters"><i class="bi bi-people"></i> سگی بہنیں:</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-full-sisters" type="button">−</button><input id="miras-full-sisters" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-full-sisters" type="button">+</button></div>
-<small class="miras-block-hint" id="hint-miras-full-sisters"></small>
-</div>
-<div class="form-group" id="fg-miras-paternal-brothers">
-<label for="miras-paternal-brothers"><i class="bi bi-people"></i> باپ شریک بھائی:</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-paternal-brothers" type="button">−</button><input id="miras-paternal-brothers" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-paternal-brothers" type="button">+</button></div>
-<small class="miras-block-hint" id="hint-miras-paternal-brothers"></small>
-</div>
-<div class="form-group" id="fg-miras-paternal-sisters">
-<label for="miras-paternal-sisters"><i class="bi bi-people"></i> باپ شریک بہنیں:</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-paternal-sisters" type="button">−</button><input id="miras-paternal-sisters" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-paternal-sisters" type="button">+</button></div>
-<small class="miras-block-hint" id="hint-miras-paternal-sisters"></small>
-</div>
-<div class="form-group" id="fg-miras-uterine-siblings">
-<label for="miras-uterine-siblings"><i class="bi bi-people"></i> ماں شریک بھائی/بہنیں:</label>
-<div class="stepper-wrap"><button class="stepper-btn" data-step="-1" data-target="miras-uterine-siblings" type="button">−</button><input id="miras-uterine-siblings" min="0" type="number" value="0"/><button class="stepper-btn" data-step="1" data-target="miras-uterine-siblings" type="button">+</button></div>
-<small class="miras-block-hint" id="hint-miras-uterine-siblings"></small>
-</div>
-<div class="form-group">
+<div class="miras-grid-2">
 <label class="check-card" for="miras-father"><span><i class="bi bi-person-up"></i> باپ زندہ ہے؟</span><input class="big-checkbox" id="miras-father" type="checkbox"/></label>
-</div>
-<div class="form-group">
 <label class="check-card" for="miras-mother"><span><i class="bi bi-person-up"></i> ماں زندہ ہے؟</span><input class="big-checkbox" id="miras-mother" type="checkbox"/></label>
 </div>
-<div class="form-group">
+<div class="miras-gp-grid">
 <label class="check-card" for="miras-paternal-grandfather" id="lbl-miras-pgf"><span><i class="bi bi-person-up"></i> دادا (اگر باپ نہ ہوں)<small class="miras-block-hint" id="hint-miras-pgf"></small></span><input class="big-checkbox" id="miras-paternal-grandfather" type="checkbox"/></label>
-</div>
-<div class="form-group">
+<label class="check-card" for="miras-paternal-grandmother" id="lbl-miras-pgm"><span><i class="bi bi-person-up"></i> دادی (اگر ماں اور باپ نہ ہوں)<small class="miras-block-hint" id="hint-miras-pgm"></small></span><input class="big-checkbox" id="miras-paternal-grandmother" type="checkbox"/></label>
 <label class="check-card" for="miras-maternal-grandmother" id="lbl-miras-mgm"><span><i class="bi bi-person-up"></i> نانی (اگر ماں نہ ہوں)<small class="miras-block-hint" id="hint-miras-mgm"></small></span><input class="big-checkbox" id="miras-maternal-grandmother" type="checkbox"/></label>
 </div>
-<div class="form-group">
-<label class="check-card" for="miras-paternal-grandmother" id="lbl-miras-pgm"><span><i class="bi bi-person-up"></i> دادی (اگر ماں اور باپ نہ ہوں)<small class="miras-block-hint" id="hint-miras-pgm"></small></span><input class="big-checkbox" id="miras-paternal-grandmother" type="checkbox"/></label>
+</div>
+<div class="miras-group-card">
+<div class="miras-group-head">
+<span class="miras-group-title"><i class="bi bi-diagram-3-fill"></i> اولاد اور پوتے / پوتیاں (فروع)</span>
+<span class="miras-group-sub">بیٹوں پر پوتے/پوتیاں محجوب</span>
+</div>
+<div class="miras-grid-2">
+<div class="form-group miras-heir-box" id="fg-miras-sons">
+<label for="miras-sons"><i class="bi bi-person-standing"></i> بیٹے:</label>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-sons" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-sons" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-sons" type="button"><i class="bi bi-plus-lg"></i></button></div>
+</div>
+<div class="form-group miras-heir-box" id="fg-miras-daughters">
+<label for="miras-daughters"><i class="bi bi-person-standing-dress"></i> بیٹیاں:</label>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-daughters" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-daughters" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-daughters" type="button"><i class="bi bi-plus-lg"></i></button></div>
+</div>
+<div class="form-group miras-heir-box" id="fg-miras-son-sons">
+<label for="miras-son-sons"><i class="bi bi-person-standing"></i> پوتے (بیٹے کے بیٹے):</label>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-son-sons" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-son-sons" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-son-sons" type="button"><i class="bi bi-plus-lg"></i></button></div>
+<small class="miras-block-hint" id="hint-miras-son-sons"></small>
+</div>
+<div class="form-group miras-heir-box" id="fg-miras-son-daughters">
+<label for="miras-son-daughters"><i class="bi bi-person-standing-dress"></i> پوتیاں (بیٹے کی بیٹیاں):</label>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-son-daughters" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-son-daughters" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-son-daughters" type="button"><i class="bi bi-plus-lg"></i></button></div>
+<small class="miras-block-hint" id="hint-miras-son-daughters"></small>
+</div>
+</div>
+</div>
+<div class="miras-group-card">
+<div class="miras-group-head">
+<span class="miras-group-title"><i class="bi bi-people-fill"></i> بھائی اور بہنیں (حواشی)</span>
+<span class="miras-group-sub">اولادِ نرینہ یا باپ/دادا پر محجوب</span>
+</div>
+<div class="miras-grid-2">
+<div class="form-group miras-heir-box" id="fg-miras-full-brothers">
+<label for="miras-full-brothers"><i class="bi bi-people"></i> سگے بھائی:</label>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-full-brothers" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-full-brothers" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-full-brothers" type="button"><i class="bi bi-plus-lg"></i></button></div>
+<small class="miras-block-hint" id="hint-miras-full-brothers"></small>
+</div>
+<div class="form-group miras-heir-box" id="fg-miras-full-sisters">
+<label for="miras-full-sisters"><i class="bi bi-people"></i> سگی بہنیں:</label>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-full-sisters" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-full-sisters" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-full-sisters" type="button"><i class="bi bi-plus-lg"></i></button></div>
+<small class="miras-block-hint" id="hint-miras-full-sisters"></small>
+</div>
+<div class="form-group miras-heir-box" id="fg-miras-paternal-brothers">
+<label for="miras-paternal-brothers"><i class="bi bi-people"></i> باپ شریک بھائی:</label>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-paternal-brothers" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-paternal-brothers" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-paternal-brothers" type="button"><i class="bi bi-plus-lg"></i></button></div>
+<small class="miras-block-hint" id="hint-miras-paternal-brothers"></small>
+</div>
+<div class="form-group miras-heir-box" id="fg-miras-paternal-sisters">
+<label for="miras-paternal-sisters"><i class="bi bi-people"></i> باپ شریک بہنیں:</label>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-paternal-sisters" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-paternal-sisters" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-paternal-sisters" type="button"><i class="bi bi-plus-lg"></i></button></div>
+<small class="miras-block-hint" id="hint-miras-paternal-sisters"></small>
+</div>
+</div>
+<div class="form-group miras-heir-box miras-uterine-card" id="fg-miras-uterine-siblings">
+<div class="miras-uterine-meta">
+<label for="miras-uterine-siblings"><i class="bi bi-people"></i> ماں شریک بھائی/بہنیں:</label>
+<small class="miras-uterine-note">(برابر شریک: 1 کو 1/6، 2+ کو 1/3)</small>
+<small class="miras-block-hint" id="hint-miras-uterine-siblings"></small>
+</div>
+<div class="stepper-wrap"><button aria-label="کم کریں" class="stepper-btn" data-step="-1" data-target="miras-uterine-siblings" type="button"><i class="bi bi-dash-lg"></i></button><input id="miras-uterine-siblings" min="0" type="number" value="0"/><button aria-label="بڑھائیں" class="stepper-btn" data-step="1" data-target="miras-uterine-siblings" type="button"><i class="bi bi-plus-lg"></i></button></div>
+</div>
 </div>
 </div>
 </div>
@@ -5516,7 +5690,10 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       inp.disabled = false;
     }
     const grp = groupId ? document.getElementById(groupId) : inp.closest('.form-group');
-    if (grp) grp.classList.toggle('is-blocked', Boolean(hardBlock || reasonText));
+    if (grp) {
+      grp.classList.toggle('is-blocked', Boolean(hardBlock || reasonText));
+      grp.classList.toggle('is-active-heir', val > 0 && !hardBlock && !reasonText);
+    }
     const hint = hintId ? document.getElementById(hintId) : null;
     if (hint) {
       hint.textContent = reasonText || '';
@@ -5564,8 +5741,8 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
       : (mother ? 'محجوب: ماں کی موجودگی میں دادی غیر فعال' : (father ? 'محجوب: باپ کی موجودگی میں دادی غیر فعال' : ''));
     syncCondCheckCard('miras-paternal-grandmother', 'lbl-miras-pgm', 'hint-miras-pgm', mother || father, pgmReason);
 
-    const sons = syncMirasStepperField('miras-sons', null, null, false, '');
-    const daughters = syncMirasStepperField('miras-daughters', null, null, false, '');
+    const sons = syncMirasStepperField('miras-sons', 'fg-miras-sons', null, false, '');
+    const daughters = syncMirasStepperField('miras-daughters', 'fg-miras-daughters', null, false, '');
     const sonSons = syncMirasStepperField(
       'miras-son-sons',
       'fg-miras-son-sons',
@@ -7671,6 +7848,8 @@ details.calc-extra-panel[open] summary { margin-bottom: 0.65rem; padding-bottom:
     'fonts': '<path d="M4 20 10 4l6 16M6.5 14h7M17 11h4m-2-2v11"/>',
     'plus-circle': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
     'plus-circle-fill': '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+    'plus-lg': '<path d="M12 5v14M5 12h14"/>',
+    'dash-lg': '<path d="M5 12h14"/>',
     'exclamation-triangle-fill': '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>',
     'check-circle-fill': '<circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/>',
     'check2-all': '<path d="m2 12 5 5L18 6M7 12l5 5 10-10"/>',
