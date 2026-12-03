@@ -817,7 +817,8 @@ stores: settings (key: id), calculations (key: year),
 | قسطیں نظر نہیں آ رہیں | پلان نہیں بنا یا سب ادا ہیں | کیلکولیٹر سے پلان بنائیں |
 | ڈیٹا غائب | براؤزر ڈیٹا صاف ہوا | بیک اپ سے امپورٹ کریں |
 | پرنٹ خراب | براؤزر ہیڈر/فوٹر | پرنٹ ڈائیلاگ میں "Headers and footers" بند کریں |
-| اپڈیٹ نہیں آ رہی | سروس ورکر کیش | ایپ بند کر کے دوبارہ کھولیں؛ `version.json` بدلیں |
+| اپڈیٹ نہیں آ رہی / پرانا ورژن کھل رہا ہے | سروس ورکر یا براؤزر کیش | ایپ بند کر کے دوبارہ کھولیں؛ نیا ورژن خود اپڈیٹ ہو جاتا ہے۔ اگر پھر بھی پرانا ورژن آئے تو ایک بار `Ctrl+Shift+R` (موبائل میں سائٹ ڈیٹا صاف) کریں |
+| صفحہ بار بار ری لوڈ ہو رہا ہے | پرانا سروس ورکر | اب اپڈیٹ صرف ایک بار ہوتی ہے؛ ایپ بند کر کے دوبارہ کھولیں اور ایک بار سائٹ ڈیٹا صاف کریں |
 | بیک اپ امپورٹ ناکام | غلط فائل | صرف ایپ کی بنائی JSON فائل استعمال کریں |
 
 ---
@@ -1604,7 +1605,8 @@ stores: settings (key: id), calculations (key: year),
 | No installments | No plan created, or all paid | Create a plan from the calculator |
 | Data disappeared | Browser storage cleared | Import a backup |
 | Print has headers/footers | Browser print options | Disable headers and footers |
-| Update not arriving | Service worker cache | Close and reopen; bump `version.json` |
+| Update not arriving / old version opens | Service worker or browser cache | Close and reopen the app; it now updates automatically once. If it is still old, press `Ctrl+Shift+R` once (or clear site data on mobile) |
+| Page keeps reloading | Old service worker | Updates now reload at most once; close and reopen the app and clear site data once |
 | Import fails | Wrong file | Use an app-generated JSON backup |
 
 ---
