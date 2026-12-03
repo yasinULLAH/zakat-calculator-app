@@ -1098,11 +1098,46 @@ tbody tr:hover { background: var(--surface-subtle); }
   #payment-history-list tr td:last-child { grid-column: 1 / -1; border-top: 1px dashed var(--line); padding-top: 0.4rem; margin-top: 0.2rem; display: flex; gap: 0.4rem; justify-content: flex-end; }
 }
 
+@media (min-width: 1024px) {
+  html, body {
+    overflow: hidden;
+    height: 100vh;
+  }
+  .container {
+    height: 100vh;
+    grid-template-rows: 54px minmax(0, 1fr);
+  }
+  nav {
+    position: static;
+    height: 100%;
+    direction: ltr;
+  }
+  nav > * {
+    direction: rtl;
+  }
+  #main-content {
+    min-height: 0;
+    height: 100%;
+    overflow-y: auto;
+    direction: ltr;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+    scroll-behavior: smooth;
+  }
+  #main-content > * {
+    direction: rtl;
+  }
+  .calc-side-panel {
+    top: 14px;
+  }
+}
+
 @media print {
   .no-print, nav, header, #toast-container, .modal-overlay, .mobile-bottom-nav, .mobile-sheet-backdrop, .mobile-more-sheet, .mobile-quick-strip, .mobile-calc-sticky-bar, .workflow-stepper, .quick-actions, .reports-toolbar, .live-preview-card, .preset-chips-bar { display: none !important; }
+  html, body { overflow: visible !important; height: auto !important; }
   body { background: #ffffff; }
-  .container, .reports-bento { display: block !important; padding: 0 !important; }
-  main, .tab-content.card { border: none; box-shadow: none; padding: 0; margin: 0; max-width: none; }
+  .container, .reports-bento { display: block !important; height: auto !important; padding: 0 !important; }
+  main, #main-content, .tab-content.card { border: none; box-shadow: none; padding: 0; margin: 0; max-width: none; overflow: visible !important; height: auto !important; direction: rtl !important; }
 }
 </style>
 <link href="manifest.json" rel="manifest"/></head>
@@ -2314,6 +2349,8 @@ tbody tr:hover { background: var(--surface-subtle); }
     if (tabId === 'settings') populateSettingsForm();
 
     if (window.scrollY > 90) window.scrollTo({ top: 0, behavior: 'smooth' });
+    const mainEl = document.getElementById('main-content');
+    if (mainEl && mainEl.scrollTop > 90) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
   }
   window.showTab = showTab;
 
