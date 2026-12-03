@@ -1,8 +1,8 @@
 {
-  "gold_price_tola": 397000,
-  "gold_price_gram": 34036.92,
-  "silver_price_tola": 4838,
-  "silver_price_gram": 414.79,
+  "gold_price_tola": 381298,
+  "gold_price_gram": 32690.68,
+  "silver_price_tola": 4723,
+  "silver_price_gram": 404.92,
   "date": "2026-12-03",
-  "source": "https://gold.pk/ + investify.pk (APGJSA)"
+  "source": "https://www.goldapi.io/"
 }
