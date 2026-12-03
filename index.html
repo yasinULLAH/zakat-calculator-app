@@ -1111,9 +1111,25 @@ tbody tr:hover { background: var(--surface-subtle); }
     position: static;
     height: 100%;
     direction: ltr;
+    padding: 0.4rem 0.48rem 0.55rem;
   }
   nav > * {
     direction: rtl;
+  }
+  nav ul {
+    gap: 0.06rem;
+  }
+  nav ul li.nav-section-label {
+    padding: 0.42rem 0.55rem 0.12rem;
+  }
+  nav ul li button {
+    padding: 0.36rem 0.58rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  body.font-nastaliq nav ul li button {
+    line-height: 1.5;
+    padding: 0.32rem 0.58rem;
   }
   #main-content {
     min-height: 0;
@@ -1123,12 +1139,158 @@ tbody tr:hover { background: var(--surface-subtle); }
     scrollbar-width: thin;
     scrollbar-color: #cbd5e1 transparent;
     scroll-behavior: smooth;
+    padding: 0.65rem 1rem 0.85rem;
   }
   #main-content > * {
     direction: rtl;
   }
+  .tab-content.card {
+    padding: 0.82rem 1.05rem;
+  }
+  .tab-head-bar {
+    padding-bottom: 0.45rem;
+    margin-bottom: 0.65rem;
+  }
+  .sub-panel {
+    padding: 0.65rem 0.85rem;
+  }
+  .sub-panel-title {
+    margin-bottom: 0.42rem;
+  }
+  .real-time-value:empty {
+    display: none;
+  }
+  .info-area {
+    padding: 0.45rem 0.72rem;
+    margin-bottom: 0.55rem;
+  }
+  .workflow-stepper {
+    gap: 0.45rem;
+    margin-bottom: 0.5rem;
+  }
+  .wf-step {
+    padding: 0.4rem 0.6rem;
+  }
+  .quick-actions {
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+  }
+  .quick-action {
+    padding: 0.38rem 0.65rem;
+  }
+  .dashboard-grid {
+    gap: 0.55rem;
+  }
+  .summary-card {
+    padding: 0.62rem 0.85rem;
+  }
+  .dash-progress-card {
+    margin-top: 0.5rem;
+    padding: 0.45rem 0.75rem;
+  }
+  .dash-bento-lower {
+    gap: 0.65rem;
+    margin-top: 0.55rem;
+  }
+  .chart-container,
+  .milestones-panel {
+    padding: 0.68rem 0.82rem;
+  }
+  .chart-stage {
+    height: 195px;
+  }
+  #milestones-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  .milestone-card {
+    padding: 0.48rem 0.6rem;
+  }
+  .milestone-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .calc-form-sections {
+    gap: 0.5rem;
+  }
   .calc-side-panel {
     top: 14px;
+    gap: 0.5rem;
+  }
+  #calculator .deduction-panel .form-group {
+    display: grid;
+    grid-template-columns: auto minmax(180px, 1fr);
+    align-items: center;
+    gap: 0.25rem 0.85rem;
+  }
+  #calculator .deduction-panel .form-group label {
+    margin-bottom: 0;
+  }
+  #calculator .deduction-panel .field-hint {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .table-container {
+    max-height: calc(100vh - 255px);
+  }
+  .reports-toolbar {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 0.55rem;
+  }
+  #reports .chart-stage {
+    height: 220px;
+  }
+  .settings-grid,
+  .settings-extras-grid {
+    gap: 0.65rem;
+  }
+  .settings-extras-grid {
+    margin-top: 0.6rem;
+  }
+  #info .lang-switcher {
+    margin-bottom: 0.6rem;
+  }
+  #info .lang-content.active {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 0.75rem;
+    align-items: start;
+  }
+  #info details {
+    margin-bottom: 0;
+    padding: 0.7rem 0.9rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  #payment-form .form-grid {
+    gap: 0.48rem 0.7rem;
+  }
+  #payment-form .form-group:has(#payment-category),
+  #payment-form .form-group:has(#payment-notes) {
+    grid-column: auto;
+  }
+  #payment-notes {
+    min-height: 36px;
+  }
+}
+
+@media (min-width: 1240px) {
+  #charity-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .miras-left-col {
+    gap: 0.5rem;
+  }
+  .miras-estate-grid {
+    gap: 0.48rem 0.6rem;
+  }
+  .miras-heirs-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.45rem 0.55rem;
   }
 }
 
@@ -1137,6 +1299,7 @@ tbody tr:hover { background: var(--surface-subtle); }
   html, body { overflow: visible !important; height: auto !important; }
   body { background: #ffffff; }
   .container, .reports-bento { display: block !important; height: auto !important; padding: 0 !important; }
+  #info .lang-content.active { display: block !important; }
   main, #main-content, .tab-content.card { border: none; box-shadow: none; padding: 0; margin: 0; max-width: none; overflow: visible !important; height: auto !important; direction: rtl !important; }
 }
 </style>
