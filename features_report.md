@@ -34,7 +34,7 @@
 
 ### 👨‍💻 Created By
 
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 **Yasin Ullah** – Bannu Software Solutions  
 📱 WhatsApp: 0336-1593533  
@@ -42,4 +42,4 @@
 
 *Building practical, privacy-first Islamic financial software for the Muslim Ummah*
 
-&lt;/div&gt;
+</div>

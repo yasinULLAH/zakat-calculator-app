@@ -1,11 +1,11 @@
 # 🕌 زکوٰۃ مینیجر — آپ کی آسان گائیڈ
 
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 **یہ گائیڈ خاص طور پر آپ کے لیے لکھی گئی ہے۔**
 **کوئی مشکل لفظ نہیں، کوئی تکنیکی بات نہیں — صرف آسان اردو اور قدم بہ قدم طریقہ۔**
 
-&lt;/div&gt;
+</div>
 
 ---
 
@@ -62,9 +62,9 @@
 
 | کس کے لیے | براہ راست ڈاؤن لوڈ | کیا ہے |
 |---|---|---|
-| 📱 **Android فون** | [ZakatManager-latest.apk](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FZakatManager-latest.apk) | مکمل اسکرین، انسٹال کے قابل ایپ |
-| 💻 **Windows کمپیوٹر** | [ZakatManager-latest-portable.exe](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FZakatManager-latest-portable.exe) | ایک ہی فائل، کوئی انسٹالیشن نہیں |
-| 🗂️ **تمام ورژن** | [Releases page](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases) | پرانے ورژن اور تفصیلات |
+| 📱 **Android فون** | [ZakatManager-latest.apk](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest.apk) | مکمل اسکرین، انسٹال کے قابل ایپ |
+| 💻 **Windows کمپیوٹر** | [ZakatManager-latest-portable.exe](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest-portable.exe) | ایک ہی فائل، کوئی انسٹالیشن نہیں |
+| 🗂️ **تمام ورژن** | [Releases page](https://github.com/yasinULLAH/zakat-calculator-app/releases) | پرانے ورژن اور تفصیلات |
 
 ### Android فون پر انسٹال کرنے کا طریقہ
 
@@ -88,7 +88,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-1&quot;&gt;&lt;/a&gt;
+<a id="حصہ-1"></a>
 
 ## 1. یہ ایپ کس کے لیے ہے اور کیا فائدہ دیتی ہے
 
@@ -129,7 +129,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-2&quot;&gt;&lt;/a&gt;
+<a id="حصہ-2"></a>
 
 ## 2. پہلی بار استعمال: 10 آسان قدم
 
@@ -189,7 +189,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-3&quot;&gt;&lt;/a&gt;
+<a id="حصہ-3"></a>
 
 ## 3. ایپ کے ہر صفحے کی مکمل سمجھ
 
@@ -409,7 +409,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-4&quot;&gt;&lt;/a&gt;
+<a id="حصہ-4"></a>
 
 ## 4. سال بھر کا مکمل طریقہ — شروع سے آخر تک
 
@@ -424,7 +424,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-5&quot;&gt;&lt;/a&gt;
+<a id="حصہ-5"></a>
 
 ## 5. روزانہ، مہینے اور سالانہ کیا کرنا ہے
 
@@ -436,7 +436,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-6&quot;&gt;&lt;/a&gt;
+<a id="حصہ-6"></a>
 
 ## 6. چار حقیقی مثالیں
 
@@ -455,7 +455,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-7&quot;&gt;&lt;/a&gt;
+<a id="حصہ-7"></a>
 
 ## 7. ایک حصہ دوسرے حصے پر کیسے اثر ڈالتا ہے
 
@@ -472,7 +472,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-8&quot;&gt;&lt;/a&gt;
+<a id="حصہ-8"></a>
 
 ## 8. معلومات کی حفاظتی نقل (بیک اپ) اور 4 ہندسوں کا تالا
 
@@ -498,7 +498,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-9&quot;&gt;&lt;/a&gt;
+<a id="حصہ-9"></a>
 
 ## 9. عام غلطیاں اور ان سے بچنے کا طریقہ
 
@@ -515,7 +515,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-10&quot;&gt;&lt;/a&gt;
+<a id="حصہ-10"></a>
 
 ## 10. کوئی مسئلہ ہو تو کیا کریں
 
@@ -530,7 +530,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-11&quot;&gt;&lt;/a&gt;
+<a id="حصہ-11"></a>
 
 ## 11. بہترین طریقے
 
@@ -545,7 +545,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-12&quot;&gt;&lt;/a&gt;
+<a id="حصہ-12"></a>
 
 ## 12. عام سوالات — ہر وہ سوال جو آپ کے ذہن میں آ سکتا ہے
 
@@ -610,7 +610,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-13&quot;&gt;&lt;/a&gt;
+<a id="حصہ-13"></a>
 
 ## 13. مشکل الفاظ کا آسان مطلب
 
@@ -634,7 +634,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-14&quot;&gt;&lt;/a&gt;
+<a id="حصہ-14"></a>
 
 ## 14. آپ کی روزانہ، ماہانہ اور سالانہ چیک لسٹ
 
@@ -662,7 +662,7 @@
 
 ---
 
-&lt;a id=&quot;حصہ-15&quot;&gt;&lt;/a&gt;
+<a id="حصہ-15"></a>
 
 ## 15. آپ کو کیا فائدہ ہوگا — خلاصہ
 
@@ -680,13 +680,13 @@
 
 ---
 
-&lt;a id=&quot;حصہ-16&quot;&gt;&lt;/a&gt;
+<a id="حصہ-16"></a>
 
 ## 16. مدد اور رابطہ
 
 اگر اس گائیڈ میں کوئی بات سمجھ نہ آئے، یا ایپ میں کوئی مسئلہ ہو، تو رابطہ کریں:
 
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 **یاسین اللہ**
 **بناو سافٹ ویئر سلوشنز**
@@ -694,7 +694,7 @@
 📱 واٹس ایپ: **0336-1593533**
 📧 ای میل: **yasincomps@gmail.com**
 
-&lt;/div&gt;
+</div>
 
 ### رابطہ کرنے سے پہلے
 یہ تین باتیں لکھ کر رکھیں، اس سے مدد جلدی ملے گی:
@@ -704,7 +704,7 @@
 
 ---
 
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 ## 🤲 آخری بات
 
@@ -715,7 +715,7 @@
 
 **🕌 "زکوٰۃ ادا کریں، برکت پائیں"**
 
-&lt;/div&gt;
+</div>
 
 ---
 

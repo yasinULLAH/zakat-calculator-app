@@ -1,34 +1,34 @@
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 # 🕌 زکوٰۃ مینیجر | Zakat Manager
 
 **حساب، ادائیگی کا ریکارڈ اور رپورٹس — سب ایک ہی جگہ**
 **Calculate, record and report your Zakat — all in one place**
 
-[](#)
-[](#)
-[Release](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest)
-[](#)
-[](#-لائسنس--license)
+[![PWA](https://img.shields.io/badge/PWA-Installable-006400?style=flat-square)](#)
+[![Offline](https://img.shields.io/badge/Works-Offline-28a745?style=flat-square)](#)
+[![Release](https://img.shields.io/github/v/release/yasinULLAH/zakat-calculator-app?style=flat-square&label=release)](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest)
+[![Languages](https://img.shields.io/badge/Info-اردو%20%7C%20English%20%7C%20العربية%20%7C%20پښتو-17a2b8?style=flat-square)](#)
+[![License](https://img.shields.io/badge/License-MIT-ffc107?style=flat-square)](#ur-license)
 
-[اردو](#urdu) · [English](#english) · [👨‍👩‍👧 کلائنٹ گائیڈ](https://www.google.com/search?q=CLIENT-README.md) · [📊 Feature Report](https://www.google.com/search?q=FEATURES-REPORT.md)
+[اردو](#urdu) · [English](#english) · [👨‍👩‍👧 کلائنٹ گائیڈ](CLIENT-README.md) · [📊 Feature Report](features_report.md)
 
-&lt;/div&gt;
+</div>
 
 ---
 
-&lt;a id=&quot;download&quot;&gt;&lt;/a&gt;
+<a id="download"></a>
 
 ## 📥 ڈاؤن لوڈ | Download
 
-**تازہ ترین ریلیز / Latest release:** [github.com/yasinULLAH/zakat-calculator-app/releases/latest](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest)
+**تازہ ترین ریلیز / Latest release:** [github.com/yasinULLAH/zakat-calculator-app/releases/latest](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest)
 
 | پلیٹ فارم / Platform | براہ راست ڈاؤن لوڈ / Direct download | تفصیل / Details |
 |---|---|---|
-| 📱 **Android APK** | [ZakatManager-latest.apk](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FZakatManager-latest.apk) | مکمل آف لائن، مکمل اسکرین، انسٹال کے قابل APK (Android 6.0+)۔ / Fully offline, full-screen, installable APK (Android 6.0+). |
-| 💻 **Windows (Portable EXE)** | [ZakatManager-latest-portable.exe](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FZakatManager-latest-portable.exe) | ایک ہی فائل، کوئی انسٹالیشن نہیں، ڈیٹا EXE کے ساتھ `ZakatManagerData` میں۔ / Single file, no installer, data kept in `ZakatManagerData` beside the EXE. |
-| ✅ **Checksums** | [SHA256SUMS.txt](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FSHA256SUMS.txt) | ڈاؤن لوڈ کی تصدیق کے لیے۔ / Verify your download. |
-| 🗂️ **All versions** | [Releases page](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases) | ہر ورژن کے نوٹس اور پرانی فائلیں۔ / Release notes and older files. |
+| 📱 **Android APK** | [ZakatManager-latest.apk](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest.apk) | مکمل آف لائن، مکمل اسکرین، انسٹال کے قابل APK (Android 6.0+)۔ / Fully offline, full-screen, installable APK (Android 6.0+). |
+| 💻 **Windows (Portable EXE)** | [ZakatManager-latest-portable.exe](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest-portable.exe) | ایک ہی فائل، کوئی انسٹالیشن نہیں، ڈیٹا EXE کے ساتھ `ZakatManagerData` میں۔ / Single file, no installer, data kept in `ZakatManagerData` beside the EXE. |
+| ✅ **Checksums** | [SHA256SUMS.txt](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/SHA256SUMS.txt) | ڈاؤن لوڈ کی تصدیق کے لیے۔ / Verify your download. |
+| 🗂️ **All versions** | [Releases page](https://github.com/yasinULLAH/zakat-calculator-app/releases) | ہر ورژن کے نوٹس اور پرانی فائلیں۔ / Release notes and older files. |
 
 > 📴 **APK اور EXE دونوں میں ہر چیز شامل ہے** — فونٹس، آئیکنز، چارٹس، قیمتیں اور آف لائن ہجری تاریخ۔ پہلی بار کھولنے پر بھی انٹرنیٹ کی ضرورت نہیں۔
 > 📴 **Both the APK and EXE contain everything** — fonts, icons, charts, prices and offline Hijri conversion. No internet is needed, not even on the first launch.
@@ -58,7 +58,7 @@
 
 ---
 
-&lt;a id=&quot;glance&quot;&gt;&lt;/a&gt;
+<a id="glance"></a>
 
 ## 🔎 ایک نظر میں | At a Glance
 
@@ -82,11 +82,11 @@
 
 ---
 
-&lt;a id=&quot;urdu&quot;&gt;&lt;/a&gt;
+<a id="urdu"></a>
 
 # 🇵🇰 اردو — مکمل دستاویز
 
-&lt;a id=&quot;ur-intro&quot;&gt;&lt;/a&gt;
+<a id="ur-intro"></a>
 
 ## 1. تعارف
 
@@ -130,7 +130,7 @@
 
 ---
 
-&lt;a id=&quot;ur-glance&quot;&gt;&lt;/a&gt;
+<a id="ur-glance"></a>
 
 ## 2. ایپ کے 12 حصے (ٹیبز)
 
@@ -153,7 +153,7 @@
 
 ---
 
-&lt;a id=&quot;ur-modules&quot;&gt;&lt;/a&gt;
+<a id="ur-modules"></a>
 
 ## 3. ماڈیولز کی مکمل تفصیل
 
@@ -386,7 +386,7 @@
 
 ---
 
-&lt;a id=&quot;ur-rules&quot;&gt;&lt;/a&gt;
+<a id="ur-rules"></a>
 
 ## 4. حساب کے اصول، فارمولے اور مثالیں
 
@@ -451,7 +451,7 @@
 
 ---
 
-&lt;a id=&quot;ur-flow&quot;&gt;&lt;/a&gt;
+<a id="ur-flow"></a>
 
 ## 5. ڈیٹا کا بہاؤ
 
@@ -477,7 +477,7 @@ flowchart TD
 
 ---
 
-&lt;a id=&quot;ur-privacy&quot;&gt;&lt;/a&gt;
+<a id="ur-privacy"></a>
 
 ## 6. رازداری، PIN لاک اور ڈیٹا
 
@@ -511,20 +511,20 @@ flowchart TD
 
 ---
 
-&lt;a id=&quot;ur-install&quot;&gt;&lt;/a&gt;
+<a id="ur-install"></a>
 
 ## 7. صارف کے لیے انسٹالیشن
 
 ### Android APK (مکمل آف لائن، مکمل اسکرین)
 
-1. [ZakatManager-latest.apk](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FZakatManager-latest.apk) ڈاؤن لوڈ کریں۔
+1. [ZakatManager-latest.apk](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest.apk) ڈاؤن لوڈ کریں۔
 2. فائل کھولیں۔ اگر Android پوچھے تو **Install unknown apps** کی اجازت دیں۔
 3. **Install** → **Open** دبائیں۔ ایپ مکمل اسکرین میں کھلے گی، کوئی انٹرنیٹ درکار نہیں۔
 4. نیا ورژن اسی APK پر انسٹال ہو کر پرانا ڈیٹا برقرار رکھتا ہے۔ فون بدلنے سے پہلے **رپورٹس → بیک اپ (JSON)** ضرور لیں۔
 
 ### Windows (Portable EXE)
 
-1. [ZakatManager-latest-portable.exe](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FZakatManager-latest-portable.exe) ڈاؤن لوڈ کریں اور کسی بھی فولڈر میں رکھیں۔
+1. [ZakatManager-latest-portable.exe](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest-portable.exe) ڈاؤن لوڈ کریں اور کسی بھی فولڈر میں رکھیں۔
 2. ڈبل کلک کریں — کوئی انسٹالیشن یا ایڈمن حق نہیں چاہیے۔
 3. ڈیٹا EXE کے ساتھ `ZakatManagerData` فولڈر میں رہتا ہے۔ **F11** یا **Esc** سے فل اسکرین آن/آف کریں۔
 4. Windows SmartScreen انتباہ دے تو **More info → Run anyway** منتخب کریں۔
@@ -537,7 +537,7 @@ flowchart TD
 
 ---
 
-&lt;a id=&quot;ur-dev&quot;&gt;&lt;/a&gt;
+<a id="ur-dev"></a>
 
 ## 8. ڈویلپر سیٹ اپ
 
@@ -592,7 +592,7 @@ npx http-server -p 8000
 
 ---
 
-&lt;a id=&quot;ur-prices&quot;&gt;&lt;/a&gt;
+<a id="ur-prices"></a>
 
 ## 9. خودکار قیمتیں اور تاریخی چارٹ
 
@@ -603,7 +603,7 @@ npx http-server -p 8000
 
 ---
 
-&lt;a id=&quot;ur-ux&quot;&gt;&lt;/a&gt;
+<a id="ur-ux"></a>
 
 ## 10. رسائی، UX اور کی بورڈ شارٹ کٹس
 
@@ -617,7 +617,7 @@ npx http-server -p 8000
 
 ---
 
-&lt;a id=&quot;ur-trouble&quot;&gt;&lt;/a&gt;
+<a id="ur-trouble"></a>
 
 ## 11. مسائل کا حل
 
@@ -636,7 +636,7 @@ npx http-server -p 8000
 
 ---
 
-&lt;a id=&quot;ur-faq&quot;&gt;&lt;/a&gt;
+<a id="ur-faq"></a>
 
 ## 12. عام سوالات
 
@@ -678,7 +678,7 @@ npx http-server -p 8000
 
 ---
 
-&lt;a id=&quot;ur-limits&quot;&gt;&lt;/a&gt;
+<a id="ur-limits"></a>
 
 ## 13. حدود اور روڈ میپ
 
@@ -699,7 +699,7 @@ npx http-server -p 8000
 
 ---
 
-&lt;a id=&quot;ur-contrib&quot;&gt;&lt;/a&gt;
+<a id="ur-contrib"></a>
 
 ## 14. تعاون
 
@@ -717,7 +717,7 @@ git push origin feature/new-feature
 
 ---
 
-&lt;a id=&quot;ur-license&quot;&gt;&lt;/a&gt;
+<a id="ur-license"></a>
 
 ## 15. لائسنس، شکریہ، رابطہ
 
@@ -729,22 +729,22 @@ git push origin feature/new-feature
 
 > ⚠️ **شرعی نوٹ:** یہ ایپ حساب اور ریکارڈ کی سہولت ہے۔ مشکل یا مخصوص شرعی مسائل میں مستند مفتی سے رجوع کریں۔
 
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 **🕌 "زکوٰۃ ادا کریں، برکت پائیں"**
 **"Pay Zakat, Get Blessings"**
 
 Made with ❤️ for the Muslim Ummah
 
-&lt;/div&gt;
+</div>
 
 ---
 
-&lt;a id=&quot;english&quot;&gt;&lt;/a&gt;
+<a id="english"></a>
 
 # 🇬🇧 English — Complete Documentation
 
-&lt;a id=&quot;en-intro&quot;&gt;&lt;/a&gt;
+<a id="en-intro"></a>
 
 ## 1. Introduction
 
@@ -785,7 +785,7 @@ It is more than a calculator. It is a **personal Zakat & Sadaqah register**:
 
 ---
 
-&lt;a id=&quot;en-glance&quot;&gt;&lt;/a&gt;
+<a id="en-glance"></a>
 
 ## 2. The 12 Sections
 
@@ -808,7 +808,7 @@ The collapsible desktop sidebar is organized into 3 groups (on mobile, 4 primary
 
 ---
 
-&lt;a id=&quot;en-modules&quot;&gt;&lt;/a&gt;
+<a id="en-modules"></a>
 
 ## 3. Complete Module Guide
 
@@ -897,7 +897,7 @@ Core Zakat rules and the 8 Quranic categories of recipients in **Urdu, English, 
 
 ---
 
-&lt;a id=&quot;en-rules&quot;&gt;&lt;/a&gt;
+<a id="en-rules"></a>
 
 ## 4. Rules, Formulas and Examples
 
@@ -921,7 +921,7 @@ zakat            = net zakatable × 0.025   (if Nisab met under selected standar
 
 ---
 
-&lt;a id=&quot;en-flow&quot;&gt;&lt;/a&gt;
+<a id="en-flow"></a>
 
 ## 5. Data Flow
 
@@ -947,7 +947,7 @@ flowchart TD
 
 ---
 
-&lt;a id=&quot;en-privacy&quot;&gt;&lt;/a&gt;
+<a id="en-privacy"></a>
 
 ## 6. Privacy, PIN Lock and Data
 
@@ -959,17 +959,17 @@ flowchart TD
 
 ---
 
-&lt;a id=&quot;en-install&quot;&gt;&lt;/a&gt;
+<a id="en-install"></a>
 
 ## 7. Install as an App
 
-- **Android APK:** Download [ZakatManager-latest.apk](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FZakatManager-latest.apk) → allow unknown apps → Install → Open.
-- **Windows Portable EXE:** Download [ZakatManager-latest-portable.exe](https://www.google.com/search?q=https%3A%2F%2Fgithub.com%2FyasinULLAH%2Fzakat-calculator-app%2Freleases%2Flatest%2Fdownload%2FZakatManager-latest-portable.exe) → double-click (data kept in `ZakatManagerData`; press **F11**/**Esc** for fullscreen).
+- **Android APK:** Download [ZakatManager-latest.apk](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest.apk) → allow unknown apps → Install → Open.
+- **Windows Portable EXE:** Download [ZakatManager-latest-portable.exe](https://github.com/yasinULLAH/zakat-calculator-app/releases/latest/download/ZakatManager-latest-portable.exe) → double-click (data kept in `ZakatManagerData`; press **F11**/**Esc** for fullscreen).
 - **Browser PWA:** Chrome/Edge **Install app** or Safari **Share → Add to Home Screen**.
 
 ---
 
-&lt;a id=&quot;en-dev&quot;&gt;&lt;/a&gt;
+<a id="en-dev"></a>
 
 ## 8. Developer Setup
 
@@ -983,7 +983,7 @@ Open `http://localhost:8000`. The core application is self-contained inside `ind
 
 ---
 
-&lt;a id=&quot;en-prices&quot;&gt;&lt;/a&gt;
+<a id="en-prices"></a>
 
 ## 9. Automated Prices & Trend Chart
 
@@ -992,7 +992,7 @@ Open `http://localhost:8000`. The core application is self-contained inside `ind
 
 ---
 
-&lt;a id=&quot;en-ux&quot;&gt;&lt;/a&gt;
+<a id="en-ux"></a>
 
 ## 10. Accessibility, UX & Keyboard Shortcuts
 
@@ -1002,7 +1002,7 @@ Open `http://localhost:8000`. The core application is self-contained inside `ind
 
 ---
 
-&lt;a id=&quot;en-trouble&quot;&gt;&lt;/a&gt;
+<a id="en-trouble"></a>
 
 ## 11. Troubleshooting
 
@@ -1017,7 +1017,7 @@ Open `http://localhost:8000`. The core application is self-contained inside `ind
 
 ---
 
-&lt;a id=&quot;en-faq&quot;&gt;&lt;/a&gt;
+<a id="en-faq"></a>
 
 ## 12. FAQ
 
@@ -1034,7 +1034,7 @@ Open `http://localhost:8000`. The core application is self-contained inside `ind
 
 ---
 
-&lt;a id=&quot;en-limits&quot;&gt;&lt;/a&gt;
+<a id="en-limits"></a>
 
 ## 13. Limitations and Roadmap
 
@@ -1047,7 +1047,7 @@ Open `http://localhost:8000`. The core application is self-contained inside `ind
 
 ---
 
-&lt;a id=&quot;en-contrib&quot;&gt;&lt;/a&gt;
+<a id="en-contrib"></a>
 
 ## 14. Contributing
 
@@ -1062,7 +1062,7 @@ Keep ES6+ style, preserve RTL, mobile, and print layouts, cite sources for relig
 
 ---
 
-&lt;a id=&quot;en-license&quot;&gt;&lt;/a&gt;
+<a id="en-license"></a>
 
 ## 15. License, Credits, Contact
 
@@ -1074,10 +1074,10 @@ Keep ES6+ style, preserve RTL, mobile, and print layouts, cite sources for relig
 
 > ⚠️ **Religious note:** this app is a calculation and record-keeping aid. For complex or specific religious cases, consult a qualified Mufti.
 
-&lt;div align=&quot;center&quot;&gt;
+<div align="center">
 
 **🕌 "Pay Zakat, Get Blessings"**
 
 Made with ❤️ for the Muslim Ummah
 
-&lt;/div&gt;
+</div>
