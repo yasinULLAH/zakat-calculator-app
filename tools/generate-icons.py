@@ -3,11 +3,14 @@ import json
 from PIL import Image
 
 # --- CONFIGURATION ---
+# Paths are resolved from the repo root, so this works from any working directory.
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 # All generated files will be placed in this directory.
-OUTPUT_DIR = 'public'
+OUTPUT_DIR = os.path.join(BASE_DIR, 'public')
 
 # The name of your source logo file.
-INPUT_LOGO = 'logo.png'
+INPUT_LOGO = os.path.join(BASE_DIR, 'assets', 'images', 'logo.png')
 
 # Standard icon sizes required for the manifest.json
 ICON_SIZES = [72, 96, 128, 144, 152, 192, 384, 512]

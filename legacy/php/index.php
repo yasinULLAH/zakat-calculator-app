@@ -2,7 +2,7 @@
 session_start();
 error_reporting(0);
 
-define('DB_FILE', 'zakat_app.sqlite');
+define('DB_FILE', __DIR__ . '/../database/zakat_app.sqlite');
 define('NISAB_GOLD_GRAMS_DEFAULT', 87.48);
 define('NISAB_SILVER_GRAMS_DEFAULT', 612.36);
 define('ZAKAT_RATE', 0.025);

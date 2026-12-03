@@ -10,7 +10,7 @@ header("X-Frame-Options: DENY");
 header("Referrer-Policy: strict-origin-when-cross-origin");
 header("Permissions-Policy: geolocation=(), microphone=(), camera=()"); // Example permissions policy
 // --- Configuration ---
-define('DB_FILE', './zakat_app_final_data.sqlite'); // Use a distinct name
+define('DB_FILE', __DIR__ . '/../../database/zakat_app_final_data.sqlite'); // Use a distinct name
 define('GOLD_NISAB_TOLAS', 7.5);
 define('SILVER_NISAB_TOLAS', 52.5);
 define('TOLA_TO_GRAMS', 11.664);

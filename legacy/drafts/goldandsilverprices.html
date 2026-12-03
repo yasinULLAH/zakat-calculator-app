@@ -5,7 +5,7 @@
 <p>Last Updated: <span id="lastUpdated">N/A</span></p>
 
 <script>
-    const HISTORY_FILE_URL = 'prices-history.json'; // Path to your history file in the same repo
+    const HISTORY_FILE_URL = '../../prices-history.json'; // Repo-root data file (page lives in legacy/drafts/)
 
     async function fetchAndDisplayPrices() {
         const goldPriceElement = document.getElementById('goldPrice');

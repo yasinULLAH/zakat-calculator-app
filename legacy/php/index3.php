@@ -7,7 +7,7 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 error_reporting(E_ALL);
 date_default_timezone_set('Asia/Karachi');
-define('DB_FILE', __DIR__ . '/zakat_app.sqlite');
+define('DB_FILE', __DIR__ . '/../database/zakat_app.sqlite');
 define('APP_NAME', 'Personal Zakat Calculator');
 define('ADMIN_USERNAME', 'admin');
 define('ADMIN_PASSWORD', 'password123');

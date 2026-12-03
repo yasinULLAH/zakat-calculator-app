@@ -7,7 +7,7 @@ class Zakat {
 
     public function __construct() {
         try {
-            $this->db = new PDO('sqlite:zakat.db');
+            $this->db = new PDO('sqlite:' . __DIR__ . '/../../database/zakat.db');
             $this->db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $this->initializeDatabase();
         } catch (PDOException $e) {

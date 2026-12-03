@@ -10,6 +10,7 @@ const LATEST_FILE_PATH = path.join(process.cwd(), 'data', 'prices.json');
 
 const GRAMS_PER_TOLA = 11.6638038; // standard tola weight
 const MAX_SOURCE_AGE_DAYS = 2; // reject the source if its "As on" date is older than this
+const HISTORY_RETENTION_DAYS = 365; // rolling window: older entries are pruned on every run
 
 const MONTHS = {
     jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
@@ -143,11 +144,29 @@ async function fetchAndSaveDailyPrices() {
         const lastEntry = history.length > 0 ? history[history.length - 1] : null;
         if (!lastEntry || dailyPrice.date > lastEntry.date) {
             history.push(dailyPrice);
-            fs.writeFileSync(HISTORY_FILE_PATH, JSON.stringify(history, null, 2), 'utf8');
-            console.log(`Appended ${dailyPrice.date} to prices-history.json (${history.length} entries total).`);
+            console.log(`Appended ${dailyPrice.date} to prices-history.json.`);
             historyUpdated = true;
         } else {
-            console.log(`prices-history.json already contains ${dailyPrice.date}; no history change needed.`);
+            console.log(`prices-history.json already contains ${dailyPrice.date}; no entry added.`);
+        }
+
+        // Keep the file bounded: drop anything outside the rolling retention window.
+        const cutoffDate = new Date(Date.parse(dailyPrice.date) - HISTORY_RETENTION_DAYS * 86400000)
+            .toISOString()
+            .slice(0, 10);
+        const prunedHistory = history.filter(entry => entry.date >= cutoffDate);
+        if (prunedHistory.length !== history.length) {
+            console.log(
+                `Pruned ${history.length - prunedHistory.length} entr(ies) older than ${cutoffDate} ` +
+                `(retention: ${HISTORY_RETENTION_DAYS} days).`
+            );
+            history = prunedHistory;
+            historyUpdated = true;
+        }
+
+        if (historyUpdated) {
+            fs.writeFileSync(HISTORY_FILE_PATH, JSON.stringify(history, null, 2), 'utf8');
+            console.log(`prices-history.json now holds ${history.length} entr(ies): ${history[0].date} .. ${history[history.length - 1].date}`);
         }
 
         // --- data/prices.json: latest snapshot consumed by index4.php ---

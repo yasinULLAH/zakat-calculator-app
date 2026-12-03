@@ -2,7 +2,7 @@
 session_start();
 error_reporting(0);
 
-define('DATA_DIR', __DIR__ . '/data');
+define('DATA_DIR', dirname(__DIR__, 2) . '/data'); // shared repo-root data dir (written by the price workflow)
 define('USERS_FILE', DATA_DIR . '/users.json');
 define('PRICES_FILE', DATA_DIR . '/prices.json');
 define('HISTORY_DIR', DATA_DIR . '/history');

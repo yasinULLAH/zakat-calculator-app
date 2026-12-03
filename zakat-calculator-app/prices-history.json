@@ -1,16 +1,2550 @@
 [
   {
-    "date": "2025-07-15",
-    "gold": 357546,
-    "silver": 4093,
+    "date": "2025-12-03",
+    "gold": 447360,
+    "silver": 6167,
     "unit": "PKR per Tola",
-    "timestamp": "15/07/2025, 2:37:35 pm"
+    "timestamp": "03/12/2025, 6:06:09 am"
   },
   {
-    "date": "2025-07-16",
-    "gold": 356546,
-    "silver": 4078,
+    "date": "2025-12-04",
+    "gold": 442771,
+    "silver": 6101,
     "unit": "PKR per Tola",
-    "timestamp": "16/07/2025, 6:09:36 am"
+    "timestamp": "04/12/2025, 6:05:30 am"
+  },
+  {
+    "date": "2025-12-05",
+    "gold": 442594,
+    "silver": 6112,
+    "unit": "PKR per Tola",
+    "timestamp": "05/12/2025, 6:06:20 am"
+  },
+  {
+    "date": "2025-12-06",
+    "gold": 445431,
+    "silver": 6040,
+    "unit": "PKR per Tola",
+    "timestamp": "06/12/2025, 6:02:42 am"
+  },
+  {
+    "date": "2025-12-07",
+    "gold": 441216,
+    "silver": 6128,
+    "unit": "PKR per Tola",
+    "timestamp": "07/12/2025, 6:12:14 am"
+  },
+  {
+    "date": "2025-12-08",
+    "gold": 441216,
+    "silver": 6128,
+    "unit": "PKR per Tola",
+    "timestamp": "08/12/2025, 6:06:07 am"
+  },
+  {
+    "date": "2025-12-09",
+    "gold": 440835,
+    "silver": 6126,
+    "unit": "PKR per Tola",
+    "timestamp": "09/12/2025, 6:05:38 am"
+  },
+  {
+    "date": "2025-12-10",
+    "gold": 443637,
+    "silver": 6136,
+    "unit": "PKR per Tola",
+    "timestamp": "10/12/2025, 6:07:24 am"
+  },
+  {
+    "date": "2025-12-11",
+    "gold": 442797,
+    "silver": 6342,
+    "unit": "PKR per Tola",
+    "timestamp": "11/12/2025, 6:08:14 am"
+  },
+  {
+    "date": "2025-12-12",
+    "gold": 444687,
+    "silver": 6440,
+    "unit": "PKR per Tola",
+    "timestamp": "12/12/2025, 6:08:06 am"
+  },
+  {
+    "date": "2025-12-13",
+    "gold": 449843,
+    "silver": 6728,
+    "unit": "PKR per Tola",
+    "timestamp": "13/12/2025, 6:03:24 am"
+  },
+  {
+    "date": "2025-12-14",
+    "gold": 449388,
+    "silver": 6429,
+    "unit": "PKR per Tola",
+    "timestamp": "14/12/2025, 6:12:39 am"
+  },
+  {
+    "date": "2025-12-15",
+    "gold": 451736,
+    "silver": 6508,
+    "unit": "PKR per Tola",
+    "timestamp": "15/12/2025, 6:09:54 am"
+  },
+  {
+    "date": "2025-12-16",
+    "gold": 451398,
+    "silver": 6501,
+    "unit": "PKR per Tola",
+    "timestamp": "16/12/2025, 6:08:37 am"
+  },
+  {
+    "date": "2025-12-17",
+    "gold": 451152,
+    "silver": 6649,
+    "unit": "PKR per Tola",
+    "timestamp": "17/12/2025, 6:02:59 am"
+  },
+  {
+    "date": "2025-12-18",
+    "gold": 451881,
+    "silver": 6660,
+    "unit": "PKR per Tola",
+    "timestamp": "18/12/2025, 6:04:53 am"
+  },
+  {
+    "date": "2025-12-19",
+    "gold": 455037,
+    "silver": 6979,
+    "unit": "PKR per Tola",
+    "timestamp": "19/12/2025, 6:08:13 am"
+  },
+  {
+    "date": "2025-12-20",
+    "gold": 457804,
+    "silver": 6910,
+    "unit": "PKR per Tola",
+    "timestamp": "20/12/2025, 6:03:30 am"
+  },
+  {
+    "date": "2025-12-21",
+    "gold": 456490,
+    "silver": 7056,
+    "unit": "PKR per Tola",
+    "timestamp": "21/12/2025, 6:12:11 am"
+  },
+  {
+    "date": "2025-12-22",
+    "gold": 455477,
+    "silver": 7050,
+    "unit": "PKR per Tola",
+    "timestamp": "22/12/2025, 6:10:50 am"
+  },
+  {
+    "date": "2025-12-23",
+    "gold": 466069,
+    "silver": 7219,
+    "unit": "PKR per Tola",
+    "timestamp": "23/12/2025, 6:07:45 am"
+  },
+  {
+    "date": "2025-12-24",
+    "gold": 466069,
+    "silver": 7219,
+    "unit": "PKR per Tola",
+    "timestamp": "24/12/2025, 6:07:10 am"
+  },
+  {
+    "date": "2025-12-25",
+    "gold": 469357,
+    "silver": 7397,
+    "unit": "PKR per Tola",
+    "timestamp": "25/12/2025, 6:07:38 am"
+  },
+  {
+    "date": "2025-12-26",
+    "gold": 469886,
+    "silver": 7531,
+    "unit": "PKR per Tola",
+    "timestamp": "26/12/2025, 6:07:50 am"
+  },
+  {
+    "date": "2025-12-27",
+    "gold": 470171,
+    "silver": 7553,
+    "unit": "PKR per Tola",
+    "timestamp": "27/12/2025, 6:06:01 am"
+  },
+  {
+    "date": "2025-12-28",
+    "gold": 476288,
+    "silver": 8015,
+    "unit": "PKR per Tola",
+    "timestamp": "28/12/2025, 6:16:01 am"
+  },
+  {
+    "date": "2025-12-29",
+    "gold": 475602,
+    "silver": 8312,
+    "unit": "PKR per Tola",
+    "timestamp": "29/12/2025, 6:13:42 am"
+  },
+  {
+    "date": "2025-12-30",
+    "gold": 475692,
+    "silver": 8317,
+    "unit": "PKR per Tola",
+    "timestamp": "30/12/2025, 6:08:20 am"
+  },
+  {
+    "date": "2025-12-31",
+    "gold": 455957,
+    "silver": 7619,
+    "unit": "PKR per Tola",
+    "timestamp": "31/12/2025, 6:09:19 am"
+  },
+  {
+    "date": "2026-01-01",
+    "gold": 459512,
+    "silver": 8087,
+    "unit": "PKR per Tola",
+    "timestamp": "01/01/2026, 6:15:58 am"
+  },
+  {
+    "date": "2026-01-02",
+    "gold": 453775,
+    "silver": 7529,
+    "unit": "PKR per Tola",
+    "timestamp": "02/01/2026, 6:09:39 am"
+  },
+  {
+    "date": "2026-01-03",
+    "gold": 452933,
+    "silver": 7485,
+    "unit": "PKR per Tola",
+    "timestamp": "03/01/2026, 6:05:25 am"
+  },
+  {
+    "date": "2026-01-04",
+    "gold": 453786,
+    "silver": 7570,
+    "unit": "PKR per Tola",
+    "timestamp": "04/01/2026, 6:16:47 am"
+  },
+  {
+    "date": "2026-01-05",
+    "gold": 454334,
+    "silver": 7634,
+    "unit": "PKR per Tola",
+    "timestamp": "05/01/2026, 6:15:37 am"
+  },
+  {
+    "date": "2026-01-06",
+    "gold": 454189,
+    "silver": 7637,
+    "unit": "PKR per Tola",
+    "timestamp": "06/01/2026, 6:09:33 am"
+  },
+  {
+    "date": "2026-01-07",
+    "gold": 466485,
+    "silver": 8093,
+    "unit": "PKR per Tola",
+    "timestamp": "07/01/2026, 6:10:12 am"
+  },
+  {
+    "date": "2026-01-08",
+    "gold": 473356,
+    "silver": 8510,
+    "unit": "PKR per Tola",
+    "timestamp": "08/01/2026, 6:09:52 am"
+  },
+  {
+    "date": "2026-01-09",
+    "gold": 470789,
+    "silver": 8318,
+    "unit": "PKR per Tola",
+    "timestamp": "09/01/2026, 6:10:17 am"
+  },
+  {
+    "date": "2026-01-10",
+    "gold": 470218,
+    "silver": 8026,
+    "unit": "PKR per Tola",
+    "timestamp": "10/01/2026, 6:07:45 am"
+  },
+  {
+    "date": "2026-01-11",
+    "gold": 473172,
+    "silver": 8384,
+    "unit": "PKR per Tola",
+    "timestamp": "11/01/2026, 6:16:36 am"
+  },
+  {
+    "date": "2026-01-12",
+    "gold": 473172,
+    "silver": 8384,
+    "unit": "PKR per Tola",
+    "timestamp": "12/01/2026, 6:13:18 am"
+  },
+  {
+    "date": "2026-01-13",
+    "gold": 473797,
+    "silver": 8395,
+    "unit": "PKR per Tola",
+    "timestamp": "13/01/2026, 6:06:36 am"
+  },
+  {
+    "date": "2026-01-14",
+    "gold": 483956,
+    "silver": 9019,
+    "unit": "PKR per Tola",
+    "timestamp": "14/01/2026, 6:12:50 am"
+  },
+  {
+    "date": "2026-01-15",
+    "gold": 483918,
+    "silver": 9329,
+    "unit": "PKR per Tola",
+    "timestamp": "15/01/2026, 6:08:31 am"
+  },
+  {
+    "date": "2026-01-16",
+    "gold": 484151,
+    "silver": 9562,
+    "unit": "PKR per Tola",
+    "timestamp": "16/01/2026, 6:10:18 am"
+  },
+  {
+    "date": "2026-01-17",
+    "gold": 482790,
+    "silver": 9544,
+    "unit": "PKR per Tola",
+    "timestamp": "17/01/2026, 6:07:14 am"
+  },
+  {
+    "date": "2026-01-18",
+    "gold": 481390,
+    "silver": 9312,
+    "unit": "PKR per Tola",
+    "timestamp": "18/01/2026, 6:15:38 am"
+  },
+  {
+    "date": "2026-01-19",
+    "gold": 482055,
+    "silver": 9447,
+    "unit": "PKR per Tola",
+    "timestamp": "19/01/2026, 6:14:24 am"
+  },
+  {
+    "date": "2026-01-20",
+    "gold": 481720,
+    "silver": 9447,
+    "unit": "PKR per Tola",
+    "timestamp": "20/01/2026, 6:09:49 am"
+  },
+  {
+    "date": "2026-01-21",
+    "gold": 498049,
+    "silver": 9869,
+    "unit": "PKR per Tola",
+    "timestamp": "21/01/2026, 6:11:54 am"
+  },
+  {
+    "date": "2026-01-22",
+    "gold": 498049,
+    "silver": 9869,
+    "unit": "PKR per Tola",
+    "timestamp": "22/01/2026, 6:12:02 am"
+  },
+  {
+    "date": "2026-01-23",
+    "gold": 506741,
+    "silver": 9795,
+    "unit": "PKR per Tola",
+    "timestamp": "23/01/2026, 6:11:01 am"
+  },
+  {
+    "date": "2026-01-24",
+    "gold": 511291,
+    "silver": 10047,
+    "unit": "PKR per Tola",
+    "timestamp": "24/01/2026, 6:07:59 am"
+  },
+  {
+    "date": "2026-01-25",
+    "gold": 521874,
+    "silver": 10538,
+    "unit": "PKR per Tola",
+    "timestamp": "25/01/2026, 6:17:32 am"
+  },
+  {
+    "date": "2026-01-27",
+    "gold": 522257,
+    "silver": 10826,
+    "unit": "PKR per Tola",
+    "timestamp": "27/01/2026, 6:15:40 am"
+  },
+  {
+    "date": "2026-01-28",
+    "gold": 533905,
+    "silver": 11992,
+    "unit": "PKR per Tola",
+    "timestamp": "28/01/2026, 6:11:18 am"
+  },
+  {
+    "date": "2026-01-29",
+    "gold": 533307,
+    "silver": 11317,
+    "unit": "PKR per Tola",
+    "timestamp": "29/01/2026, 6:21:22 am"
+  },
+  {
+    "date": "2026-01-30",
+    "gold": 554958,
+    "silver": 12000,
+    "unit": "PKR per Tola",
+    "timestamp": "30/01/2026, 6:20:58 am"
+  },
+  {
+    "date": "2026-01-31",
+    "gold": 550486,
+    "silver": 11730,
+    "unit": "PKR per Tola",
+    "timestamp": "31/01/2026, 6:18:01 am"
+  },
+  {
+    "date": "2026-02-01",
+    "gold": 522131,
+    "silver": 9831,
+    "unit": "PKR per Tola",
+    "timestamp": "01/02/2026, 6:44:48 am"
+  },
+  {
+    "date": "2026-02-02",
+    "gold": 510067,
+    "silver": 8919,
+    "unit": "PKR per Tola",
+    "timestamp": "02/02/2026, 6:25:19 am"
+  },
+  {
+    "date": "2026-02-03",
+    "gold": 509916,
+    "silver": 8943,
+    "unit": "PKR per Tola",
+    "timestamp": "03/02/2026, 6:25:37 am"
+  },
+  {
+    "date": "2026-02-04",
+    "gold": 489359,
+    "silver": 8230,
+    "unit": "PKR per Tola",
+    "timestamp": "04/02/2026, 6:21:17 am"
+  },
+  {
+    "date": "2026-02-05",
+    "gold": 519279,
+    "silver": 9112,
+    "unit": "PKR per Tola",
+    "timestamp": "05/02/2026, 6:21:16 am"
+  },
+  {
+    "date": "2026-02-06",
+    "gold": 513454,
+    "silver": 8933,
+    "unit": "PKR per Tola",
+    "timestamp": "06/02/2026, 6:21:44 am"
+  },
+  {
+    "date": "2026-02-07",
+    "gold": 518899,
+    "silver": 8012,
+    "unit": "PKR per Tola",
+    "timestamp": "07/02/2026, 6:20:24 am"
+  },
+  {
+    "date": "2026-02-08",
+    "gold": 519446,
+    "silver": 8148,
+    "unit": "PKR per Tola",
+    "timestamp": "08/02/2026, 6:57:24 am"
+  },
+  {
+    "date": "2026-02-09",
+    "gold": 519446,
+    "silver": 8148,
+    "unit": "PKR per Tola",
+    "timestamp": "09/02/2026, 6:27:16 am"
+  },
+  {
+    "date": "2026-02-10",
+    "gold": 519226,
+    "silver": 8143,
+    "unit": "PKR per Tola",
+    "timestamp": "10/02/2026, 6:50:20 am"
+  },
+  {
+    "date": "2026-02-11",
+    "gold": 531397,
+    "silver": 8747,
+    "unit": "PKR per Tola",
+    "timestamp": "11/02/2026, 6:46:55 am"
+  },
+  {
+    "date": "2026-02-12",
+    "gold": 526151,
+    "silver": 8424,
+    "unit": "PKR per Tola",
+    "timestamp": "12/02/2026, 6:27:27 am"
+  },
+  {
+    "date": "2026-02-13",
+    "gold": 531823,
+    "silver": 8777,
+    "unit": "PKR per Tola",
+    "timestamp": "13/02/2026, 6:29:34 am"
+  },
+  {
+    "date": "2026-02-14",
+    "gold": 518609,
+    "silver": 7980,
+    "unit": "PKR per Tola",
+    "timestamp": "14/02/2026, 6:21:40 am"
+  },
+  {
+    "date": "2026-02-15",
+    "gold": 525236,
+    "silver": 8169,
+    "unit": "PKR per Tola",
+    "timestamp": "15/02/2026, 6:29:31 am"
+  },
+  {
+    "date": "2026-02-16",
+    "gold": 527839,
+    "silver": 8103,
+    "unit": "PKR per Tola",
+    "timestamp": "16/02/2026, 6:25:28 am"
+  },
+  {
+    "date": "2026-02-17",
+    "gold": 528297,
+    "silver": 8109,
+    "unit": "PKR per Tola",
+    "timestamp": "17/02/2026, 6:24:52 am"
+  },
+  {
+    "date": "2026-02-18",
+    "gold": 522538,
+    "silver": 7999,
+    "unit": "PKR per Tola",
+    "timestamp": "18/02/2026, 6:27:37 am"
+  },
+  {
+    "date": "2026-02-19",
+    "gold": 510068,
+    "silver": 7670,
+    "unit": "PKR per Tola",
+    "timestamp": "19/02/2026, 6:26:53 am"
+  },
+  {
+    "date": "2026-02-20",
+    "gold": 523533,
+    "silver": 8127,
+    "unit": "PKR per Tola",
+    "timestamp": "20/02/2026, 6:22:26 am"
+  },
+  {
+    "date": "2026-02-21",
+    "gold": 523533,
+    "silver": 8127,
+    "unit": "PKR per Tola",
+    "timestamp": "21/02/2026, 6:20:29 am"
+  },
+  {
+    "date": "2026-02-22",
+    "gold": 530386,
+    "silver": 8631,
+    "unit": "PKR per Tola",
+    "timestamp": "22/02/2026, 6:25:58 am"
+  },
+  {
+    "date": "2026-02-23",
+    "gold": 533010,
+    "silver": 8823,
+    "unit": "PKR per Tola",
+    "timestamp": "23/02/2026, 6:25:16 am"
+  },
+  {
+    "date": "2026-02-24",
+    "gold": 533690,
+    "silver": 8835,
+    "unit": "PKR per Tola",
+    "timestamp": "24/02/2026, 6:24:01 am"
+  },
+  {
+    "date": "2026-02-25",
+    "gold": 544889,
+    "silver": 9071,
+    "unit": "PKR per Tola",
+    "timestamp": "25/02/2026, 6:27:01 am"
+  },
+  {
+    "date": "2026-02-26",
+    "gold": 538178,
+    "silver": 9142,
+    "unit": "PKR per Tola",
+    "timestamp": "26/02/2026, 6:23:29 am"
+  },
+  {
+    "date": "2026-02-27",
+    "gold": 546400,
+    "silver": 9519,
+    "unit": "PKR per Tola",
+    "timestamp": "27/02/2026, 6:20:59 am"
+  },
+  {
+    "date": "2026-02-28",
+    "gold": 542127,
+    "silver": 9094,
+    "unit": "PKR per Tola",
+    "timestamp": "28/02/2026, 6:15:34 am"
+  },
+  {
+    "date": "2026-03-01",
+    "gold": 547607,
+    "silver": 9769,
+    "unit": "PKR per Tola",
+    "timestamp": "01/03/2026, 6:43:17 am"
+  },
+  {
+    "date": "2026-03-02",
+    "gold": 552880,
+    "silver": 9822,
+    "unit": "PKR per Tola",
+    "timestamp": "02/03/2026, 6:23:18 am"
+  },
+  {
+    "date": "2026-03-03",
+    "gold": 552331,
+    "silver": 9808,
+    "unit": "PKR per Tola",
+    "timestamp": "03/03/2026, 6:26:04 am"
+  },
+  {
+    "date": "2026-03-04",
+    "gold": 554034,
+    "silver": 9126,
+    "unit": "PKR per Tola",
+    "timestamp": "04/03/2026, 6:21:18 am"
+  },
+  {
+    "date": "2026-03-05",
+    "gold": 534569,
+    "silver": 8643,
+    "unit": "PKR per Tola",
+    "timestamp": "05/03/2026, 6:23:27 am"
+  },
+  {
+    "date": "2026-03-06",
+    "gold": 538952,
+    "silver": 8749,
+    "unit": "PKR per Tola",
+    "timestamp": "06/03/2026, 6:25:44 am"
+  },
+  {
+    "date": "2026-03-07",
+    "gold": 531266,
+    "silver": 8553,
+    "unit": "PKR per Tola",
+    "timestamp": "07/03/2026, 6:18:23 am"
+  },
+  {
+    "date": "2026-03-08",
+    "gold": 537931,
+    "silver": 8792,
+    "unit": "PKR per Tola",
+    "timestamp": "08/03/2026, 6:24:50 am"
+  },
+  {
+    "date": "2026-03-09",
+    "gold": 541512,
+    "silver": 8846,
+    "unit": "PKR per Tola",
+    "timestamp": "09/03/2026, 6:24:27 am"
+  },
+  {
+    "date": "2026-03-10",
+    "gold": 540837,
+    "silver": 8841,
+    "unit": "PKR per Tola",
+    "timestamp": "10/03/2026, 6:19:02 am"
+  },
+  {
+    "date": "2026-03-11",
+    "gold": 535858,
+    "silver": 8866,
+    "unit": "PKR per Tola",
+    "timestamp": "11/03/2026, 6:19:27 am"
+  },
+  {
+    "date": "2026-03-12",
+    "gold": 547482,
+    "silver": 9373,
+    "unit": "PKR per Tola",
+    "timestamp": "12/03/2026, 6:19:29 am"
+  },
+  {
+    "date": "2026-03-13",
+    "gold": 541199,
+    "silver": 8901,
+    "unit": "PKR per Tola",
+    "timestamp": "13/03/2026, 6:23:15 am"
+  },
+  {
+    "date": "2026-03-14",
+    "gold": 537188,
+    "silver": 8921,
+    "unit": "PKR per Tola",
+    "timestamp": "14/03/2026, 6:21:10 am"
+  },
+  {
+    "date": "2026-03-15",
+    "gold": 527199,
+    "silver": 8407,
+    "unit": "PKR per Tola",
+    "timestamp": "15/03/2026, 6:46:20 am"
+  },
+  {
+    "date": "2026-03-16",
+    "gold": 525074,
+    "silver": 8433,
+    "unit": "PKR per Tola",
+    "timestamp": "16/03/2026, 6:48:07 am"
+  },
+  {
+    "date": "2026-03-17",
+    "gold": 525918,
+    "silver": 8446,
+    "unit": "PKR per Tola",
+    "timestamp": "17/03/2026, 6:25:28 am"
+  },
+  {
+    "date": "2026-03-18",
+    "gold": 521549,
+    "silver": 8400,
+    "unit": "PKR per Tola",
+    "timestamp": "18/03/2026, 6:28:33 am"
+  },
+  {
+    "date": "2026-03-19",
+    "gold": 522827,
+    "silver": 8288,
+    "unit": "PKR per Tola",
+    "timestamp": "19/03/2026, 6:28:45 am"
+  },
+  {
+    "date": "2026-03-20",
+    "gold": 508863,
+    "silver": 8021,
+    "unit": "PKR per Tola",
+    "timestamp": "20/03/2026, 6:24:09 am"
+  },
+  {
+    "date": "2026-03-21",
+    "gold": 478903,
+    "silver": 7256,
+    "unit": "PKR per Tola",
+    "timestamp": "21/03/2026, 6:19:27 am"
+  },
+  {
+    "date": "2026-03-22",
+    "gold": 476352,
+    "silver": 7251,
+    "unit": "PKR per Tola",
+    "timestamp": "22/03/2026, 6:28:51 am"
+  },
+  {
+    "date": "2026-03-23",
+    "gold": 470369,
+    "silver": 7109,
+    "unit": "PKR per Tola",
+    "timestamp": "23/03/2026, 6:28:39 am"
+  },
+  {
+    "date": "2026-03-24",
+    "gold": 470116,
+    "silver": 7110,
+    "unit": "PKR per Tola",
+    "timestamp": "24/03/2026, 6:22:38 am"
+  },
+  {
+    "date": "2026-03-25",
+    "gold": 455174,
+    "silver": 7068,
+    "unit": "PKR per Tola",
+    "timestamp": "25/03/2026, 6:26:55 am"
+  },
+  {
+    "date": "2026-03-26",
+    "gold": 462470,
+    "silver": 7324,
+    "unit": "PKR per Tola",
+    "timestamp": "26/03/2026, 6:46:04 am"
+  },
+  {
+    "date": "2026-03-27",
+    "gold": 476781,
+    "silver": 7589,
+    "unit": "PKR per Tola",
+    "timestamp": "27/03/2026, 6:46:38 am"
+  },
+  {
+    "date": "2026-03-28",
+    "gold": 463991,
+    "silver": 7162,
+    "unit": "PKR per Tola",
+    "timestamp": "28/03/2026, 6:26:12 am"
+  },
+  {
+    "date": "2026-03-29",
+    "gold": 473214,
+    "silver": 7412,
+    "unit": "PKR per Tola",
+    "timestamp": "29/03/2026, 6:48:50 am"
+  },
+  {
+    "date": "2026-03-30",
+    "gold": 471436,
+    "silver": 7305,
+    "unit": "PKR per Tola",
+    "timestamp": "30/03/2026, 6:51:06 am"
+  },
+  {
+    "date": "2026-03-31",
+    "gold": 472383,
+    "silver": 7311,
+    "unit": "PKR per Tola",
+    "timestamp": "31/03/2026, 6:48:14 am"
+  },
+  {
+    "date": "2026-04-01",
+    "gold": 476986,
+    "silver": 7449,
+    "unit": "PKR per Tola",
+    "timestamp": "01/04/2026, 6:55:10 am"
+  },
+  {
+    "date": "2026-04-02",
+    "gold": 500283,
+    "silver": 7919,
+    "unit": "PKR per Tola",
+    "timestamp": "02/04/2026, 6:44:06 am"
+  },
+  {
+    "date": "2026-04-03",
+    "gold": 487347,
+    "silver": 7519,
+    "unit": "PKR per Tola",
+    "timestamp": "03/04/2026, 6:45:58 am"
+  },
+  {
+    "date": "2026-04-04",
+    "gold": 487347,
+    "silver": 7519,
+    "unit": "PKR per Tola",
+    "timestamp": "04/04/2026, 6:27:21 am"
+  },
+  {
+    "date": "2026-04-05",
+    "gold": 487961,
+    "silver": 7619,
+    "unit": "PKR per Tola",
+    "timestamp": "05/04/2026, 6:50:38 am"
+  },
+  {
+    "date": "2026-04-06",
+    "gold": 489473,
+    "silver": 7642,
+    "unit": "PKR per Tola",
+    "timestamp": "06/04/2026, 6:51:33 am"
+  },
+  {
+    "date": "2026-04-07",
+    "gold": 488145,
+    "silver": 7619,
+    "unit": "PKR per Tola",
+    "timestamp": "07/04/2026, 6:48:15 am"
+  },
+  {
+    "date": "2026-04-08",
+    "gold": 487948,
+    "silver": 7593,
+    "unit": "PKR per Tola",
+    "timestamp": "08/04/2026, 6:48:35 am"
+  },
+  {
+    "date": "2026-04-09",
+    "gold": 486538,
+    "silver": 7463,
+    "unit": "PKR per Tola",
+    "timestamp": "09/04/2026, 6:28:03 am"
+  },
+  {
+    "date": "2026-04-10",
+    "gold": 497084,
+    "silver": 7893,
+    "unit": "PKR per Tola",
+    "timestamp": "10/04/2026, 6:51:51 am"
+  },
+  {
+    "date": "2026-04-11",
+    "gold": 500630,
+    "silver": 7923,
+    "unit": "PKR per Tola",
+    "timestamp": "11/04/2026, 6:43:42 am"
+  },
+  {
+    "date": "2026-04-12",
+    "gold": 497500,
+    "silver": 7934,
+    "unit": "PKR per Tola",
+    "timestamp": "12/04/2026, 6:55:06 am"
+  },
+  {
+    "date": "2026-04-13",
+    "gold": 496639,
+    "silver": 7946,
+    "unit": "PKR per Tola",
+    "timestamp": "13/04/2026, 7:00:06 am"
+  },
+  {
+    "date": "2026-04-14",
+    "gold": 492266,
+    "silver": 7740,
+    "unit": "PKR per Tola",
+    "timestamp": "14/04/2026, 6:54:18 am"
+  },
+  {
+    "date": "2026-04-15",
+    "gold": 492266,
+    "silver": 7740,
+    "unit": "PKR per Tola",
+    "timestamp": "15/04/2026, 6:51:12 am"
+  },
+  {
+    "date": "2026-04-16",
+    "gold": 502185,
+    "silver": 8266,
+    "unit": "PKR per Tola",
+    "timestamp": "16/04/2026, 6:59:15 am"
+  },
+  {
+    "date": "2026-04-17",
+    "gold": 501788,
+    "silver": 8290,
+    "unit": "PKR per Tola",
+    "timestamp": "17/04/2026, 6:55:09 am"
+  },
+  {
+    "date": "2026-04-18",
+    "gold": 502114,
+    "silver": 8246,
+    "unit": "PKR per Tola",
+    "timestamp": "18/04/2026, 6:46:43 am"
+  },
+  {
+    "date": "2026-04-19",
+    "gold": 508598,
+    "silver": 8597,
+    "unit": "PKR per Tola",
+    "timestamp": "19/04/2026, 6:59:07 am"
+  },
+  {
+    "date": "2026-04-20",
+    "gold": 504930,
+    "silver": 8453,
+    "unit": "PKR per Tola",
+    "timestamp": "20/04/2026, 7:00:22 am"
+  },
+  {
+    "date": "2026-04-21",
+    "gold": 505384,
+    "silver": 8450,
+    "unit": "PKR per Tola",
+    "timestamp": "21/04/2026, 6:56:01 am"
+  },
+  {
+    "date": "2026-04-22",
+    "gold": 501450,
+    "silver": 8342,
+    "unit": "PKR per Tola",
+    "timestamp": "22/04/2026, 6:54:30 am"
+  },
+  {
+    "date": "2026-04-23",
+    "gold": 495138,
+    "silver": 8042,
+    "unit": "PKR per Tola",
+    "timestamp": "23/04/2026, 6:58:49 am"
+  },
+  {
+    "date": "2026-04-24",
+    "gold": 493962,
+    "silver": 8131,
+    "unit": "PKR per Tola",
+    "timestamp": "24/04/2026, 6:59:00 am"
+  },
+  {
+    "date": "2026-04-25",
+    "gold": 493140,
+    "silver": 7944,
+    "unit": "PKR per Tola",
+    "timestamp": "25/04/2026, 6:49:24 am"
+  },
+  {
+    "date": "2026-04-26",
+    "gold": 493538,
+    "silver": 7972,
+    "unit": "PKR per Tola",
+    "timestamp": "26/04/2026, 7:02:23 am"
+  },
+  {
+    "date": "2026-04-27",
+    "gold": 491835,
+    "silver": 7918,
+    "unit": "PKR per Tola",
+    "timestamp": "27/04/2026, 7:04:52 am"
+  },
+  {
+    "date": "2026-04-28",
+    "gold": 491488,
+    "silver": 7903,
+    "unit": "PKR per Tola",
+    "timestamp": "28/04/2026, 7:10:59 am"
+  },
+  {
+    "date": "2026-04-29",
+    "gold": 487833,
+    "silver": 7830,
+    "unit": "PKR per Tola",
+    "timestamp": "29/04/2026, 7:12:14 am"
+  },
+  {
+    "date": "2026-04-30",
+    "gold": 478717,
+    "silver": 7641,
+    "unit": "PKR per Tola",
+    "timestamp": "30/04/2026, 7:12:12 am"
+  },
+  {
+    "date": "2026-05-01",
+    "gold": 474893,
+    "silver": 7470,
+    "unit": "PKR per Tola",
+    "timestamp": "01/05/2026, 7:26:03 am"
+  },
+  {
+    "date": "2026-05-02",
+    "gold": 482020,
+    "silver": 7642,
+    "unit": "PKR per Tola",
+    "timestamp": "02/05/2026, 7:03:20 am"
+  },
+  {
+    "date": "2026-05-03",
+    "gold": 481397,
+    "silver": 7868,
+    "unit": "PKR per Tola",
+    "timestamp": "03/05/2026, 7:08:41 am"
+  },
+  {
+    "date": "2026-05-04",
+    "gold": 481397,
+    "silver": 7868,
+    "unit": "PKR per Tola",
+    "timestamp": "04/05/2026, 7:08:05 am"
+  },
+  {
+    "date": "2026-05-05",
+    "gold": 482158,
+    "silver": 7876,
+    "unit": "PKR per Tola",
+    "timestamp": "05/05/2026, 7:06:52 am"
+  },
+  {
+    "date": "2026-05-06",
+    "gold": 472548,
+    "silver": 7629,
+    "unit": "PKR per Tola",
+    "timestamp": "06/05/2026, 7:07:25 am"
+  },
+  {
+    "date": "2026-05-07",
+    "gold": 477238,
+    "silver": 7677,
+    "unit": "PKR per Tola",
+    "timestamp": "07/05/2026, 7:09:30 am"
+  },
+  {
+    "date": "2026-05-08",
+    "gold": 489554,
+    "silver": 8046,
+    "unit": "PKR per Tola",
+    "timestamp": "08/05/2026, 7:25:50 am"
+  },
+  {
+    "date": "2026-05-09",
+    "gold": 493885,
+    "silver": 8400,
+    "unit": "PKR per Tola",
+    "timestamp": "09/05/2026, 7:10:22 am"
+  },
+  {
+    "date": "2026-05-10",
+    "gold": 491429,
+    "silver": 8347,
+    "unit": "PKR per Tola",
+    "timestamp": "10/05/2026, 7:11:55 am"
+  },
+  {
+    "date": "2026-05-11",
+    "gold": 491660,
+    "silver": 8379,
+    "unit": "PKR per Tola",
+    "timestamp": "11/05/2026, 7:30:20 am"
+  },
+  {
+    "date": "2026-05-12",
+    "gold": 491422,
+    "silver": 8378,
+    "unit": "PKR per Tola",
+    "timestamp": "12/05/2026, 7:24:03 am"
+  },
+  {
+    "date": "2026-05-13",
+    "gold": 493917,
+    "silver": 8972,
+    "unit": "PKR per Tola",
+    "timestamp": "13/05/2026, 7:30:32 am"
+  },
+  {
+    "date": "2026-05-14",
+    "gold": 486999,
+    "silver": 8788,
+    "unit": "PKR per Tola",
+    "timestamp": "14/05/2026, 7:31:51 am"
+  },
+  {
+    "date": "2026-05-15",
+    "gold": 489981,
+    "silver": 9263,
+    "unit": "PKR per Tola",
+    "timestamp": "15/05/2026, 7:31:03 am"
+  },
+  {
+    "date": "2026-05-16",
+    "gold": 489103,
+    "silver": 8859,
+    "unit": "PKR per Tola",
+    "timestamp": "16/05/2026, 7:12:59 am"
+  },
+  {
+    "date": "2026-05-17",
+    "gold": 473606,
+    "silver": 7953,
+    "unit": "PKR per Tola",
+    "timestamp": "17/05/2026, 7:28:28 am"
+  },
+  {
+    "date": "2026-05-18",
+    "gold": 473548,
+    "silver": 7923,
+    "unit": "PKR per Tola",
+    "timestamp": "18/05/2026, 7:38:35 am"
+  },
+  {
+    "date": "2026-05-19",
+    "gold": 473618,
+    "silver": 7931,
+    "unit": "PKR per Tola",
+    "timestamp": "19/05/2026, 7:36:36 am"
+  },
+  {
+    "date": "2026-05-20",
+    "gold": 473930,
+    "silver": 8016,
+    "unit": "PKR per Tola",
+    "timestamp": "20/05/2026, 7:37:14 am"
+  },
+  {
+    "date": "2026-05-21",
+    "gold": 470340,
+    "silver": 7770,
+    "unit": "PKR per Tola",
+    "timestamp": "21/05/2026, 7:38:42 am"
+  },
+  {
+    "date": "2026-05-22",
+    "gold": 472835,
+    "silver": 7909,
+    "unit": "PKR per Tola",
+    "timestamp": "22/05/2026, 7:40:17 am"
+  },
+  {
+    "date": "2026-05-23",
+    "gold": 472835,
+    "silver": 7909,
+    "unit": "PKR per Tola",
+    "timestamp": "23/05/2026, 7:26:04 am"
+  },
+  {
+    "date": "2026-05-24",
+    "gold": 471682,
+    "silver": 7923,
+    "unit": "PKR per Tola",
+    "timestamp": "24/05/2026, 7:35:45 am"
+  },
+  {
+    "date": "2026-05-25",
+    "gold": 469888,
+    "silver": 7870,
+    "unit": "PKR per Tola",
+    "timestamp": "25/05/2026, 7:44:24 am"
+  },
+  {
+    "date": "2026-05-26",
+    "gold": 470029,
+    "silver": 7878,
+    "unit": "PKR per Tola",
+    "timestamp": "26/05/2026, 7:33:30 am"
+  },
+  {
+    "date": "2026-05-27",
+    "gold": 476464,
+    "silver": 8109,
+    "unit": "PKR per Tola",
+    "timestamp": "27/05/2026, 7:43:31 am"
+  },
+  {
+    "date": "2026-05-28",
+    "gold": 469806,
+    "silver": 7920,
+    "unit": "PKR per Tola",
+    "timestamp": "28/05/2026, 7:30:13 am"
+  },
+  {
+    "date": "2026-05-29",
+    "gold": 462851,
+    "silver": 7775,
+    "unit": "PKR per Tola",
+    "timestamp": "29/05/2026, 7:34:40 am"
+  },
+  {
+    "date": "2026-05-30",
+    "gold": 467293,
+    "silver": 7822,
+    "unit": "PKR per Tola",
+    "timestamp": "30/05/2026, 7:28:46 am"
+  },
+  {
+    "date": "2026-05-31",
+    "gold": 476768,
+    "silver": 7900,
+    "unit": "PKR per Tola",
+    "timestamp": "31/05/2026, 7:45:26 am"
+  },
+  {
+    "date": "2026-06-01",
+    "gold": 473761,
+    "silver": 7857,
+    "unit": "PKR per Tola",
+    "timestamp": "01/06/2026, 7:54:01 am"
+  },
+  {
+    "date": "2026-06-02",
+    "gold": 473861,
+    "silver": 7853,
+    "unit": "PKR per Tola",
+    "timestamp": "02/06/2026, 7:51:04 am"
+  },
+  {
+    "date": "2026-06-03",
+    "gold": 469466,
+    "silver": 7902,
+    "unit": "PKR per Tola",
+    "timestamp": "03/06/2026, 8:25:36 am"
+  },
+  {
+    "date": "2026-06-04",
+    "gold": 463192,
+    "silver": 7654,
+    "unit": "PKR per Tola",
+    "timestamp": "04/06/2026, 7:55:17 am"
+  },
+  {
+    "date": "2026-06-05",
+    "gold": 463192,
+    "silver": 7654,
+    "unit": "PKR per Tola",
+    "timestamp": "05/06/2026, 7:43:01 am"
+  },
+  {
+    "date": "2026-06-06",
+    "gold": 466734,
+    "silver": 7700,
+    "unit": "PKR per Tola",
+    "timestamp": "06/06/2026, 7:30:35 am"
+  },
+  {
+    "date": "2026-06-07",
+    "gold": 452120,
+    "silver": 7171,
+    "unit": "PKR per Tola",
+    "timestamp": "07/06/2026, 7:49:19 am"
+  },
+  {
+    "date": "2026-06-08",
+    "gold": 451718,
+    "silver": 7080,
+    "unit": "PKR per Tola",
+    "timestamp": "08/06/2026, 7:52:05 am"
+  },
+  {
+    "date": "2026-06-09",
+    "gold": 451437,
+    "silver": 7073,
+    "unit": "PKR per Tola",
+    "timestamp": "09/06/2026, 7:29:33 am"
+  },
+  {
+    "date": "2026-06-10",
+    "gold": 452428,
+    "silver": 7158,
+    "unit": "PKR per Tola",
+    "timestamp": "10/06/2026, 7:43:06 am"
+  },
+  {
+    "date": "2026-06-11",
+    "gold": 445565,
+    "silver": 6809,
+    "unit": "PKR per Tola",
+    "timestamp": "11/06/2026, 7:52:30 am"
+  },
+  {
+    "date": "2026-06-12",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "12/06/2026, 7:49:20 am"
+  },
+  {
+    "date": "2026-06-13",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "13/06/2026, 7:41:58 am"
+  },
+  {
+    "date": "2026-06-14",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "14/06/2026, 7:53:32 am"
+  },
+  {
+    "date": "2026-06-15",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "15/06/2026, 7:58:32 am"
+  },
+  {
+    "date": "2026-06-16",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "16/06/2026, 7:58:46 am"
+  },
+  {
+    "date": "2026-06-17",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "17/06/2026, 7:55:57 am"
+  },
+  {
+    "date": "2026-06-18",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "18/06/2026, 7:50:58 am"
+  },
+  {
+    "date": "2026-06-19",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "19/06/2026, 8:36:38 am"
+  },
+  {
+    "date": "2026-06-20",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "20/06/2026, 7:40:42 am"
+  },
+  {
+    "date": "2026-06-21",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "21/06/2026, 7:56:52 am"
+  },
+  {
+    "date": "2026-06-22",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "22/06/2026, 8:27:08 am"
+  },
+  {
+    "date": "2026-06-23",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "23/06/2026, 7:34:54 am"
+  },
+  {
+    "date": "2026-06-24",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "24/06/2026, 7:35:31 am"
+  },
+  {
+    "date": "2026-06-25",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "25/06/2026, 7:36:55 am"
+  },
+  {
+    "date": "2026-06-26",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "26/06/2026, 7:39:52 am"
+  },
+  {
+    "date": "2026-06-27",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "27/06/2026, 7:32:09 am"
+  },
+  {
+    "date": "2026-06-28",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "28/06/2026, 7:44:59 am"
+  },
+  {
+    "date": "2026-06-29",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "29/06/2026, 7:45:29 am"
+  },
+  {
+    "date": "2026-06-30",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "30/06/2026, 7:39:48 am"
+  },
+  {
+    "date": "2026-07-01",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "01/07/2026, 7:45:56 am"
+  },
+  {
+    "date": "2026-07-02",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "02/07/2026, 7:35:36 am"
+  },
+  {
+    "date": "2026-07-03",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "03/07/2026, 7:10:54 am"
+  },
+  {
+    "date": "2026-07-04",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "04/07/2026, 7:09:50 am"
+  },
+  {
+    "date": "2026-07-05",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "05/07/2026, 7:25:13 am"
+  },
+  {
+    "date": "2026-07-06",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "06/07/2026, 7:29:27 am"
+  },
+  {
+    "date": "2026-07-07",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "07/07/2026, 7:25:13 am"
+  },
+  {
+    "date": "2026-07-08",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "08/07/2026, 6:58:52 am"
+  },
+  {
+    "date": "2026-07-09",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "09/07/2026, 7:11:35 am"
+  },
+  {
+    "date": "2026-07-10",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "10/07/2026, 7:11:15 am"
+  },
+  {
+    "date": "2026-07-11",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "11/07/2026, 6:57:11 am"
+  },
+  {
+    "date": "2026-07-12",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "12/07/2026, 7:00:32 am"
+  },
+  {
+    "date": "2026-07-13",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "13/07/2026, 7:02:11 am"
+  },
+  {
+    "date": "2026-07-14",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "14/07/2026, 6:48:39 am"
+  },
+  {
+    "date": "2026-07-15",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "15/07/2026, 6:45:14 am"
+  },
+  {
+    "date": "2026-07-16",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "16/07/2026, 6:54:54 am"
+  },
+  {
+    "date": "2026-07-17",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "17/07/2026, 6:59:09 am"
+  },
+  {
+    "date": "2026-07-18",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "18/07/2026, 6:48:30 am"
+  },
+  {
+    "date": "2026-07-19",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "19/07/2026, 6:58:14 am"
+  },
+  {
+    "date": "2026-07-20",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "20/07/2026, 7:46:35 am"
+  },
+  {
+    "date": "2026-07-21",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "21/07/2026, 6:57:26 am"
+  },
+  {
+    "date": "2026-07-22",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "22/07/2026, 6:56:14 am"
+  },
+  {
+    "date": "2026-07-23",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "23/07/2026, 7:04:01 am"
+  },
+  {
+    "date": "2026-07-24",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "24/07/2026, 6:59:27 am"
+  },
+  {
+    "date": "2026-07-25",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "25/07/2026, 6:58:25 am"
+  },
+  {
+    "date": "2026-07-26",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "26/07/2026, 7:03:09 am"
+  },
+  {
+    "date": "2026-07-27",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "27/07/2026, 7:10:35 am"
+  },
+  {
+    "date": "2026-07-28",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "28/07/2026, 6:51:09 am"
+  },
+  {
+    "date": "2026-07-29",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "29/07/2026, 6:54:11 am"
+  },
+  {
+    "date": "2026-07-30",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "30/07/2026, 6:46:29 am"
+  },
+  {
+    "date": "2026-07-31",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "31/07/2026, 7:04:12 am"
+  },
+  {
+    "date": "2026-08-01",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "01/08/2026, 7:05:26 am"
+  },
+  {
+    "date": "2026-08-02",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "02/08/2026, 7:02:16 am"
+  },
+  {
+    "date": "2026-08-03",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "03/08/2026, 7:04:31 am"
+  },
+  {
+    "date": "2026-08-04",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "04/08/2026, 6:49:50 am"
+  },
+  {
+    "date": "2026-08-05",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "05/08/2026, 6:50:36 am"
+  },
+  {
+    "date": "2026-08-06",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "06/08/2026, 6:52:11 am"
+  },
+  {
+    "date": "2026-08-07",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "07/08/2026, 7:14:08 am"
+  },
+  {
+    "date": "2026-08-08",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "08/08/2026, 6:02:33 am"
+  },
+  {
+    "date": "2026-08-09",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "09/08/2026, 6:06:37 am"
+  },
+  {
+    "date": "2026-08-10",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "10/08/2026, 6:08:38 am"
+  },
+  {
+    "date": "2026-08-11",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "11/08/2026, 6:07:26 am"
+  },
+  {
+    "date": "2026-08-12",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "12/08/2026, 6:15:05 am"
+  },
+  {
+    "date": "2026-08-13",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "13/08/2026, 6:16:56 am"
+  },
+  {
+    "date": "2026-08-14",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "14/08/2026, 6:16:01 am"
+  },
+  {
+    "date": "2026-08-15",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "15/08/2026, 5:47:47 am"
+  },
+  {
+    "date": "2026-08-16",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "16/08/2026, 5:51:19 am"
+  },
+  {
+    "date": "2026-08-17",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "17/08/2026, 5:48:31 am"
+  },
+  {
+    "date": "2026-08-18",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "18/08/2026, 5:46:53 am"
+  },
+  {
+    "date": "2026-08-19",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "19/08/2026, 5:47:37 am"
+  },
+  {
+    "date": "2026-08-20",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "20/08/2026, 5:47:30 am"
+  },
+  {
+    "date": "2026-08-21",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "21/08/2026, 5:51:41 am"
+  },
+  {
+    "date": "2026-08-22",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "22/08/2026, 5:47:31 am"
+  },
+  {
+    "date": "2026-08-23",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "23/08/2026, 5:52:17 am"
+  },
+  {
+    "date": "2026-08-24",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "24/08/2026, 5:50:36 am"
+  },
+  {
+    "date": "2026-08-25",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "25/08/2026, 5:50:18 am"
+  },
+  {
+    "date": "2026-08-26",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "26/08/2026, 5:51:21 am"
+  },
+  {
+    "date": "2026-08-27",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "27/08/2026, 11:28:53 am"
+  },
+  {
+    "date": "2026-08-28",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "28/08/2026, 1:19:40 pm"
+  },
+  {
+    "date": "2026-08-29",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "29/08/2026, 10:00:47 am"
+  },
+  {
+    "date": "2026-08-30",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "30/08/2026, 7:50:19 am"
+  },
+  {
+    "date": "2026-08-31",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "31/08/2026, 7:43:25 am"
+  },
+  {
+    "date": "2026-09-01",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "01/09/2026, 7:55:17 am"
+  },
+  {
+    "date": "2026-09-02",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "02/09/2026, 7:15:29 am"
+  },
+  {
+    "date": "2026-09-03",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "03/09/2026, 7:22:34 am"
+  },
+  {
+    "date": "2026-09-04",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "04/09/2026, 7:19:29 am"
+  },
+  {
+    "date": "2026-09-05",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "05/09/2026, 7:18:13 am"
+  },
+  {
+    "date": "2026-09-06",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "06/09/2026, 7:14:06 am"
+  },
+  {
+    "date": "2026-09-07",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "07/09/2026, 7:11:18 am"
+  },
+  {
+    "date": "2026-09-08",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "08/09/2026, 7:23:35 am"
+  },
+  {
+    "date": "2026-09-09",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "09/09/2026, 7:25:53 am"
+  },
+  {
+    "date": "2026-09-10",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "10/09/2026, 7:26:01 am"
+  },
+  {
+    "date": "2026-09-11",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "11/09/2026, 7:20:46 am"
+  },
+  {
+    "date": "2026-09-12",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "12/09/2026, 7:28:13 am"
+  },
+  {
+    "date": "2026-09-13",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "13/09/2026, 7:26:41 am"
+  },
+  {
+    "date": "2026-09-14",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "14/09/2026, 7:43:13 am"
+  },
+  {
+    "date": "2026-09-15",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "15/09/2026, 7:46:37 am"
+  },
+  {
+    "date": "2026-09-16",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "16/09/2026, 7:41:41 am"
+  },
+  {
+    "date": "2026-09-17",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "17/09/2026, 7:45:39 am"
+  },
+  {
+    "date": "2026-09-18",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "18/09/2026, 7:32:44 am"
+  },
+  {
+    "date": "2026-09-19",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "19/09/2026, 7:31:28 am"
+  },
+  {
+    "date": "2026-09-20",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "20/09/2026, 7:43:00 am"
+  },
+  {
+    "date": "2026-09-21",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "21/09/2026, 7:40:13 am"
+  },
+  {
+    "date": "2026-09-22",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "22/09/2026, 7:41:35 am"
+  },
+  {
+    "date": "2026-09-23",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "23/09/2026, 7:41:49 am"
+  },
+  {
+    "date": "2026-09-24",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "24/09/2026, 7:31:26 am"
+  },
+  {
+    "date": "2026-09-25",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "25/09/2026, 7:48:31 am"
+  },
+  {
+    "date": "2026-09-26",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "26/09/2026, 7:51:39 am"
+  },
+  {
+    "date": "2026-09-27",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "27/09/2026, 7:53:29 am"
+  },
+  {
+    "date": "2026-09-28",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "28/09/2026, 7:53:20 am"
+  },
+  {
+    "date": "2026-09-29",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "29/09/2026, 8:34:12 am"
+  },
+  {
+    "date": "2026-09-30",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "30/09/2026, 8:19:35 am"
+  },
+  {
+    "date": "2026-10-01",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "01/10/2026, 8:25:57 am"
+  },
+  {
+    "date": "2026-10-02",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "02/10/2026, 8:26:29 am"
+  },
+  {
+    "date": "2026-10-03",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "03/10/2026, 8:10:26 am"
+  },
+  {
+    "date": "2026-10-04",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "04/10/2026, 8:39:04 am"
+  },
+  {
+    "date": "2026-10-05",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "05/10/2026, 8:22:06 am"
+  },
+  {
+    "date": "2026-10-06",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "06/10/2026, 9:09:27 am"
+  },
+  {
+    "date": "2026-10-07",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "07/10/2026, 8:36:45 am"
+  },
+  {
+    "date": "2026-10-08",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "08/10/2026, 8:51:00 am"
+  },
+  {
+    "date": "2026-10-09",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "09/10/2026, 8:56:12 am"
+  },
+  {
+    "date": "2026-10-10",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "10/10/2026, 8:41:05 am"
+  },
+  {
+    "date": "2026-10-11",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "11/10/2026, 8:13:52 am"
+  },
+  {
+    "date": "2026-10-12",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "12/10/2026, 8:36:44 am"
+  },
+  {
+    "date": "2026-10-13",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "13/10/2026, 9:50:23 am"
+  },
+  {
+    "date": "2026-10-14",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "14/10/2026, 7:57:57 am"
+  },
+  {
+    "date": "2026-10-15",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "15/10/2026, 7:37:21 am"
+  },
+  {
+    "date": "2026-10-16",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "16/10/2026, 7:32:33 am"
+  },
+  {
+    "date": "2026-10-17",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "17/10/2026, 7:25:04 am"
+  },
+  {
+    "date": "2026-10-18",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "18/10/2026, 7:25:31 am"
+  },
+  {
+    "date": "2026-10-19",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "19/10/2026, 7:39:47 am"
+  },
+  {
+    "date": "2026-10-20",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "20/10/2026, 7:51:39 am"
+  },
+  {
+    "date": "2026-10-21",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "21/10/2026, 7:45:42 am"
+  },
+  {
+    "date": "2026-10-22",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "22/10/2026, 7:51:16 am"
+  },
+  {
+    "date": "2026-10-23",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "23/10/2026, 7:48:06 am"
+  },
+  {
+    "date": "2026-10-24",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "24/10/2026, 7:45:15 am"
+  },
+  {
+    "date": "2026-10-25",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "25/10/2026, 7:35:42 am"
+  },
+  {
+    "date": "2026-10-26",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "26/10/2026, 7:34:19 am"
+  },
+  {
+    "date": "2026-10-27",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "27/10/2026, 8:08:57 am"
+  },
+  {
+    "date": "2026-10-28",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "28/10/2026, 8:22:26 am"
+  },
+  {
+    "date": "2026-10-29",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "29/10/2026, 8:45:50 am"
+  },
+  {
+    "date": "2026-10-30",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "30/10/2026, 8:49:14 am"
+  },
+  {
+    "date": "2026-10-31",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "31/10/2026, 8:32:17 am"
+  },
+  {
+    "date": "2026-11-01",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "01/11/2026, 8:38:35 am"
+  },
+  {
+    "date": "2026-11-02",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "02/11/2026, 8:44:04 am"
+  },
+  {
+    "date": "2026-11-04",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "04/11/2026, 9:13:52 am"
+  },
+  {
+    "date": "2026-11-05",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "05/11/2026, 9:32:21 am"
+  },
+  {
+    "date": "2026-11-06",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "06/11/2026, 9:30:41 am"
+  },
+  {
+    "date": "2026-11-07",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "07/11/2026, 8:57:35 am"
+  },
+  {
+    "date": "2026-11-08",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "08/11/2026, 8:42:53 am"
+  },
+  {
+    "date": "2026-11-09",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "09/11/2026, 8:55:33 am"
+  },
+  {
+    "date": "2026-11-10",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "10/11/2026, 10:29:00 am"
+  },
+  {
+    "date": "2026-11-11",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "11/11/2026, 8:59:26 am"
+  },
+  {
+    "date": "2026-11-12",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "12/11/2026, 10:10:42 am"
+  },
+  {
+    "date": "2026-11-13",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "13/11/2026, 9:26:54 am"
+  },
+  {
+    "date": "2026-11-14",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "14/11/2026, 9:22:52 am"
+  },
+  {
+    "date": "2026-11-15",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "15/11/2026, 9:07:04 am"
+  },
+  {
+    "date": "2026-11-16",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "16/11/2026, 9:06:43 am"
+  },
+  {
+    "date": "2026-11-17",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "17/11/2026, 10:55:41 am"
+  },
+  {
+    "date": "2026-11-18",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "18/11/2026, 10:24:39 am"
+  },
+  {
+    "date": "2026-11-19",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "19/11/2026, 10:20:39 am"
+  },
+  {
+    "date": "2026-11-20",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "20/11/2026, 10:07:10 am"
+  },
+  {
+    "date": "2026-11-21",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "21/11/2026, 10:00:18 am"
+  },
+  {
+    "date": "2026-11-22",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "22/11/2026, 9:25:06 am"
+  },
+  {
+    "date": "2026-11-23",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "23/11/2026, 10:00:34 am"
+  },
+  {
+    "date": "2026-11-24",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "24/11/2026, 12:49:27 pm"
+  },
+  {
+    "date": "2026-11-25",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "25/11/2026, 11:22:11 am"
+  },
+  {
+    "date": "2026-11-26",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "26/11/2026, 11:13:56 am"
+  },
+  {
+    "date": "2026-11-27",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "27/11/2026, 11:03:01 am"
+  },
+  {
+    "date": "2026-11-28",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "28/11/2026, 10:44:57 am"
+  },
+  {
+    "date": "2026-11-29",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "29/11/2026, 9:53:44 am"
+  },
+  {
+    "date": "2026-11-30",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "30/11/2026, 10:30:42 am"
+  },
+  {
+    "date": "2026-12-01",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "01/12/2026, 6:26:10 pm"
+  },
+  {
+    "date": "2026-12-02",
+    "gold": 430143,
+    "silver": 6767,
+    "unit": "PKR per Tola",
+    "timestamp": "03/12/2026, 12:30:12 am"
+  },
+  {
+    "date": "2026-12-03",
+    "gold": 395500,
+    "silver": 6774,
+    "unit": "PKR per Tola",
+    "timestamp": "Thu, Dec 03 2026, 11:03 PST"
   }
 ]

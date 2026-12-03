@@ -6,7 +6,7 @@ mb_internal_encoding('UTF-8');
 date_default_timezone_set('Asia/Karachi');
 
 // --- Configuration ---
-define('DB_FILE', './zakat_app_data.sqlite');
+define('DB_FILE', __DIR__ . '/../database/zakat_app_data.sqlite');
 define('GOLD_NISAB_GRAMS', 87.48);
 define('SILVER_NISAB_GRAMS', 612.36);
 define('ZAKAT_RATE', 0.025); // 2.5%
