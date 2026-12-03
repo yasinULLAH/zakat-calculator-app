@@ -1,7 +1,7 @@
 {
   "name": "\u0632\u06a9\u0648\u0670\u06c3 \u0645\u06cc\u0646\u06cc\u062c\u0631",
   "short_name": "\u0632\u06a9\u0648\u0670\u06c3 \u0645\u06cc\u0646\u06cc\u062c\u0631",
-  "description": "Zakat Manager — fully offline Zakat, Ushr, Fidya, inheritance and payment tracker for Android, Windows and the web.",
+  "description": "A description of the web application.",
   "start_url": "index.html",
   "display": "standalone",
   "background_color": "#ffffff",

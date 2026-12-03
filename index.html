@@ -1017,21 +1017,32 @@
     </style>
 <link href="app-ux.css" rel="stylesheet"/>
 <style id="pro-ui-ux-styles">
+/* ==========================================================================
+   ZAKAT MANAGER — FLAT MINIMALIST PRO DESKTOP + NATIVE MOBILE-FIRST SYSTEM
+   Strictly Additive UI/UX Architecture (Zero Feature Removal)
+   ========================================================================== */
 :root {
-  --canvas: #f5f6f8;
+  /* Core Flat Minimalist Tokens */
+  --canvas: #f6f7f9;
   --surface: #ffffff;
-  --surface-subtle: #f9fafb;
-  --surface-muted: #f3f4f6;
+  --surface-subtle: #f8fafc;
+  --surface-muted: #f1f5f9;
   --line: #e5e7eb;
   --line-strong: #d1d5db;
-  --accent: #0f6b4e;
-  --accent-hover: #0b553e;
+
+  /* Refined Emerald Fintech Accent */
+  --accent: #0a6847;
+  --accent-hover: #085439;
   --accent-soft: #ecfdf5;
   --accent-line: #a7f3d0;
-  --accent-ring: rgba(15, 107, 78, 0.14);
-  --ink: #111827;
-  --ink-2: #374151;
-  --ink-3: #6b7280;
+  --accent-ring: rgba(10, 104, 71, 0.16);
+
+  /* Crisp Slate Typography Hierarchy */
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --ink-3: #64748b;
+
+  /* Semantic Palette */
   --danger: #dc2626;
   --danger-soft: #fef2f2;
   --danger-line: #fecaca;
@@ -1041,26 +1052,45 @@
   --warn: #b45309;
   --warn-soft: #fffbeb;
   --warn-line: #fde68a;
-  --info-bar: #2563eb;
-  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
-  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.03);
-  --shadow-md: 0 10px 25px -6px rgba(17, 24, 39, 0.10), 0 4px 10px -4px rgba(17, 24, 39, 0.05);
-  --font-ui: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, sans-serif;
+  --info-bar: #0284c7;
+  --info-soft: #f0f9ff;
+
+  /* Flat Minimal Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 28px -8px rgba(15, 23, 42, 0.14);
+
+  /* Typography */
+  --font-ui: 'Plus Jakarta Sans', 'Noto Sans Arabic', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-display: 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
-  --primary-color: #0f6b4e;
-  --primary-light: #15805d;
-  --primary-dark: #0b553e;
-  --secondary-color: #f5f6f8;
+
+  /* Backward-Compatibility Aliases (fixes legacy & inline --pro-* vars) */
+  --primary-color: #0a6847;
+  --primary-light: #0f7d56;
+  --primary-dark: #085439;
+  --secondary-color: #f6f7f9;
   --background-color: #ffffff;
-  --text-color: #111827;
-  --text-light: #6b7280;
+  --text-color: #0f172a;
+  --text-light: #64748b;
   --border-color: #e5e7eb;
   --font-family: var(--font-ui);
+  --pro-primary: var(--accent);
+  --pro-text: var(--ink);
+  --pro-text-muted: var(--ink-2);
+  --pro-text-subtle: var(--ink-3);
+  --pro-border-strong: var(--line-strong);
+
+  /* Radii & Motion */
+  --r-sm: 8px;
+  --r-md: 11px;
+  --r-lg: 14px;
+  --r-xl: 18px;
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body.font-nastaliq {
   --font-family: 'Plus Jakarta Sans', 'Noto Nastaliq Urdu', 'Noto Sans Arabic', serif;
-  line-height: 2;
+  line-height: 1.92;
 }
 
 * {
@@ -1069,54 +1099,79 @@ body.font-nastaliq {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* ===== GUARANTEED NATIVE BROWSER SCROLLBAR ===== */
+/* Native Scrollbar & Clean Base */
 html {
-  overflow-y: scroll !important;
-  overflow-x: visible !important;
+  overflow-y: auto !important;
+  overflow-x: clip !important;
   height: auto !important;
   max-height: none !important;
   background-color: var(--canvas);
   scrollbar-gutter: stable;
   scrollbar-width: thin;
-  scrollbar-color: #cbd5e1 #f1f5f9;
+  scrollbar-color: #cbd5e1 transparent;
 }
 body {
   overflow-y: visible !important;
-  overflow-x: visible !important;
+  overflow-x: clip !important;
   height: auto !important;
   max-height: none !important;
   min-height: 100vh;
   background-color: var(--canvas);
   color: var(--ink);
-  font-size: 14.5px;
-  line-height: 1.65;
+  font-size: 13.75px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
-::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  right: 12px;
+  z-index: 2000;
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--r-sm);
+  font-weight: 700;
+  text-decoration: none;
 }
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 999px;
-  border: 2px solid #f1f5f9;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+.skip-link:focus { top: 10px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 input[type="number"],
 .tabular-num,
 #summary-due-amount,
 #summary-paid-amount,
-#summary-remaining-amount {
+#summary-remaining-amount,
+#live-zakat-amount,
+#live-total-assets,
+#live-net-wealth,
+#miras-net-value {
   font-variant-numeric: tabular-nums;
   font-family: var(--font-ui);
 }
 
-/* ===== KILL GARISH RAINBOW ICON COLORS ===== */
+/* Monochrome Precision Iconography (No Rainbow Clutter) */
 nav ul li button i,
 #tab-dash i, #tab-calc i, #tab-ushr i, #tab-ushr > i, #tab-fidy i,
 #tab-hija i, #tab-mira i, #tab-pay i, #tab-hist i,
@@ -1125,36 +1180,38 @@ nav ul li button i,
 }
 .form-group label i {
   color: var(--ink-3) !important;
-  font-size: 0.92rem;
+  font-size: 0.85rem;
 }
 .deduction-panel .form-group label i,
 .deduction-panel .sub-panel-title i {
   color: var(--danger) !important;
 }
 
-/* ===== FULL-BLEED MODERN FINTECH DESKTOP SHELL ===== */
+/* ==========================================================================
+   DESKTOP FULL-WIDTH MINIMALIST SHELL (ZERO WASTED GUTTER / MINIMAL SCROLL)
+   ========================================================================== */
 .container {
   max-width: none;
   width: 100%;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 244px minmax(0, 1fr);
-  grid-template-rows: 60px 1fr;
+  grid-template-columns: 222px minmax(0, 1fr);
+  grid-template-rows: 52px 1fr;
   grid-template-areas:
     "header header"
     "nav main";
   min-height: 100vh;
-  transition: grid-template-columns 0.2s ease;
+  transition: grid-template-columns 0.2s var(--ease-snap);
 }
 body.sidebar-collapsed .container {
-  grid-template-columns: 68px minmax(0, 1fr);
+  grid-template-columns: 62px minmax(0, 1fr);
 }
 
-/* ===== CALM, CRISP WHITE TOP APP BAR ===== */
+/* Crisp 52px Flat Top App Bar */
 header {
   grid-area: header;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--ink);
@@ -1162,12 +1219,12 @@ header {
   border-radius: 0;
   box-shadow: none;
   margin: 0;
-  padding: 0 1.25rem;
-  height: 60px;
+  padding: 0 1rem;
+  height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
   text-align: right;
   position: sticky;
   top: 0;
@@ -1176,14 +1233,14 @@ header {
 .header-brand-wrap {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
   min-width: 0;
 }
 .sidebar-toggle-btn {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   padding: 0;
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   background: transparent;
   color: var(--ink-3);
   border: 1px solid var(--line);
@@ -1199,87 +1256,89 @@ header {
 .brand-titles {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.55rem;
   min-width: 0;
 }
 header h1 {
   font-family: var(--font-display);
-  font-size: 1.32rem;
-  line-height: 1.4;
+  font-size: 1.2rem;
+  line-height: 1.3;
   font-weight: 700;
   color: var(--ink);
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.42rem;
   margin: 0;
   white-space: nowrap;
 }
 header h1 .bi-moon-stars-fill {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
-  background: var(--accent-soft);
-  color: var(--accent) !important;
-  border: 1px solid var(--accent-line);
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
 }
 header .header-subtitle {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--ink-3);
   margin: 0;
-  padding-right: 0.65rem;
+  padding-right: 0.55rem;
   border-right: 1px solid var(--line);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .mobile-screen-title {
   display: none;
-  font-size: 0.8rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  color: var(--ink-3);
+  color: var(--accent);
 }
 .header-meta-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   flex-shrink: 0;
 }
 #islamic-date-display {
   background: var(--surface-subtle);
   border: 1px solid var(--line);
   color: var(--ink-2);
-  padding: 0.28rem 0.68rem;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.78rem !important;
-  font-weight: 500;
+  font-size: 0.74rem !important;
+  font-weight: 600;
   margin: 0 !important;
   min-height: auto !important;
   text-align: center !important;
   white-space: nowrap;
 }
-#islamic-date-display:empty {
-  display: none;
-}
+#islamic-date-display:empty { display: none; }
+
 .offline-chip {
   background: var(--warn-soft);
   border: 1px solid var(--warn-line);
   color: var(--warn);
-  padding: 0.24rem 0.6rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
   margin: 0;
   white-space: nowrap;
 }
 .topbar-btn {
-  padding: 0.4rem 0.78rem;
-  border-radius: 9px;
-  font-size: 0.81rem;
+  height: 32px;
+  padding: 0 0.7rem;
+  border-radius: var(--r-sm);
+  font-size: 0.78rem;
   font-weight: 600;
   background: var(--surface);
   color: var(--ink-2);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   box-shadow: none;
   white-space: nowrap;
   gap: 0.35rem;
@@ -1287,6 +1346,7 @@ header .header-subtitle {
 .topbar-btn:hover {
   background: var(--surface-muted);
   color: var(--ink);
+  border-color: var(--line-strong);
   transform: none;
   box-shadow: none;
 }
@@ -1299,64 +1359,73 @@ header .header-subtitle {
   background: var(--accent-hover);
   color: #ffffff;
 }
-.mobile-settings-shortcut {
-  display: none;
+.cmd-kbd {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-3);
+  background: var(--surface-muted);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.05rem 0.32rem;
+  direction: ltr;
 }
+.mobile-settings-shortcut { display: none; }
 
-/* ===== CLEAN DOCKED WHITE SIDEBAR ===== */
+/* Docked Flat Sidebar */
 nav {
   grid-area: nav;
   float: none !important;
   width: 100% !important;
   margin: 0 !important;
-  padding: 0.75rem 0.65rem 1.25rem;
+  padding: 0.55rem 0.5rem 0.9rem;
   background: var(--surface);
   border: none;
   border-left: 1px solid var(--line);
   border-radius: 0;
   box-shadow: none;
   position: sticky;
-  top: 60px;
-  height: calc(100vh - 60px);
+  top: 52px;
+  height: calc(100vh - 52px);
   overflow-y: auto;
   scrollbar-width: thin;
 }
 nav ul {
   display: flex;
   flex-direction: column;
-  gap: 0.16rem;
+  gap: 0.1rem;
   padding: 0;
 }
 nav ul li.nav-section-label {
-  font-size: 0.7rem;
+  font-size: 0.67rem;
   font-weight: 700;
-  color: #9ca3af;
-  padding: 0.75rem 0.7rem 0.25rem;
+  color: #94a3b8;
+  padding: 0.55rem 0.65rem 0.18rem;
   letter-spacing: 0.02em;
 }
-nav ul li.nav-section-label:first-child {
-  padding-top: 0.2rem;
-}
+nav ul li.nav-section-label:first-child { padding-top: 0.15rem; }
+
 nav ul li button {
   width: 100%;
   justify-content: flex-start;
-  padding: 0.52rem 0.7rem;
-  border-radius: 9px;
-  font-size: 0.86rem;
+  padding: 0.44rem 0.62rem;
+  border-radius: var(--r-sm);
+  font-size: 0.82rem;
   font-weight: 500;
   color: var(--ink-2);
   background: transparent;
-  gap: 0.62rem;
+  border: 1px solid transparent;
+  gap: 0.55rem;
   box-shadow: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 nav ul li button i {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   flex-shrink: 0;
 }
 nav ul li button:hover {
@@ -1365,143 +1434,135 @@ nav ul li button:hover {
   transform: none;
   box-shadow: none;
 }
-nav ul li button:hover i {
-  color: var(--ink) !important;
-}
+nav ul li button:hover i { color: var(--ink) !important; }
 nav ul li button.active {
   background: var(--accent-soft);
   color: var(--accent);
+  border-color: var(--accent-line);
   font-weight: 700;
   box-shadow: none;
 }
-nav ul li button.active i {
-  color: var(--accent) !important;
-}
-body.sidebar-collapsed nav {
-  padding: 0.65rem 0.45rem;
-}
-body.sidebar-collapsed nav ul li.nav-section-label {
-  display: none;
-}
-body.sidebar-collapsed nav ul li button {
-  justify-content: center;
-  padding: 0.58rem;
-}
-body.sidebar-collapsed nav ul li button span {
-  display: none;
-}
+nav ul li button.active i { color: var(--accent) !important; }
 
-/* ===== MAIN WORKSPACE CANVAS ===== */
+body.sidebar-collapsed nav { padding: 0.5rem 0.35rem; }
+body.sidebar-collapsed nav ul li.nav-section-label { display: none; }
+body.sidebar-collapsed nav ul li button { justify-content: center; padding: 0.52rem; }
+body.sidebar-collapsed nav ul li button span { display: none; }
+
+/* Mobile Quick Strip hidden on desktop */
+.mobile-quick-strip { display: none; }
+
+/* ==========================================================================
+   MAIN WORKSPACE — FLUID, DENSE, ZERO WASTED SPACE ON DESKTOP
+   ========================================================================== */
 main {
   grid-area: main;
   min-width: 0;
   display: block;
-  padding: 1.25rem 1.75rem 2.25rem;
+  padding: 0.85rem 1.15rem 1.25rem;
   overflow-x: clip;
 }
 .tab-content.card {
-  max-width: 1180px;
+  max-width: 1460px;
+  width: 100%;
   margin: 0 auto;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow-xs);
-  padding: 1.35rem 1.55rem;
-  animation: calmFade 0.2s ease-out;
+  border-radius: var(--r-lg);
+  box-shadow: none;
+  padding: 0.95rem 1.15rem;
+  animation: flatFade 0.16s ease-out;
 }
-@keyframes calmFade {
-  from { opacity: 0; transform: translateY(4px); }
+@keyframes flatFade {
+  from { opacity: 0; transform: translateY(3px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
 .tab-head-bar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.4rem;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 0.75rem;
-  margin-bottom: 1.1rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.8rem;
 }
 .tab-head-bar h2 {
   border: none;
   margin: 0;
   padding: 0;
-  font-size: 1.2rem;
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--ink);
   display: flex;
   align-items: center;
-  gap: 0.48rem;
+  gap: 0.42rem;
 }
 .tab-head-bar h2 i {
   color: var(--accent) !important;
-  font-size: 1.08rem;
+  font-size: 1rem;
 }
 .tab-head-sub {
-  font-size: 0.82rem;
+  font-size: 0.77rem;
   color: var(--ink-3);
   margin: 0;
 }
 h2 {
-  font-size: 1.2rem;
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
-  padding-bottom: 0.65rem;
-  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 h3 {
-  font-size: 0.96rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
-  padding-bottom: 0.45rem;
-  margin-bottom: 0.85rem;
+  padding-bottom: 0.35rem;
+  margin-bottom: 0.6rem;
 }
 h3.table-header, h3.section-header {
   text-align: right;
-  margin-top: 1.15rem;
-  margin-bottom: 0.75rem;
-  font-size: 0.95rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0.55rem;
+  font-size: 0.88rem;
   color: var(--ink);
   border-bottom: 1px solid var(--line);
-  padding-bottom: 0.45rem;
+  padding-bottom: 0.35rem;
 }
-h3.table-header::before, h3.section-header::before {
-  display: none;
-}
+h3.table-header::before, h3.section-header::before { display: none; }
 
-/* ===== CLEAN, RESTRAINED FORM CONTROLS & BUTTONS ===== */
-.form-grid {
-  gap: 0.85rem 1rem;
-}
-.form-grid.single-col {
-  max-width: none;
-  margin: 0;
-}
+/* ==========================================================================
+   FLAT MINIMALIST FORM CONTROLS, CHIPS & BUTTONS
+   ========================================================================== */
+.form-grid { gap: 0.65rem 0.8rem; }
+.form-grid.single-col { max-width: none; margin: 0; }
 .form-group label {
-  font-size: 0.82rem;
+  font-size: 0.77rem;
   font-weight: 600;
   color: var(--ink-2);
-  margin-bottom: 0.32rem;
-  gap: 0.35rem;
+  margin-bottom: 0.24rem;
+  gap: 0.3rem;
 }
 .form-group input,
 .form-group select,
 .form-group textarea {
-  padding: 0.56rem 0.78rem;
+  padding: 0.45rem 0.68rem;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
+  border-radius: var(--r-sm);
   background: #ffffff;
   color: var(--ink);
-  font-size: 0.92rem;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  font-size: 0.87rem;
+  line-height: 1.4;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
 }
 .form-group input:hover,
 .form-group select:hover,
 .form-group textarea:hover {
-  border-color: #9ca3af;
+  border-color: #94a3b8;
 }
 .form-group input:focus,
 .form-group select:focus,
@@ -1510,94 +1571,84 @@ h3.table-header::before, h3.section-header::before {
   box-shadow: 0 0 0 3px var(--accent-ring);
   background: #ffffff;
 }
-textarea {
-  min-height: 68px;
-}
+textarea { min-height: 44px; }
+
 .field-hint {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  font-size: 0.74rem;
+  gap: 0.24rem;
+  font-size: 0.7rem;
   color: var(--ink-3);
-  margin-top: 0.22rem;
+  margin-top: 0.14rem;
 }
 .real-time-value {
-  font-size: 0.78rem;
+  font-size: 0.73rem;
   font-weight: 600;
   color: var(--accent);
-  margin-top: 0.18rem;
-  min-height: 1.1em;
+  margin-top: 0.12rem;
+  min-height: 1.05em;
 }
+
 button, .button-like-label {
-  padding: 0.56rem 1.05rem;
-  border-radius: 9px;
-  font-size: 0.86rem;
+  padding: 0.46rem 0.92rem;
+  border-radius: var(--r-sm);
+  font-size: 0.82rem;
   font-weight: 600;
   background-color: var(--accent);
   color: #ffffff;
   border: 1px solid transparent;
-  box-shadow: var(--shadow-xs);
-  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  box-shadow: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
 }
 button:hover, .button-like-label:hover {
   background-color: var(--accent-hover);
   transform: none;
-  box-shadow: var(--shadow-xs);
+  box-shadow: none;
 }
-button:active {
-  transform: scale(0.985);
-}
+button:active { transform: scale(0.98); }
 button.secondary {
   background: #ffffff;
   color: var(--ink-2);
   border: 1px solid var(--line-strong);
-  box-shadow: none;
 }
 button.secondary:hover {
   background: var(--surface-muted);
   color: var(--ink);
-  border-color: #9ca3af;
+  border-color: #94a3b8;
 }
-button.danger {
-  background: var(--danger);
-  color: #ffffff;
-}
-button.danger:hover {
-  background: #b91c1c;
-}
+button.danger { background: var(--danger); color: #ffffff; }
+button.danger:hover { background: #b91c1c; }
 button.btn-ghost {
   background: var(--surface-subtle);
   color: var(--ink-2);
   border: 1px solid var(--line);
-  padding: 0.45rem 0.85rem;
-  font-size: 0.8rem;
-  box-shadow: none;
+  padding: 0.38rem 0.75rem;
+  font-size: 0.76rem;
 }
 button.btn-ghost:hover {
-  background: var(--surface-muted);
+  background: var(--accent-soft);
   color: var(--accent);
-  border-color: var(--line-strong);
+  border-color: var(--accent-line);
 }
 .form-actions {
-  margin-top: 0.9rem;
-  gap: 0.55rem;
+  margin-top: 0.7rem;
+  gap: 0.45rem;
   flex-wrap: wrap;
 }
 
-/* ===== CALM CALLOUTS ===== */
+/* Flat Callouts & Panels */
 .info-area {
-  background: var(--surface-subtle);
-  border: 1px solid var(--line);
+  background: var(--info-soft);
+  border: 1px solid #bae6fd;
   border-right: 3px solid var(--info-bar);
-  color: var(--ink-2);
-  border-radius: 10px;
-  padding: 0.72rem 0.95rem;
-  margin-bottom: 0.95rem;
-  font-size: 0.84rem;
+  color: #0c4a6e;
+  border-radius: var(--r-sm);
+  padding: 0.52rem 0.78rem;
+  margin-bottom: 0.65rem;
+  font-size: 0.79rem;
+  line-height: 1.5;
 }
-.info-area i {
-  color: var(--info-bar);
-}
+.info-area i { color: var(--info-bar); }
 #anniversary-reminder:empty,
 #upcoming-installments-area:empty {
   display: none;
@@ -1609,102 +1660,174 @@ button.btn-ghost:hover {
   border: 1px solid var(--success-line);
   border-right: 3px solid var(--accent);
   color: #14532d;
-  border-radius: 11px;
-  padding: 0.95rem 1.1rem;
-  margin-top: 0.9rem;
+  border-radius: var(--r-md);
+  padding: 0.75rem 0.9rem;
+  margin-top: 0.65rem;
+  font-size: 0.83rem;
 }
-.result-area h3 {
-  color: #14532d;
-}
+.result-area h3 { color: #14532d; margin-bottom: 0.4rem; }
 
-/* ===== CLEAN SECTION CONTAINERS (NO HEAVY NESTED BOXES) ===== */
 .sub-panel {
   background: var(--surface-subtle);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
+  border-radius: var(--r-md);
+  padding: 0.78rem 0.9rem;
 }
 .sub-panel-title {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.55rem;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.4rem;
 }
-.sub-panel-title i {
-  color: var(--accent);
+.sub-panel-title .title-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
+.sub-panel-title i { color: var(--accent); }
 .sub-panel.deduction-panel {
   background: #fffafa;
   border-color: var(--danger-line);
 }
-.sub-panel.deduction-panel .sub-panel-title {
-  color: #991b1b;
+.sub-panel.deduction-panel .sub-panel-title { color: #991b1b; }
+
+/* ==========================================================================
+   DASHBOARD — GUIDED WORKFLOW + SINGLE-VIEWPORT DESKTOP BENTO
+   ========================================================================== */
+.workflow-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
+}
+.wf-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.46rem 0.65rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  text-align: right;
+  font-size: 0.77rem;
+  font-weight: 600;
+  cursor: pointer;
+  justify-content: flex-start;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.wf-step:hover {
+  background: var(--surface-muted);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+.wf-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.wf-step-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+.wf-step-text small {
+  font-size: 0.67rem;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.wf-step.wf-done {
+  background: var(--success-soft);
+  border-color: var(--success-line);
+  color: var(--success);
+}
+.wf-step.wf-done .wf-num {
+  background: var(--success);
+  color: #ffffff;
+}
+.wf-step.wf-next {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.wf-step.wf-next .wf-num {
+  background: var(--accent);
+  color: #ffffff;
 }
 
-/* ===== DASHBOARD ===== */
 .quick-actions {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.7rem;
-  margin-bottom: 1rem;
+  gap: 0.5rem;
+  margin-bottom: 0.7rem;
 }
 .quick-action {
-  background: var(--surface-subtle);
+  background: #ffffff;
   color: var(--ink-2);
   border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 0.62rem 0.85rem;
-  font-size: 0.84rem;
+  border-radius: var(--r-md);
+  padding: 0.45rem 0.7rem;
+  font-size: 0.79rem;
   font-weight: 600;
-  box-shadow: none;
   justify-content: flex-start;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 .quick-action i {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: #ffffff;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: var(--surface-subtle);
   border: 1px solid var(--line);
   color: var(--accent) !important;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
 }
 .quick-action:hover {
   background: var(--accent-soft);
   border-color: var(--accent-line);
   color: var(--accent);
 }
+
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
+  gap: 0.65rem;
 }
 .summary-card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 1rem 1.1rem;
-  gap: 0.85rem;
-  box-shadow: var(--shadow-xs);
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  border-radius: var(--r-md);
+  padding: 0.72rem 0.88rem;
+  gap: 0.7rem;
+  box-shadow: none;
+  transition: border-color 0.14s ease;
 }
 .summary-card:hover {
   transform: none;
   border-color: var(--line-strong);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-xs);
 }
 .summary-icon {
-  min-width: 44px;
-  width: 44px;
-  height: 44px;
-  border-radius: 11px;
-  font-size: 1.22rem;
+  min-width: 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 1.1rem;
 }
 #summary-due-card .summary-icon {
   background-color: var(--danger-soft) !important;
@@ -1722,22 +1845,25 @@ button.btn-ghost:hover {
   border: 1px solid var(--warn-line);
 }
 .summary-content p {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   color: var(--ink-3);
   font-weight: 500;
 }
 .summary-content h3 {
-  font-size: 1.24rem;
+  font-size: 1.15rem;
   font-weight: 700;
   color: var(--ink);
-  margin-top: 0.15rem;
+  margin-top: 0.1rem;
+  border: none;
+  padding: 0;
 }
+
 .dash-progress-card {
-  margin-top: 0.9rem;
+  margin-top: 0.65rem;
   background: var(--surface-subtle);
   border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 0.72rem 1rem;
+  border-radius: var(--r-md);
+  padding: 0.55rem 0.85rem;
   display: none;
 }
 .dash-progress-head {
@@ -1745,14 +1871,14 @@ button.btn-ghost:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
   color: var(--ink-2);
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
 }
 .dash-progress-track {
-  height: 7px;
-  background: #e5e7eb;
+  height: 6px;
+  background: #e2e8f0;
   border-radius: 999px;
   overflow: hidden;
 }
@@ -1761,13 +1887,14 @@ button.btn-ghost:hover {
   width: 0%;
   background: var(--accent);
   border-radius: 999px;
-  transition: width 0.45s ease;
+  transition: width 0.4s var(--ease-snap);
 }
+
 .dash-bento-lower {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: 1rem;
-  margin-top: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 0.75rem;
+  margin-top: 0.7rem;
   align-items: stretch;
 }
 .dash-bento-lower .chart-container {
@@ -1776,29 +1903,27 @@ button.btn-ghost:hover {
   background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: none;
-  border-radius: 13px;
-  padding: 1rem 1.1rem;
+  border-radius: var(--r-md);
+  padding: 0.78rem 0.9rem;
   display: flex;
   flex-direction: column;
 }
 .milestones-panel {
   background: var(--surface-subtle);
   border: 1px solid var(--line);
-  border-radius: 13px;
-  padding: 1rem 1.1rem;
+  border-radius: var(--r-md);
+  padding: 0.78rem 0.9rem;
 }
-.milestones-panel h3.section-header {
-  margin-top: 0;
-}
+.milestones-panel h3.section-header { margin-top: 0; }
 #milestones-container {
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
 }
 .chart-stage {
   position: relative;
   width: 100%;
   flex: 1;
-  min-height: 220px;
+  min-height: 185px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1810,79 +1935,85 @@ button.btn-ghost:hover {
   left: auto !important;
   right: auto !important;
   margin: 0 auto !important;
-  max-width: 260px !important;
-  max-height: 260px !important;
+  max-width: 220px !important;
+  max-height: 220px !important;
 }
 #yearly-comparison-chart {
-  max-height: 260px !important;
+  max-height: 230px !important;
   width: 100% !important;
 }
 
-/* ===== CALCULATOR SPLIT WORKSPACE ===== */
+/* ==========================================================================
+   CALCULATOR — COMPACT DESKTOP ZERO-SCROLL + MOBILE STICKY ESTIMATE
+   ========================================================================== */
+.mobile-calc-sticky-bar { display: none; }
+
 .calc-workspace {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(290px, 0.95fr);
-  gap: 1.2rem;
+  grid-template-columns: minmax(0, 1.58fr) minmax(290px, 0.92fr);
+  gap: 0.9rem;
   align-items: start;
 }
 .calc-form-sections {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.65rem;
 }
 .calc-row-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.8rem;
+  gap: 0.65rem;
 }
 .calc-row-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.8rem;
+  gap: 0.65rem;
+}
+.calc-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
 }
 .calc-side-panel {
   position: sticky;
-  top: 76px;
+  top: 66px;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
+  gap: 0.65rem;
 }
 .live-preview-card {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
   border-top: 3px solid var(--accent);
-  border-radius: 13px;
-  padding: 1.05rem 1.15rem;
-  box-shadow: var(--shadow-sm);
+  border-radius: var(--r-md);
+  padding: 0.85rem 0.95rem;
 }
 .live-preview-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.55rem;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
 }
 .live-preview-label {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--ink-3);
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
-.live-preview-label i {
-  color: var(--accent);
-}
+.live-preview-label i { color: var(--accent); }
 .live-badge {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
-  font-size: 0.72rem;
+  gap: 0.25rem;
+  font-size: 0.7rem;
   font-weight: 600;
   background: var(--surface-muted);
   color: var(--ink-2);
-  padding: 0.2rem 0.6rem;
+  padding: 0.16rem 0.52rem;
   border-radius: 999px;
 }
 .live-badge.eligible {
@@ -1896,142 +2027,151 @@ button.btn-ghost:hover {
   border: 1px solid var(--warn-line);
 }
 .live-zakat-amount {
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 800;
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--accent);
-  font-variant-numeric: tabular-nums;
-  margin: 0.15rem 0 0.75rem;
+  margin: 0.1rem 0 0.6rem;
 }
 .live-stats-row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem;
-  padding-top: 0.7rem;
+  gap: 0.5rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--line);
-  font-size: 0.8rem;
+  font-size: 0.77rem;
 }
 .live-stats-row span {
   display: block;
   color: var(--ink-3);
-  font-size: 0.73rem;
+  font-size: 0.7rem;
 }
 .live-stats-row strong {
   color: var(--ink);
-  font-size: 0.92rem;
-  font-variant-numeric: tabular-nums;
+  font-size: 0.88rem;
 }
 .prices-strip-wrap {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
-.prices-strip-wrap .info-area {
-  margin-bottom: 0;
-}
+.prices-strip-wrap .info-area { margin-bottom: 0; }
 
-/* ===== TOOL SPLIT GRIDS & CHIPS ===== */
+/* ==========================================================================
+   TOOL SPLIT GRIDS, CHIPS & LIVE MINI-PREVIEWS
+   ========================================================================== */
 .tool-split-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 1.15rem;
+  gap: 0.9rem;
   align-items: start;
 }
 .preset-chips-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-bottom: 0.85rem;
+  gap: 0.34rem;
+  margin-bottom: 0.65rem;
 }
 .chip-btn {
   background: #ffffff;
   color: var(--ink-2);
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.77rem;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.73rem;
   font-weight: 600;
-  box-shadow: none;
 }
 .chip-btn:hover,
 .chip-btn.active {
   background: var(--accent-soft);
   color: var(--accent);
-  border-color: var(--accent-line);
+  border-color: var(--accent);
+}
+.mini-live-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0.48rem 0.72rem;
+  border-radius: var(--r-sm);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  font-size: 0.79rem;
+  color: var(--ink-2);
+}
+.mini-live-strip strong {
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
 }
 #fidya-kaffara details {
   background: var(--surface-subtle);
   border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 0.8rem 1rem;
-  margin-bottom: 0.65rem;
+  border-radius: var(--r-md);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.55rem;
 }
-#fidya-kaffara summary {
-  cursor: pointer;
-  color: var(--ink);
-  font-weight: 600;
-}
-#fidya-kaffara details ul {
-  margin-top: 0.5rem;
-  padding-right: 1.2rem;
-  font-size: 0.86rem;
-  color: var(--ink-2);
-}
+#fidya-kaffara summary { cursor: pointer; color: var(--ink); font-weight: 600; font-size: 0.84rem; }
+#fidya-kaffara details ul { margin-top: 0.4rem; padding-right: 1.15rem; font-size: 0.81rem; color: var(--ink-2); }
 
-/* ===== MIRAS WORKSPACE ===== */
-.miras-sections {
+/* ==========================================================================
+   MIRAS — 2-COLUMN ZERO-SCROLL DESKTOP WORKSPACE
+   ========================================================================== */
+.miras-desktop-split {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.86fr) minmax(0, 1.34fr);
+  gap: 0.85rem;
+  align-items: start;
+}
+.miras-left-col {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
+  gap: 0.65rem;
 }
 .miras-estate-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
 }
 .miras-net-pill {
-  margin-top: 0.7rem;
-  padding: 0.55rem 0.85rem;
-  border-radius: 9px;
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.72rem;
+  border-radius: var(--r-sm);
   background: #ffffff;
   border: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  font-size: 0.83rem;
+  gap: 0.4rem;
+  font-size: 0.79rem;
   color: var(--ink-2);
 }
-.miras-net-pill strong {
-  color: var(--accent);
-  font-size: 0.96rem;
-}
-.miras-will-warn {
-  color: var(--danger);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
+.miras-net-pill strong { color: var(--accent); font-size: 0.92rem; }
+.miras-will-warn { color: var(--danger); font-size: 0.74rem; font-weight: 600; }
+
 .miras-spouse-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem;
-  margin-bottom: 0.85rem;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
 }
 .spouse-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
+  gap: 0.35rem;
   background: #ffffff;
   border: 1px solid var(--line-strong);
-  padding: 0.4rem 0.82rem;
+  padding: 0.32rem 0.7rem;
   border-radius: 999px;
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.84rem;
+  font-size: 0.79rem;
   color: var(--ink-2);
-  transition: all 0.15s ease;
+  transition: all 0.14s ease;
 }
 .spouse-pill:has(input:checked) {
   background: var(--accent-soft);
@@ -2041,33 +2181,28 @@ button.btn-ghost:hover {
 .miras-heirs-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.7rem 0.85rem;
+  gap: 0.52rem 0.65rem;
 }
-.stepper-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.3rem;
-}
+.stepper-wrap { display: flex; align-items: center; gap: 0.25rem; }
 .stepper-wrap input {
   text-align: center !important;
   font-weight: 700;
-  padding: 0.48rem 0.3rem;
+  padding: 0.38rem 0.25rem;
 }
 .stepper-btn {
-  width: 34px;
-  height: 36px;
+  width: 30px;
+  height: 32px;
   padding: 0;
-  border-radius: 8px;
+  border-radius: 7px;
   background: #ffffff;
   color: var(--ink-2);
   border: 1px solid var(--line-strong);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  box-shadow: none;
   flex-shrink: 0;
 }
 .stepper-btn:hover {
-  background: var(--surface-muted);
+  background: var(--accent-soft);
   color: var(--accent);
   border-color: var(--accent);
 }
@@ -2075,27 +2210,26 @@ button.btn-ghost:hover {
   display: flex !important;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.4rem;
   background: #ffffff;
   border: 1px solid var(--line-strong);
-  border-radius: 9px;
-  padding: 0.56rem 0.8rem;
+  border-radius: var(--r-sm);
+  padding: 0.44rem 0.65rem;
   cursor: pointer;
   margin-bottom: 0 !important;
   color: var(--ink-2);
-  transition: all 0.15s ease;
+  font-size: 0.77rem;
+  transition: all 0.14s ease;
 }
 .check-card:has(input:checked) {
   background: var(--accent-soft);
   border-color: var(--accent);
   color: var(--accent);
 }
-.check-card.is-dimmed {
-  opacity: 0.52;
-}
+.check-card.is-dimmed { opacity: 0.48; }
 .check-card input.big-checkbox {
-  width: 1.12rem;
-  height: 1.12rem;
+  width: 1.05rem;
+  height: 1.05rem;
   margin: 0;
   accent-color: var(--accent);
   cursor: pointer;
@@ -2103,161 +2237,221 @@ button.btn-ghost:hover {
 .miras-special-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+  gap: 0.5rem;
 }
 
-/* ===== PAYMENTS ===== */
+/* ==========================================================================
+   PAYMENTS — COMPACT SPLIT WORKSPACE + RESPONSIVE MOBILE LIST CARDS
+   ========================================================================== */
 .payments-workspace {
   display: grid;
-  grid-template-columns: minmax(330px, 0.92fr) minmax(0, 1.38fr);
-  gap: 1.15rem;
+  grid-template-columns: minmax(320px, 0.86fr) minmax(0, 1.44fr);
+  gap: 0.9rem;
   align-items: start;
 }
 .payments-history-toolbar {
   display: grid;
-  grid-template-columns: minmax(145px, 0.75fr) minmax(0, 1.25fr);
-  gap: 0.7rem;
+  grid-template-columns: minmax(140px, 0.65fr) minmax(0, 1.35fr);
+  gap: 0.6rem;
   align-items: end;
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.55rem;
 }
-.payments-history-toolbar .form-group {
-  margin-bottom: 0;
+.payments-history-toolbar .form-group { margin-bottom: 0; }
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
+.search-input-wrap input { padding-left: 2rem; }
+.search-clear-btn {
+  position: absolute;
+  left: 6px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink-3);
+  border: none;
+  font-size: 0.75rem;
+  display: none;
+}
+.search-clear-btn.visible { display: inline-flex; }
+.search-clear-btn:hover { background: var(--line); color: var(--ink); }
+
 .table-container {
-  margin-top: 0.45rem;
+  margin-top: 0.35rem;
   border: 1px solid var(--line);
-  border-radius: 11px;
+  border-radius: var(--r-md);
   background: #ffffff;
   overflow-x: auto;
+  max-height: 460px;
+  overflow-y: auto;
 }
-table {
-  min-width: 540px;
-}
+table { min-width: 520px; }
 th {
   background: var(--surface-subtle);
   color: var(--ink-3);
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.65rem 0.78rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.52rem 0.65rem;
   border-top: none;
   border-bottom: 1px solid var(--line);
   white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 2;
 }
 td {
-  padding: 0.65rem 0.78rem;
-  font-size: 0.85rem;
+  padding: 0.52rem 0.65rem;
+  font-size: 0.81rem;
   color: var(--ink-2);
-  border-bottom: 1px solid #f3f4f6;
+  border-bottom: 1px solid #f1f5f9;
 }
-tbody tr:hover {
-  background: var(--surface-subtle);
-}
+tbody tr:hover { background: var(--surface-subtle); }
+
 .count-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--surface-muted);
-  color: var(--ink-2);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
   border-radius: 999px;
-  padding: 0.12rem 0.55rem;
-  font-size: 0.74rem;
+  padding: 0.08rem 0.48rem;
+  font-size: 0.71rem;
   font-weight: 700;
-  margin-right: 0.35rem;
+  margin-right: 0.3rem;
+}
+.rem-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.14rem 0.52rem;
+  border-radius: 999px;
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid var(--warn-line);
+}
+.rem-pill.paid-ok {
+  background: var(--success-soft);
+  color: var(--success);
+  border-color: var(--success-line);
 }
 
-/* ===== HISTORY / REPORTS / SETTINGS / INFO ===== */
+/* ==========================================================================
+   HISTORY / REPORTS / SETTINGS / INFO / CHARITIES
+   ========================================================================== */
 #history-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 0.8rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.65rem;
 }
-#history-list .placeholder-text {
-  grid-column: 1 / -1;
-}
+#history-list .placeholder-text { grid-column: 1 / -1; }
 .history-item {
   margin-bottom: 0;
   background: var(--surface-subtle);
   border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 0.9rem 1.05rem;
+  border-radius: var(--r-md);
+  padding: 0.75rem 0.9rem;
 }
 .history-item:hover {
   background: var(--accent-soft);
   border-color: var(--accent-line);
   box-shadow: none;
 }
+
 .reports-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.6rem;
   background: var(--surface-subtle);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1rem;
+  border-radius: var(--r-md);
+  padding: 0.65rem 0.85rem;
+  margin-bottom: 0.75rem;
 }
 .reports-toolbar .form-group {
-  min-width: 190px;
-  flex: 1 1 200px;
-  max-width: 260px;
+  min-width: 180px;
+  flex: 1 1 190px;
+  max-width: 240px;
 }
 .reports-toolbar-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 .reports-toolbar .report-actions,
-.reports-toolbar .data-actions {
-  margin: 0;
-}
+.reports-toolbar .data-actions { margin: 0; }
+
 .reports-bento {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 1rem;
+  gap: 0.8rem;
   align-items: start;
 }
 .reports-bento .chart-container {
   margin-top: 0 !important;
   border: 1px solid var(--line);
   box-shadow: none;
-  border-radius: 12px;
+  border-radius: var(--r-md);
+  padding: 0.75rem 0.9rem;
 }
+
 .settings-grid,
 .settings-extras-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.75rem;
 }
-.settings-extras-grid {
-  margin-top: 1rem;
-}
+.settings-extras-grid { margin-top: 0.75rem; }
 .settings-extras-grid .sub-panel {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.5rem;
 }
-.settings-extras-grid .data-actions {
-  margin-top: 0;
-  justify-content: flex-start;
+.settings-extras-grid .data-actions { margin-top: 0; justify-content: flex-start; }
+
+.settings-nisab-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--line-strong);
 }
+.nisab-mini-box {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  padding: 0.4rem 0.6rem;
+  font-size: 0.74rem;
+  color: var(--ink-3);
+}
+.nisab-mini-box strong {
+  display: block;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
 .lang-switcher {
   background: var(--surface-muted);
   border: 1px solid var(--line);
-  padding: 0.25rem;
-  border-radius: 10px;
+  padding: 0.2rem;
+  border-radius: var(--r-sm);
   width: fit-content;
-  margin: 0 auto 1rem;
+  margin: 0 auto 0.75rem;
 }
 .lang-switcher button {
-  border-radius: 7px;
-  padding: 0.38rem 0.88rem;
+  border-radius: 6px;
+  padding: 0.32rem 0.78rem;
   background: transparent;
   color: var(--ink-2);
-  box-shadow: none;
+  font-size: 0.79rem;
 }
 .lang-switcher button.active {
   background: #ffffff;
@@ -2267,144 +2461,278 @@ tbody tr:hover {
 #info details {
   background: var(--surface-subtle);
   border: 1px solid var(--line);
-  border-radius: 11px;
-  padding: 0.85rem 1.05rem;
-  margin-bottom: 0.65rem;
+  border-radius: var(--r-md);
+  padding: 0.7rem 0.9rem;
+  margin-bottom: 0.55rem;
 }
 #charity-list {
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.7rem;
 }
 
-/* ===== MODALS ===== */
+/* ==========================================================================
+   MODALS & QUICK COMMAND PALETTE (Ctrl+K)
+   ========================================================================== */
 .modal-overlay {
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  background: rgba(17, 24, 39, 0.45);
+  background: rgba(15, 23, 42, 0.45);
   padding: 1rem;
 }
 .modal-content {
-  max-width: 500px;
+  max-width: 480px;
   width: 100%;
   max-height: 86vh;
-  border-radius: 16px;
-  padding: 1.4rem;
+  border-radius: var(--r-lg);
+  padding: 1.25rem;
   box-shadow: var(--shadow-md);
   border: 1px solid var(--line);
 }
-
-/* ===== MOBILE NATIVE BAR & SHEET (HIDDEN ON DESKTOP) ===== */
-.mobile-bottom-nav,
-.mobile-sheet-backdrop,
-.mobile-more-sheet {
-  display: none;
+#quick-command-modal .modal-content {
+  max-width: 520px;
+  padding: 0.9rem;
+}
+.cmd-search-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 0.45rem 0.75rem;
+  background: var(--surface-subtle);
+  margin-bottom: 0.65rem;
+}
+.cmd-search-box i { color: var(--accent); font-size: 1rem; }
+.cmd-search-box input {
+  border: none;
+  background: transparent;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--ink);
+  outline: none;
+}
+.cmd-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-height: 310px;
+  overflow-y: auto;
+}
+.cmd-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.52rem 0.72rem;
+  border-radius: var(--r-sm);
+  background: transparent;
+  color: var(--ink-2);
+  border: 1px solid transparent;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: right;
+}
+.cmd-item:hover,
+.cmd-item.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--accent);
+}
+.cmd-item-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.cmd-item-tag {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: var(--surface-muted);
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
 }
 
-/* ===== MEDIUM SCREENS ===== */
+/* Native Floating Toast Pills */
+#toast-container {
+  position: fixed;
+  top: 62px;
+  left: 16px;
+  z-index: 1060;
+  width: 310px;
+}
+.toast {
+  border-radius: var(--r-md);
+  padding: 0.7rem 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md);
+}
+
+/* Hidden on Desktop */
+.mobile-bottom-nav,
+.mobile-sheet-backdrop,
+.mobile-more-sheet { display: none; }
+
+/* ==========================================================================
+   TABLET / MEDIUM DESKTOP BREAKPOINTS
+   ========================================================================== */
 @media (max-width: 1240px) {
-  .payments-workspace {
-    grid-template-columns: 1fr;
-  }
-  .miras-estate-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .payments-workspace,
+  .miras-desktop-split { grid-template-columns: 1fr; }
 }
 @media (max-width: 1100px) {
   .calc-workspace,
   .dash-bento-lower,
   .reports-bento,
-  .tool-split-grid {
-    grid-template-columns: 1fr;
-  }
-  .calc-side-panel {
-    position: static;
-  }
-  .quick-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .tool-split-grid { grid-template-columns: 1fr; }
+  .calc-side-panel { position: static; }
+  .workflow-stepper,
+  .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* ===== MOBILE-FIRST NATIVE APP SHELL (< 1024px) ===== */
+/* ==========================================================================
+   MOBILE-FIRST REACT NATIVE APP SHELL (< 1024px)
+   ========================================================================== */
 @media (max-width: 1023px) {
   body {
-    font-size: 15px;
+    font-size: 14.5px;
     background: var(--canvas);
   }
   .container {
     display: block;
     min-height: 100dvh;
-    padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
   }
   header {
     position: sticky;
     top: 0;
     height: auto;
-    min-height: 56px;
-    padding: calc(0.5rem + env(safe-area-inset-top, 0px)) 0.9rem 0.5rem;
-    background: rgba(255, 255, 255, 0.95);
+    min-height: 52px;
+    padding: calc(0.4rem + env(safe-area-inset-top, 0px)) 0.8rem 0.4rem;
+    background: rgba(255, 255, 255, 0.96);
     border-bottom: 1px solid var(--line);
   }
   .sidebar-toggle-btn,
   header .header-subtitle,
-  .topbar-desktop-only {
-    display: none !important;
-  }
+  .topbar-desktop-only { display: none !important; }
+
   .brand-titles {
     flex-direction: column;
     align-items: flex-start;
     gap: 0;
   }
-  header h1 {
-    font-size: 1.08rem;
-  }
-  header h1 .bi-moon-stars-fill {
-    width: 28px;
-    height: 28px;
-    font-size: 0.85rem;
-  }
-  .mobile-screen-title {
-    display: block;
-    font-size: 0.74rem;
-    color: var(--ink-3);
-  }
+  header h1 { font-size: 1.02rem; }
+  header h1 .bi-moon-stars-fill { width: 26px; height: 26px; font-size: 0.8rem; }
+  .mobile-screen-title { display: block; }
+
   .mobile-settings-shortcut {
     display: inline-flex;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     padding: 0;
-    border-radius: 10px;
+    border-radius: 9px;
   }
   #islamic-date-display {
-    font-size: 0.72rem !important;
-    padding: 0.22rem 0.52rem;
-    max-width: 132px;
+    font-size: 0.7rem !important;
+    padding: 0.2rem 0.48rem;
+    max-width: 122px;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  nav {
-    display: none !important;
+
+  nav { display: none !important; }
+
+  /* React Native Horizontal Segmented Quick-Pills Strip */
+  .mobile-quick-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    padding: 0.45rem 0.75rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
-  main {
-    padding: 0.75rem 0.75rem 0.6rem;
+  .mobile-quick-strip::-webkit-scrollbar { display: none; }
+  .mq-pill {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.34rem 0.72rem;
+    border-radius: 999px;
+    background: var(--surface-subtle);
+    color: var(--ink-2);
+    border: 1px solid var(--line);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
+  .mq-pill i { font-size: 0.82rem; color: var(--ink-3); }
+  .mq-pill.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .mq-pill.active i { color: #ffffff; }
+
+  main { padding: 0.65rem 0.65rem 0.5rem; }
   .tab-content.card {
-    padding: 1rem;
-    border-radius: 14px;
-    box-shadow: var(--shadow-xs);
+    padding: 0.85rem;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
   }
+
+  /* Mobile Sticky Live Zakat Bar inside Calculator */
+  .mobile-calc-sticky-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    position: sticky;
+    top: 52px;
+    z-index: 20;
+    background: var(--accent);
+    color: #ffffff;
+    border-radius: var(--r-md);
+    padding: 0.55rem 0.8rem;
+    margin-bottom: 0.7rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .mobile-calc-sticky-bar small {
+    display: block;
+    font-size: 0.68rem;
+    opacity: 0.86;
+  }
+  .mobile-calc-sticky-bar strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .mobile-calc-sticky-pill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    white-space: nowrap;
+  }
+
   .dashboard-grid,
   .calc-row-2,
   .calc-row-3,
+  .calc-row-4,
   .miras-heirs-grid,
   .miras-special-grid,
   .settings-grid,
   .settings-extras-grid,
-  .payments-history-toolbar {
-    grid-template-columns: 1fr;
-  }
-  .miras-estate-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .payments-history-toolbar { grid-template-columns: 1fr; }
+
+  .miras-estate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* 44px+ Native Touch Targets & No iOS Input Zoom */
   .form-group input,
   .form-group select,
   .form-group textarea {
@@ -2418,6 +2746,7 @@ tbody tr:hover {
     flex: 1 1 auto;
     border-radius: 10px;
   }
+  .stepper-btn { width: 40px; height: 42px; font-size: 1.1rem; }
 
   /* Native Frosted Bottom Tab Bar */
   .mobile-bottom-nav {
@@ -2429,10 +2758,10 @@ tbody tr:hover {
     right: 0;
     z-index: 60;
     background: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border-top: 1px solid var(--line);
-    padding: 0.3rem 0.3rem calc(0.38rem + env(safe-area-inset-bottom, 0px));
+    padding: 0.26rem 0.28rem calc(0.32rem + env(safe-area-inset-bottom, 0px));
     gap: 0.1rem;
   }
   .mob-nav-btn {
@@ -2440,30 +2769,20 @@ tbody tr:hover {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.16rem;
-    padding: 0.35rem 0.15rem;
+    gap: 0.14rem;
+    padding: 0.3rem 0.12rem;
     border-radius: 10px;
     background: transparent;
     color: var(--ink-3);
     border: none;
-    box-shadow: none;
-    font-size: 0.69rem;
+    font-size: 0.67rem;
     font-weight: 600;
     font-family: var(--font-ui) !important;
-    min-height: 50px;
+    min-height: 48px;
   }
-  .mob-nav-btn i {
-    font-size: 1.2rem;
-    line-height: 1;
-  }
-  .mob-nav-btn:hover {
-    background: transparent;
-    color: var(--accent);
-    box-shadow: none;
-  }
-  .mob-nav-btn:active {
-    transform: scale(0.93);
-  }
+  .mob-nav-btn i { font-size: 1.15rem; line-height: 1; }
+  .mob-nav-btn:hover { background: transparent; color: var(--accent); }
+  .mob-nav-btn:active { transform: scale(0.92); }
   .mob-nav-btn.active {
     color: var(--accent);
     background: var(--accent-soft);
@@ -2474,18 +2793,16 @@ tbody tr:hover {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(17, 24, 39, 0.4);
+    background: rgba(15, 23, 42, 0.42);
     backdrop-filter: blur(3px);
     -webkit-backdrop-filter: blur(3px);
     z-index: 70;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease;
+    transition: opacity 0.2s ease;
   }
-  .mobile-sheet-backdrop.open {
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .mobile-sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
   .mobile-more-sheet {
     display: block;
     position: fixed;
@@ -2495,35 +2812,30 @@ tbody tr:hover {
     z-index: 75;
     background: #ffffff;
     border-radius: 22px 22px 0 0;
-    padding: 0.65rem 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -12px 32px -8px rgba(17, 24, 39, 0.18);
+    padding: 0.6rem 0.9rem calc(1rem + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -12px 32px -8px rgba(15, 23, 42, 0.18);
     max-height: 82dvh;
     overflow-y: auto;
     transform: translateY(105%);
-    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.26s var(--ease-snap);
+    touch-action: pan-y;
   }
-  .mobile-more-sheet.open {
-    transform: translateY(0);
-  }
+  .mobile-more-sheet.open { transform: translateY(0); }
+
   .sheet-handle {
-    width: 38px;
+    width: 40px;
     height: 4px;
-    background: #d1d5db;
+    background: #cbd5e1;
     border-radius: 999px;
-    margin: 0 auto 0.85rem;
+    margin: 0 auto 0.75rem;
   }
   .sheet-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 0.85rem;
+    margin-bottom: 0.75rem;
   }
-  .sheet-header h3 {
-    border: none;
-    margin: 0;
-    padding: 0;
-    font-size: 1rem;
-  }
+  .sheet-header h3 { border: none; margin: 0; padding: 0; font-size: 0.96rem; }
   .sheet-close-btn {
     width: 32px;
     height: 32px;
@@ -2531,12 +2843,11 @@ tbody tr:hover {
     border-radius: 999px;
     background: var(--surface-muted);
     color: var(--ink-2);
-    box-shadow: none;
   }
   .sheet-apps-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.6rem;
+    gap: 0.55rem;
   }
   .sheet-app-tile {
     display: flex;
@@ -2544,61 +2855,55 @@ tbody tr:hover {
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 0.38rem;
-    padding: 0.78rem 0.4rem;
+    gap: 0.34rem;
+    padding: 0.72rem 0.35rem;
     border-radius: 13px;
     background: var(--surface-subtle);
     border: 1px solid var(--line);
     color: var(--ink-2);
-    font-size: 0.77rem;
+    font-size: 0.75rem;
     font-weight: 600;
     font-family: var(--font-ui) !important;
-    box-shadow: none;
   }
   .sheet-app-tile i {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     border-radius: 10px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     background: #ffffff;
     border: 1px solid var(--line);
     color: var(--accent) !important;
   }
   .sheet-app-tile.active {
     background: var(--accent-soft);
-    border-color: var(--accent-line);
+    border-color: var(--accent);
     color: var(--accent);
   }
-  .sheet-app-tile:active {
-    transform: scale(0.95);
-  }
+  .sheet-app-tile:active { transform: scale(0.94); }
 
   /* Native Bottom Sheet Modals on Mobile */
-  .modal-overlay {
-    align-items: flex-end;
-    padding: 0;
-  }
+  .modal-overlay { align-items: flex-end; padding: 0; }
   .modal-content {
     max-width: 100%;
     width: 100%;
     border-radius: 22px 22px 0 0;
-    padding: 1.2rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+    padding: 1.1rem 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
     max-height: 85dvh;
   }
   .modal-content::before {
     content: '';
     display: block;
-    width: 38px;
+    width: 40px;
     height: 4px;
     border-radius: 999px;
-    background: #d1d5db;
-    margin: -0.3rem auto 0.85rem;
+    background: #cbd5e1;
+    margin: -0.25rem auto 0.75rem;
   }
   #toast-container {
-    top: calc(10px + env(safe-area-inset-top, 0px));
+    top: calc(8px + env(safe-area-inset-top, 0px));
     left: 50%;
     transform: translateX(-50%);
     width: calc(100% - 24px);
@@ -2606,38 +2911,85 @@ tbody tr:hover {
   }
 }
 
-@media (max-width: 480px) {
-  .miras-estate-grid {
-    grid-template-columns: 1fr;
+/* Mobile Transaction Card List for Payments Table (<= 640px) */
+@media (max-width: 640px) {
+  .table-container {
+    border: none;
+    background: transparent;
+    max-height: none;
+    overflow: visible;
   }
-  .quick-actions {
+  #payment-history-list { min-width: 0; display: block; }
+  #payment-history-list thead { display: none; }
+  #payment-history-list tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  #payment-history-list tr {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.3rem 0.6rem;
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 0.65rem 0.75rem;
   }
+  #payment-history-list tr td {
+    border: none;
+    padding: 0.12rem 0;
+    font-size: 0.8rem;
+  }
+  #payment-history-list tr td:only-child {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--ink-3);
+  }
+  #payment-history-list tr td:nth-child(3) {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 0.92rem;
+  }
+  #payment-history-list tr td:last-child {
+    grid-column: 1 / -1;
+    border-top: 1px dashed var(--line);
+    padding-top: 0.4rem;
+    margin-top: 0.2rem;
+    display: flex;
+    gap: 0.4rem;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .miras-estate-grid { grid-template-columns: 1fr; }
+  .workflow-stepper,
+  .quick-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media print {
   .mobile-bottom-nav,
   .mobile-sheet-backdrop,
   .mobile-more-sheet,
+  .mobile-quick-strip,
+  .mobile-calc-sticky-bar,
+  .workflow-stepper,
   .quick-actions,
   .reports-toolbar,
   .live-preview-card,
   .preset-chips-bar,
   .sidebar-toggle-btn,
-  .header-meta-actions {
-    display: none !important;
-  }
+  .header-meta-actions { display: none !important; }
   .container,
-  .reports-bento {
-    display: block !important;
-    padding: 0 !important;
-  }
+  .reports-bento { display: block !important; padding: 0 !important; }
 }
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">مرکزی مواد پر جائیں</a>
 <div aria-live="polite" class="sr-only" id="ux-live-region" role="status"></div>
+
+<!-- Payment Plan Modal -->
 <div class="modal-overlay no-print" id="plan-modal">
 <div class="modal-content">
 <h3>ادائیگی کا پلان بنائیں</h3>
@@ -2658,6 +3010,22 @@ tbody tr:hover {
 </form>
 </div>
 </div>
+
+<!-- Quick Command / Jump Modal (Ctrl+K) -->
+<div aria-label="فوری تلاش اور نیویگیشن" aria-modal="true" class="modal-overlay no-print" id="quick-command-modal" role="dialog">
+<div class="modal-content">
+<div class="cmd-search-box">
+<i class="bi bi-search"></i>
+<input autocomplete="off" id="cmd-search-input" placeholder="ٹول یا عمل تلاش کریں (مثلاً: سونا، ادائیگی، میراث، بیک اپ)..." type="search"/>
+</div>
+<div class="cmd-results" id="cmd-results-list"></div>
+<div class="modal-actions" style="margin-top:0.7rem; justify-content:space-between; align-items:center;">
+<span style="font-size:0.72rem; color:var(--ink-3);">منتخب کرنے کے لیے Enter یا کلک کریں</span>
+<button class="secondary" id="cmd-close-btn" type="button">بند کریں</button>
+</div>
+</div>
+</div>
+
 <div class="container">
 <header class="no-print">
 <div class="header-brand-wrap">
@@ -2671,64 +3039,63 @@ tbody tr:hover {
 <div class="header-meta-actions">
 <p id="islamic-date-display"></p>
 <p class="offline-chip" hidden="" id="offline-chip"><i class="bi bi-cloud-slash"></i> آف لائن</p>
+<button aria-label="فوری تلاش" class="topbar-btn" id="open-cmd-btn" title="فوری تلاش (Ctrl+K)" type="button"><i class="bi bi-search"></i> <span class="topbar-desktop-only">تلاش</span> <span class="cmd-kbd topbar-desktop-only">Ctrl+K</span></button>
 <button class="topbar-btn topbar-desktop-only" id="font-style-toggle" title="خط تبدیل کریں (جدید / نستعلیق)" type="button"><i class="bi bi-fonts"></i> <span>نستعلیق</span></button>
 <button class="topbar-btn topbar-desktop-only" onclick="showTab('payments')" type="button"><i class="bi bi-plus-circle"></i> ادائیگی</button>
 <button class="topbar-btn topbar-cta topbar-desktop-only" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i> نیا حساب</button>
 <button aria-label="سیٹنگز" class="topbar-btn mobile-settings-shortcut" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i></button>
 </div>
 </header>
+
+<!-- Mobile React Native Style Horizontal Segmented Quick Strip -->
+<div aria-label="فوری ٹول پٹی" class="mobile-quick-strip no-print" id="mobile-quick-strip">
+<button class="mq-pill" data-mq-tab="dashboard" onclick="showTab('dashboard')" type="button"><i class="bi bi-grid-1x2-fill"></i> ڈیش بورڈ</button>
+<button class="mq-pill" data-mq-tab="calculator" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i> زکوٰۃ</button>
+<button class="mq-pill" data-mq-tab="payments" onclick="showTab('payments')" type="button"><i class="bi bi-cash-coin"></i> ادائیگیاں</button>
+<button class="mq-pill" data-mq-tab="ushr" onclick="showTab('ushr')" type="button"><i class="bi bi-tree-fill"></i> عشر</button>
+<button class="mq-pill" data-mq-tab="fidya-kaffara" onclick="showTab('fidya-kaffara')" type="button"><i class="bi bi-shield-fill-exclamation"></i> فدیہ</button>
+<button class="mq-pill" data-mq-tab="miras" onclick="showTab('miras')" type="button"><i class="bi bi-diagram-3-fill"></i> میراث</button>
+<button class="mq-pill" data-mq-tab="hijri-age" onclick="showTab('hijri-age')" type="button"><i class="bi bi-calendar-heart"></i> ہجری عمر</button>
+<button class="mq-pill" data-mq-tab="history" onclick="showTab('history')" type="button"><i class="bi bi-clock-history"></i> تاریخ</button>
+<button class="mq-pill" data-mq-tab="reports" onclick="showTab('reports')" type="button"><i class="bi bi-bar-chart-line-fill"></i> رپورٹس</button>
+<button class="mq-pill" data-mq-tab="charities" onclick="showTab('charities')" type="button"><i class="bi bi-building"></i> ادارے</button>
+<button class="mq-pill" data-mq-tab="info" onclick="showTab('info')" type="button"><i class="bi bi-info-circle-fill"></i> معلومات</button>
+<button class="mq-pill" data-mq-tab="settings" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i> سیٹنگز</button>
+</div>
+
 <nav aria-label="ایپ کے حصے" class="no-print">
 <ul>
 <li aria-hidden="true" class="nav-section-label">مرکزی انتظام</li>
-<li>
-<button id="tab-dash" onclick="showTab('dashboard')" title="ڈیش بورڈ"><i class="bi bi-layout-wtf"></i> <span>ڈیش بورڈ</span></button>
-</li>
-<li>
-<button id="tab-calc" onclick="showTab('calculator')" title="زکوٰۃ کیلکولیٹر"><i class="bi bi-calculator-fill"></i> <span>کیلکولیٹر</span></button>
-</li>
-<li>
-<button id="tab-pay" onclick="showTab('payments')" title="ادائیگیاں"><i class="bi bi-cash-coin"></i> <span>ادائیگیاں</span></button>
-</li>
-<li>
-<button id="tab-hist" onclick="showTab('history')" title="تاریخ"><i class="bi bi-clock-history"></i> <span>تاریخ</span></button>
-</li>
-<li>
-<button id="tab-rep" onclick="showTab('reports')" title="رپورٹس"><i class="bi bi-bar-chart-line-fill"></i> <span>رپورٹس</span></button>
-</li>
+<li><button id="tab-dash" onclick="showTab('dashboard')" title="ڈیش بورڈ"><i class="bi bi-layout-wtf"></i> <span>ڈیش بورڈ</span></button></li>
+<li><button id="tab-calc" onclick="showTab('calculator')" title="زکوٰۃ کیلکولیٹر"><i class="bi bi-calculator-fill"></i> <span>کیلکولیٹر</span></button></li>
+<li><button id="tab-pay" onclick="showTab('payments')" title="ادائیگیاں"><i class="bi bi-cash-coin"></i> <span>ادائیگیاں</span></button></li>
+<li><button id="tab-hist" onclick="showTab('history')" title="تاریخ"><i class="bi bi-clock-history"></i> <span>تاریخ</span></button></li>
+<li><button id="tab-rep" onclick="showTab('reports')" title="رپورٹس"><i class="bi bi-bar-chart-line-fill"></i> <span>رپورٹس</span></button></li>
 <li aria-hidden="true" class="nav-section-label">اسلامی کیلکولیٹرز</li>
-<li>
-<button id="tab-ushr" onclick="showTab('ushr')" title="عشر کیلکولیٹر"><i class="bi bi-tree-fill"></i> <span>عشر کیلکولیٹر</span></button>
-</li>
-<li>
-<button id="tab-fidy" onclick="showTab('fidya-kaffara')" title="فدیہ اور کفارہ"><i class="bi bi-shield-fill-exclamation"></i> <span>فدیہ/کفارہ</span></button>
-</li>
-<li>
-<button id="tab-mira" onclick="showTab('miras')" title="میراث کیلکولیٹر"><i class="bi bi-diagram-3-fill"></i> <span>میراث کیلکولیٹر</span></button>
-</li>
-<li>
-<button id="tab-hija" onclick="showTab('hijri-age')" title="ہجری عمر"><i class="bi bi-calendar-heart"></i> <span>ہجری عمر</span></button>
-</li>
+<li><button id="tab-ushr" onclick="showTab('ushr')" title="عشر کیلکولیٹر"><i class="bi bi-tree-fill"></i> <span>عشر کیلکولیٹر</span></button></li>
+<li><button id="tab-fidy" onclick="showTab('fidya-kaffara')" title="فدیہ اور کفارہ"><i class="bi bi-shield-fill-exclamation"></i> <span>فدیہ/کفارہ</span></button></li>
+<li><button id="tab-mira" onclick="showTab('miras')" title="میراث کیلکولیٹر"><i class="bi bi-diagram-3-fill"></i> <span>میراث کیلکولیٹر</span></button></li>
+<li><button id="tab-hija" onclick="showTab('hijri-age')" title="ہجری عمر"><i class="bi bi-calendar-heart"></i> <span>ہجری عمر</span></button></li>
 <li aria-hidden="true" class="nav-section-label">رہنمائی و سیٹنگز</li>
-<li>
-<button id="tab-char" onclick="showTab('charities')" title="عطیہ دہندگان"><i class="bi bi-building"></i> <span>عطیہ دہندگان</span></button>
-</li>
-<li>
-<button id="tab-info" onclick="showTab('info')" title="معلومات"><i class="bi bi-info-circle-fill"></i> <span>معلومات</span></button>
-</li>
-<li>
-<button id="tab-set" onclick="showTab('settings')" title="سیٹنگز"><i class="bi bi-gear-fill"></i> <span>سیٹنگز</span></button>
-</li>
+<li><button id="tab-char" onclick="showTab('charities')" title="عطیہ دہندگان"><i class="bi bi-building"></i> <span>عطیہ دہندگان</span></button></li>
+<li><button id="tab-info" onclick="showTab('info')" title="معلومات"><i class="bi bi-info-circle-fill"></i> <span>معلومات</span></button></li>
+<li><button id="tab-set" onclick="showTab('settings')" title="سیٹنگز"><i class="bi bi-gear-fill"></i> <span>سیٹنگز</span></button></li>
 </ul>
 </nav>
+
 <main id="main-content">
+
+<!-- ==================== MIRAS ==================== -->
 <div class="tab-content card" id="miras">
 <div class="tab-head-bar">
 <h2><i class="bi bi-diagram-3-fill"></i> میراث کیلکولیٹر (فقہ حنفی)</h2>
 <p class="tab-head-sub">ترکہ، اخراجات اور ورثاء کی تفصیل درج کریں</p>
 </div>
-<form class="miras-sections" id="miras-form">
+<form id="miras-form">
+<div class="miras-desktop-split">
+<div class="miras-left-col">
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-1-circle-fill"></i> مرحلہ 1: ترکہ اور اخراجات</div>
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-1-circle-fill"></i> ترکہ اور اخراجات</span></div>
 <div class="miras-estate-grid">
 <div class="form-group">
 <label for="miras-estate"><i class="bi bi-bank"></i> کل جائیداد (ترکہ):</label>
@@ -2743,24 +3110,46 @@ tbody tr:hover {
 <input id="miras-debt" inputmode="decimal" step="any" type="number" value="0"/>
 </div>
 <div class="form-group">
-<label for="miras-will"><i class="bi bi-pen-fill"></i> جائز وصیت (زیادہ سے زیادہ 1/3):</label>
+<label for="miras-will"><i class="bi bi-pen-fill"></i> جائز وصیت (1/3 تک):</label>
 <input id="miras-will" inputmode="decimal" step="any" type="number" value="0"/>
 </div>
 </div>
 <div class="miras-net-pill" id="miras-live-net">
-<span>قابلِ تقسیم خالص ترکہ (تخمینہ): <strong id="miras-net-value">0</strong></span>
+<span>قابلِ تقسیم خالص ترکہ: <strong id="miras-net-value">0</strong></span>
 <span class="miras-will-warn" id="miras-will-warn" style="display:none;"></span>
 </div>
 </div>
+
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-2-circle-fill"></i> مرحلہ 2: ورثاء کی تفصیل</div>
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-3-circle-fill"></i> خصوصی حالات اور فوری مثالیں</span></div>
+<div class="preset-chips-bar no-print" style="margin-bottom:0.55rem;">
+<button class="chip-btn miras-preset" data-preset="wife-kids" type="button">بیوی + 2 بیٹے + 1 بیٹی</button>
+<button class="chip-btn miras-preset" data-preset="parents-son" type="button">والدین + 1 بیٹا</button>
+<button class="chip-btn miras-preset" data-preset="husband-daughters" type="button">شوہر + 2 بیٹیاں</button>
+</div>
+<div class="miras-special-grid">
+<label class="check-card" for="miras-killer"><span><i class="bi bi-exclamation-octagon"></i> کوئی وارث قاتل ہے؟</span><input class="big-checkbox" id="miras-killer" type="checkbox"/></label>
+<label class="check-card" for="miras-non-muslim"><span><i class="bi bi-shield-x"></i> کوئی وارث غیر مسلم ہے؟</span><input class="big-checkbox" id="miras-non-muslim" type="checkbox"/></label>
+</div>
+<div class="form-actions">
+<button style="flex:1;" type="submit"><i class="bi bi-calculator-fill"></i> حصوں کا حساب لگائیں</button>
+<button class="secondary" id="miras-reset-btn" type="button"><i class="bi bi-arrow-counterclockwise"></i> ری سیٹ</button>
+</div>
+</div>
+</div>
+
+<div class="sub-panel">
+<div class="sub-panel-title">
+<span class="title-left"><i class="bi bi-2-circle-fill"></i> ورثاء کی تفصیل</span>
+<span class="count-pill" id="miras-heirs-count">0 منتخب</span>
+</div>
 <div class="miras-spouse-row">
-<strong style="font-size:0.86rem; color:var(--pro-text-muted);"><i class="bi bi-heart-fill" style="color:#e11d48;"></i> میاں / بیوی:</strong>
+<strong style="font-size:0.8rem; color:var(--ink-2);"><i class="bi bi-heart-fill" style="color:#e11d48;"></i> میاں / بیوی:</strong>
 <label class="spouse-pill"><input checked="" name="spouse" type="radio" value="none"/> کوئی نہیں</label>
 <label class="spouse-pill"><input name="spouse" type="radio" value="husband"/> شوہر</label>
 <label class="spouse-pill">
 <input name="spouse" type="radio" value="wife"/> بیوی
-<input id="miras-wives" max="4" min="1" style="width:56px; min-height:30px; padding:0.15rem 0.35rem; text-align:center;" type="number" value="1"/>
+<input id="miras-wives" max="4" min="1" style="width:50px; min-height:26px; padding:0.1rem 0.25rem; text-align:center;" type="number" value="1"/>
 </label>
 </div>
 <div class="miras-heirs-grid">
@@ -2809,20 +3198,12 @@ tbody tr:hover {
 </div>
 </div>
 </div>
-<div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-3-circle-fill"></i> مرحلہ 3: خصوصی حالات اور نتیجہ</div>
-<div class="miras-special-grid">
-<label class="check-card" for="miras-killer"><span><i class="bi bi-exclamation-octagon text-danger"></i> کوئی وارث قاتل ہے؟ (محروم)</span><input class="big-checkbox" id="miras-killer" type="checkbox"/></label>
-<label class="check-card" for="miras-non-muslim"><span><i class="bi bi-shield-x"></i> کوئی وارث غیر مسلم ہے؟ (محروم)</span><input class="big-checkbox" id="miras-non-muslim" type="checkbox"/></label>
-</div>
-<div class="form-actions" style="justify-content:flex-start; margin-top:0.9rem;">
-<button type="submit"><i class="bi bi-calculator-fill"></i> حصوں کا حساب لگائیں</button>
-<button class="secondary" id="miras-reset-btn" type="button"><i class="bi bi-arrow-counterclockwise"></i> ری سیٹ</button>
-</div>
 </div>
 </form>
-<div aria-live="polite" id="miras-result-area" style="display:none; margin-top: 1.25rem;"></div>
+<div aria-live="polite" id="miras-result-area" style="display:none; margin-top: 0.9rem;"></div>
 </div>
+
+<!-- ==================== HIJRI AGE ==================== -->
 <div class="tab-content card" id="hijri-age">
 <div class="tab-head-bar">
 <h2><i class="bi bi-calendar-heart"></i> ہجری عمر کا کیلکولیٹر</h2>
@@ -2842,20 +3223,25 @@ tbody tr:hover {
 </form>
 </div>
 <div>
-<div class="info-area" style="margin-bottom:0.75rem;">
+<div class="info-area">
 <i class="bi bi-moon-stars"></i> <strong>قمری سال کی معلومات:</strong> اسلامی (ہجری) سال تقریباً 354 دنوں کا ہوتا ہے، جو شمسی سال سے لگ بھگ 11 دن کم ہے۔ اسی لیے قمری عمر شمسی عمر سے قدرے زیادہ ہوتی ہے۔
 </div>
 <div aria-live="polite" class="result-area" id="hijri-age-result" style="display:none;"></div>
 </div>
 </div>
 </div>
+
+<!-- ==================== CHARITIES ==================== -->
 <div class="tab-content card" id="charities">
-<h2>توثیق شدہ عطیہ دہندگان</h2>
-<p class="placeholder-text">یہاں کچھ معروف ادارے ہیں جو زکوٰۃ وصول کرتے ہیں۔ براہ کرم عطیہ دینے سے پہلے
-                    اپنی تحقیق خود کریں۔</p>
-<div class="dashboard-grid" id="charity-list" style="margin-top: 1.5rem;">
+<div class="tab-head-bar">
+<h2><i class="bi bi-building"></i> توثیق شدہ عطیہ دہندگان</h2>
+<p class="tab-head-sub">معروف ادارے جو زکوٰۃ وصول کرتے ہیں — عطیہ دینے سے پہلے اپنی تحقیق ضرور کریں</p>
 </div>
+<p class="placeholder-text" style="padding:0.5rem 0; text-align:right; font-size:0.82rem;">یہاں کچھ معروف ادارے ہیں جو زکوٰۃ وصول کرتے ہیں۔ براہ کرم عطیہ دینے سے پہلے اپنی تحقیق خود کریں۔</p>
+<div class="dashboard-grid" id="charity-list" style="margin-top: 0.75rem;"></div>
 </div>
+
+<!-- ==================== FIDYA & KAFFARA ==================== -->
 <div class="tab-content card" id="fidya-kaffara">
 <div class="tab-head-bar">
 <h2><i class="bi bi-shield-fill-exclamation"></i> فدیہ و کفارہ کیلکولیٹر</h2>
@@ -2863,7 +3249,7 @@ tbody tr:hover {
 </div>
 <div class="tool-split-grid">
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-lightning-charge-fill"></i> فوری انتخاب (Quick Presets)</div>
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-lightning-charge-fill"></i> فوری انتخاب (Quick Presets)</span></div>
 <div class="preset-chips-bar no-print">
 <button class="chip-btn fk-preset" data-qty="1" data-type="fidya" type="button">1 دن فدیہ</button>
 <button class="chip-btn fk-preset" data-qty="30" data-type="fidya" type="button">30 دن (پورا رمضان)</button>
@@ -2890,6 +3276,10 @@ tbody tr:hover {
 <input id="fk-quantity" inputmode="numeric" min="1" required="" type="number" value="1"/>
 </div>
 </div>
+<div class="mini-live-strip no-print">
+<span>فوری تخمینہ (کل رقم):</span>
+<strong id="fk-live-total">90</strong>
+</div>
 <div class="form-actions">
 <button type="submit"><i class="bi bi-play-fill"></i> حساب لگائیں</button>
 </div>
@@ -2900,7 +3290,7 @@ tbody tr:hover {
 <div>
 <details open="">
 <summary><strong>فدیہ (روزے کا معاوضہ)</strong>: بڑھاپے یا دائمی بیماری کی صورت میں</summary>
-<p style="margin-top:0.45rem; font-size:0.88rem;">یہ اس وقت ادا کیا جاتا ہے جب کوئی شخص بڑھاپے یا ایسی دائمی بیماری کی وجہ سے روزہ رکھنے سے قاصر ہو جس سے صحت یابی کی امید نہ ہو۔</p>
+<p style="margin-top:0.4rem; font-size:0.83rem;">یہ اس وقت ادا کیا جاتا ہے جب کوئی شخص بڑھاپے یا ایسی دائمی بیماری کی وجہ سے روزہ رکھنے سے قاصر ہو جس سے صحت یابی کی امید نہ ہو۔</p>
 <ul>
 <li><strong>مقدار فی دن:</strong> تقریباً 1.75 کلو گرام گندم یا اس کی موجودہ بازاری قیمت۔</li>
 <li><strong>مثال (موجودہ قیمت):</strong> تقریباً 90 پاکستانی روپے فی دن۔</li>
@@ -2908,7 +3298,7 @@ tbody tr:hover {
 </details>
 <details>
 <summary><strong>کفارہ (Expiation)</strong>: گناہوں یا ٹوٹی ہوئی قسموں کا ازالہ</summary>
-<h4 style="margin-top:0.5rem; font-size:0.9rem;">کفارہ کی اقسام:</h4>
+<h4 style="margin-top:0.45rem; font-size:0.84rem;">کفارہ کی اقسام:</h4>
 <ul>
 <li><strong>روزہ توڑنا (جان بوجھ کر):</strong> ایک غلام آزاد کریں، یا 60 دن لگاتار روزے رکھیں، یا 60 مسکینوں کو کھانا کھلائیں۔</li>
 <li><strong>قسم توڑنا / ایلاء:</strong> ایک غلام آزاد کریں، یا 10 مسکینوں کو کھانا کھلائیں، یا 10 مسکینوں کو کپڑے پہنائیں، یا 3 دن روزے رکھیں۔</li>
@@ -2918,6 +3308,8 @@ tbody tr:hover {
 </div>
 </div>
 </div>
+
+<!-- ==================== USHR ==================== -->
 <div class="tab-content card" id="ushr">
 <div class="tab-head-bar">
 <h2><i class="bi bi-tree-fill"></i> عشر کیلکولیٹر (زرعی پیداوار پر زکوٰۃ)</h2>
@@ -2944,31 +3336,63 @@ tbody tr:hover {
 </select>
 </div>
 </div>
+<div class="preset-chips-bar no-print" style="margin-bottom:0;">
+<button class="chip-btn ushr-rate-chip active" data-rate="0.10" type="button">بارانی / قدرتی (10%)</button>
+<button class="chip-btn ushr-rate-chip" data-rate="0.05" type="button">ٹیوب ویل / نہری (5%)</button>
+</div>
+<div class="mini-live-strip no-print" id="ushr-live-preview">
+<span id="ushr-live-status">پیداوار درج کریں (نصاب: 653 کلو)</span>
+<strong id="ushr-live-amount">0</strong>
+</div>
 <div class="form-actions">
 <button type="submit"><i class="bi bi-calculator"></i> عشر کا حساب لگائیں</button>
 </div>
 </form>
 </div>
 <div>
-<div class="info-area" style="margin-bottom:0.75rem;">
+<div class="info-area">
 <i class="bi bi-info-circle"></i> عشر اس زرعی پیداوار پر واجب ہوتا ہے جو زمین سے حاصل ہوتی ہے۔ اس کا نصاب 5 وسق (تقریباً 653 کلوگرام) ہے۔ (1 من = 40 کلوگرام)
 </div>
 <div aria-live="polite" class="result-area" id="ushr-result" style="display:none;"></div>
 </div>
 </div>
 </div>
+
+<!-- ==================== DASHBOARD ==================== -->
 <div class="tab-content card" id="dashboard">
 <div class="tab-head-bar">
 <h2><i class="bi bi-layout-wtf"></i> ڈیش بورڈ</h2>
 <p class="tab-head-sub">تازہ ترین زکوٰۃ، ادائیگیوں اور پیشرفت کا مکمل خلاصہ</p>
 </div>
 <div class="info-area" id="anniversary-reminder"></div>
+
+<!-- Guided 4-Step Zakat Workflow Stepper -->
+<div aria-label="زکوٰۃ کا آسان طریقہ کار" class="workflow-stepper no-print">
+<button class="wf-step" id="wf-step-1" onclick="showTab('settings')" type="button">
+<span class="wf-num">1</span>
+<span class="wf-step-text">قیمتیں سیٹ کریں<small>سونا / چاندی ریٹ</small></span>
+</button>
+<button class="wf-step" id="wf-step-2" onclick="showTab('calculator')" type="button">
+<span class="wf-num">2</span>
+<span class="wf-step-text">زکوٰۃ کا حساب<small>اثاثے اور قرضے</small></span>
+</button>
+<button class="wf-step" id="wf-step-3" onclick="showTab('payments')" type="button">
+<span class="wf-num">3</span>
+<span class="wf-step-text">ادائیگی درج کریں<small>بقایا ٹریک کریں</small></span>
+</button>
+<button class="wf-step" id="wf-step-4" onclick="showTab('reports')" type="button">
+<span class="wf-num">4</span>
+<span class="wf-step-text">رپورٹ اور بیک اپ<small>پرنٹ یا JSON محفوظ</small></span>
+</button>
+</div>
+
 <div aria-label="فوری اقدامات" class="quick-actions no-print" role="group">
 <button class="quick-action" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i><span>نیا حساب</span></button>
 <button class="quick-action" onclick="showTab('payments')" type="button"><i class="bi bi-cash-coin"></i><span>ادائیگی درج کریں</span></button>
 <button class="quick-action" onclick="showTab('reports')" type="button"><i class="bi bi-bar-chart-line-fill"></i><span>رپورٹ دیکھیں</span></button>
 <button class="quick-action" onclick="showTab('settings')" type="button"><i class="bi bi-gear-fill"></i><span>قیمتیں اپڈیٹ کریں</span></button>
 </div>
+
 <div class="dashboard-grid">
 <div class="summary-card" id="summary-due-card">
 <div class="summary-icon" style="background-color:#dc3545"><i class="bi bi-exclamation-triangle-fill"></i></div>
@@ -2992,13 +3416,15 @@ tbody tr:hover {
 </div>
 </div>
 </div>
+
 <div class="dash-progress-card" id="dashboard-progress-wrap">
 <div class="dash-progress-head">
 <span id="dash-progress-label">ادائیگی کی پیشرفت</span>
-<span id="dash-progress-status" style="color:var(--pro-primary);"></span>
+<span id="dash-progress-status" style="color:var(--accent);"></span>
 </div>
 <div class="dash-progress-track"><div class="dash-progress-fill" id="dash-progress-fill"></div></div>
 </div>
+
 <div class="dash-bento-lower">
 <div class="chart-container card">
 <h3>ادائیگیوں کا خلاصہ (تازہ ترین سال)</h3>
@@ -3015,17 +3441,29 @@ tbody tr:hover {
 </div>
 </div>
 </div>
+
+<!-- ==================== CALCULATOR ==================== -->
 <div class="tab-content card" id="calculator">
 <div class="tab-head-bar">
 <h2><i class="bi bi-calculator-fill"></i> زکوٰۃ کیلکولیٹر</h2>
 <p class="tab-head-sub">اپنے اثاثے درج کریں — فوری تخمینہ ساتھ ساتھ دیکھیں</p>
 </div>
+
+<!-- Mobile Pinned Live Estimate Bar -->
+<div class="mobile-calc-sticky-bar no-print" id="mobile-calc-sticky">
+<div>
+<small>فوری تخمینہ زکوٰۃ (2.5%)</small>
+<strong id="mob-live-zakat-amount">0 PKR</strong>
+</div>
+<span class="mobile-calc-sticky-pill" id="mob-live-nisab-badge">تفصیلات درج کریں</span>
+</div>
+
 <div class="calc-workspace">
 <form id="zakat-form">
 <div class="calc-form-sections">
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-gem"></i> سال، سونا اور چاندی</div>
-<div class="calc-row-2">
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-gem"></i> سال، سونا اور چاندی</span></div>
+<div class="calc-row-4">
 <div class="form-group">
 <label for="year"><i class="bi bi-calendar-event"></i> سال:</label>
 <input id="year" inputmode="numeric" name="year" placeholder="مثلاً 2026" required="" type="number"/>
@@ -3038,29 +3476,35 @@ tbody tr:hover {
 <option value="18">18</option>
 </select>
 </div>
-</div>
-<div class="calc-row-2" style="margin-top:0.7rem;">
 <div class="form-group">
-<label for="gold"><i class="bi bi-gem"></i> سونا (تولے میں):</label>
+<label for="gold"><i class="bi bi-gem"></i> سونا (تولے):</label>
 <input id="gold" inputmode="decimal" name="gold" required="" step="any" type="number" value="0"/>
-<span class="field-hint"><i class="bi bi-info-circle"></i> نصاب: 7.5 تولے (87.48 گرام)</span>
+<span class="field-hint">نصاب: 7.5 تولے</span>
 <span class="real-time-value" id="gold-value-display"></span>
 </div>
 <div class="form-group">
-<label for="silver"><i class="bi bi-gem" style="opacity:0.7"></i> چاندی (تولے میں):</label>
+<label for="silver"><i class="bi bi-gem" style="opacity:0.7"></i> چاندی (تولے):</label>
 <input id="silver" inputmode="decimal" name="silver" required="" step="any" type="number" value="0"/>
-<span class="field-hint"><i class="bi bi-info-circle"></i> نصاب: 52.5 تولے (612.36 گرام)</span>
+<span class="field-hint">نصاب: 52.5 تولے</span>
 <span class="real-time-value" id="silver-value-display"></span>
 </div>
 </div>
 </div>
+
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-wallet2"></i> نقد رقم اور کاروباری اثاثے</div>
+<div class="sub-panel-title">
+<span class="title-left"><i class="bi bi-wallet2"></i> نقد رقم اور کاروباری اثاثے</span>
+<div class="preset-chips-bar no-print" style="margin:0;">
+<button class="chip-btn calc-cash-chip" data-add="50000" type="button">+50k نقد</button>
+<button class="chip-btn calc-cash-chip" data-add="100000" type="button">+100k نقد</button>
+<button class="chip-btn calc-cash-chip" data-add="500000" type="button">+500k نقد</button>
+</div>
+</div>
 <div class="calc-row-3">
 <div class="form-group">
 <label for="cash"><i class="bi bi-wallet2"></i> نقد رقم / بینک بیلنس:</label>
 <input id="cash" inputmode="decimal" name="cash" required="" step="any" type="number" value="0"/>
-<span class="field-hint"><i class="bi bi-bank"></i> نقد، بینک اور سیونگ</span>
+<span class="field-hint">نقد، بینک اور سیونگ</span>
 </div>
 <div class="form-group">
 <label for="business-goods"><i class="bi bi-box-seam"></i> مالِ تجارت و سرمایہ کاری:</label>
@@ -3072,22 +3516,26 @@ tbody tr:hover {
 </div>
 </div>
 </div>
+
 <div class="sub-panel deduction-panel">
-<div class="sub-panel-title"><i class="bi bi-arrow-up-right-circle"></i> واجب الادا قرضے (منہا)</div>
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-arrow-up-right-circle"></i> واجب الادا قرضے (منہا)</span></div>
 <div class="form-group">
 <label for="liabilities"><i class="bi bi-arrow-up-right-circle"></i> فوری واجب الادا قرضے اور بل:</label>
 <input id="liabilities" inputmode="decimal" name="liabilities" required="" step="any" type="number" value="0"/>
-<span class="field-hint"><i class="bi bi-info-circle"></i> صرف وہ قرضے جو فوری ادا کرنے ہوں</span>
+<span class="field-hint">صرف وہ قرضے جو فوری ادا کرنے ہوں</span>
 </div>
 </div>
+
 <div class="form-actions">
 <button type="submit"><i class="bi bi-play-fill"></i> حتمی حساب لگائیں</button>
 <button class="secondary" id="save-calc-btn" onclick="saveCalculation()" style="display:none" type="button"><i class="bi bi-save-fill"></i> حساب محفوظ کریں</button>
 <button class="secondary" id="create-plan-btn" style="display:none; background-color: var(--success-color); color:#fff; border-color:transparent;" type="button"><i class="bi bi-calendar2-week-fill"></i> ادائیگی کا پلان بنائیں</button>
+<button class="secondary" id="calc-goto-pay-btn" onclick="showTab('payments')" style="display:none" type="button"><i class="bi bi-cash-coin"></i> ادائیگی درج کریں</button>
 <button class="secondary" id="calc-reset-btn" type="button"><i class="bi bi-arrow-counterclockwise"></i> صاف کریں</button>
 </div>
 </div>
 </form>
+
 <div class="calc-side-panel">
 <div class="live-preview-card no-print" id="live-zakat-preview">
 <div class="live-preview-top">
@@ -3108,15 +3556,20 @@ tbody tr:hover {
 </div>
 </div>
 </div>
+
+<!-- ==================== PAYMENTS ==================== -->
 <div class="tab-content card" id="payments">
 <div class="tab-head-bar">
 <h2><i class="bi bi-cash-coin"></i> ادائیگیوں کا ریکارڈ</h2>
 <p class="tab-head-sub">نئی ادائیگی محفوظ کریں یا پچھلا ریکارڈ تلاش کریں</p>
 </div>
-<div id="upcoming-installments-area" style="margin-bottom: 1rem;"></div>
+<div id="upcoming-installments-area" style="margin-bottom: 0.75rem;"></div>
 <div class="payments-workspace">
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-plus-circle-fill"></i> نئی ادائیگی شامل کریں</div>
+<div class="sub-panel-title">
+<span class="title-left"><i class="bi bi-plus-circle-fill"></i> نئی ادائیگی شامل کریں</span>
+<span class="rem-pill" id="payments-rem-pill" style="display:none;"></span>
+</div>
 <form id="payment-form">
 <div class="form-grid">
 <div class="form-group">
@@ -3132,7 +3585,7 @@ tbody tr:hover {
 <div class="form-group full-width">
 <label for="payment-amount"><i class="bi bi-cash"></i> رقم:</label>
 <input id="payment-amount" inputmode="decimal" placeholder="رقم درج کریں" required="" step="any" type="number"/>
-<div class="preset-chips-bar no-print" style="margin:0.4rem 0 0;">
+<div class="preset-chips-bar no-print" style="margin:0.32rem 0 0;">
 <button class="chip-btn pay-amt-chip" data-mode="remaining" type="button">بقایا پوری رقم</button>
 <button class="chip-btn pay-amt-chip" data-add="1000" type="button">+1,000</button>
 <button class="chip-btn pay-amt-chip" data-add="5000" type="button">+5,000</button>
@@ -3159,7 +3612,7 @@ tbody tr:hover {
 <div class="form-group full-width">
 <label for="payment-category"><i class="bi bi-tags-fill"></i> کیٹیگری:</label>
 <input id="payment-category" placeholder="مثلاً: غریب، رشتہ دار، ادارہ" type="text"/>
-<div class="preset-chips-bar no-print" style="margin:0.4rem 0 0;">
+<div class="preset-chips-bar no-print" style="margin:0.32rem 0 0;">
 <button class="chip-btn pay-cat-chip" data-cat="غریب" type="button">غریب</button>
 <button class="chip-btn pay-cat-chip" data-cat="رشتہ دار" type="button">رشتہ دار</button>
 <button class="chip-btn pay-cat-chip" data-cat="ادارہ" type="button">ادارہ</button>
@@ -3169,7 +3622,7 @@ tbody tr:hover {
 </div>
 <div class="form-group full-width">
 <label for="payment-notes"><i class="bi bi-pencil-square"></i> نوٹس:</label>
-<textarea id="payment-notes" placeholder="اختیاری تفصیل..."></textarea>
+<textarea id="payment-notes" placeholder="اختیاری تفصیل..." rows="2"></textarea>
 </div>
 </div>
 <div class="form-actions">
@@ -3177,9 +3630,10 @@ tbody tr:hover {
 </div>
 </form>
 </div>
+
 <div>
-<div class="sub-panel-title" style="justify-content:space-between;">
-<span><i class="bi bi-list-check"></i> ادائیگیوں کی تفصیل <span class="count-pill" id="payment-count-badge">0</span></span>
+<div class="sub-panel-title">
+<span class="title-left"><i class="bi bi-list-check"></i> ادائیگیوں کی تفصیل <span class="count-pill" id="payment-count-badge">0</span></span>
 </div>
 <div class="payments-history-toolbar no-print">
 <div class="form-group">
@@ -3190,7 +3644,10 @@ tbody tr:hover {
 </div>
 <div class="form-group">
 <label for="payment-search-input"><i class="bi bi-search"></i> فوری تلاش:</label>
+<div class="search-input-wrap">
 <input id="payment-search-input" placeholder="وصول کنندہ، کیٹیگری یا نوٹس تلاش کریں..." type="search"/>
+<button aria-label="تلاش صاف کریں" class="search-clear-btn" id="payment-search-clear" type="button"><i class="bi bi-x"></i></button>
+</div>
 </div>
 </div>
 <div class="table-container">
@@ -3212,12 +3669,19 @@ tbody tr:hover {
 </div>
 </div>
 </div>
+
+<!-- ==================== HISTORY ==================== -->
 <div class="tab-content card" id="history">
-<h2>حساب کتاب کی تاریخ</h2>
+<div class="tab-head-bar">
+<h2><i class="bi bi-clock-history"></i> حساب کتاب کی تاریخ</h2>
+<p class="tab-head-sub">محفوظ شدہ سالانہ زکوٰۃ کے تمام ریکارڈز — تفصیل دیکھنے کے لیے کلک کریں</p>
+</div>
 <div id="history-list">
 <p class="placeholder-text">کوئی حسابی ریکارڈ موجود نہیں ہے۔</p>
 </div>
 </div>
+
+<!-- ==================== REPORTS ==================== -->
 <div class="tab-content card" id="reports">
 <div class="tab-head-bar">
 <h2><i class="bi bi-bar-chart-line-fill"></i> رپورٹس اور بیک اپ</h2>
@@ -3237,8 +3701,8 @@ tbody tr:hover {
 <div class="data-actions">
 <button class="secondary" onclick="exportData()" type="button"><i class="bi bi-download"></i> بیک اپ (JSON)</button>
 <div class="import-group">
-<label class="button-like-label secondary" for="import-file" style="background:#f1f5f9; color:var(--pro-text); border:1px solid var(--pro-border-strong);"><i class="bi bi-upload"></i> امپورٹ کریں</label>
-<input accept=".json" id="import-file" onchange="importData()" type="file"/><span id="import-filename" style="font-size:0.78rem; margin-right:0.4rem;">کوئی فائل منتخب نہیں</span>
+<label class="button-like-label secondary" for="import-file"><i class="bi bi-upload"></i> امپورٹ کریں</label>
+<input accept=".json" id="import-file" onchange="importData()" type="file"/><span id="import-filename" style="font-size:0.75rem; margin-right:0.4rem;">کوئی فائل منتخب نہیں</span>
 </div>
 </div>
 </div>
@@ -3256,8 +3720,10 @@ tbody tr:hover {
 </div>
 </div>
 </div>
+
+<!-- ==================== INFO (4 LANGUAGES VERBATIM) ==================== -->
 <div class="tab-content card" id="info">
-<h2>زکوٰۃ کے بارے میں</h2>
+<div class="tab-head-bar"><h2><i class="bi bi-info-circle-fill"></i> زکوٰۃ کے بارے میں</h2><p class="tab-head-sub">زکوٰۃ کے بنیادی احکام اور مستحقین کی تفصیل (4 زبانوں میں)</p></div>
 <div class="lang-switcher no-print">
 <button class="lang-btn active" data-lang="ur">اردو</button>
 <button class="lang-btn" data-lang="en">English</button>
@@ -3388,6 +3854,9 @@ tbody tr:hover {
 </details>
 </div>
 </div>
+
+
+<!-- ==================== SETTINGS ==================== -->
 <div class="tab-content card" id="settings">
 <div class="tab-head-bar">
 <h2><i class="bi bi-gear-fill"></i> سیٹنگز</h2>
@@ -3396,24 +3865,31 @@ tbody tr:hover {
 <form id="settings-form">
 <div class="settings-grid">
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-currency-exchange"></i> بازار کی قیمتیں اور کرنسی</div>
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-currency-exchange"></i> بازار کی قیمتیں اور کرنسی</span></div>
 <div class="form-grid single-col">
+<div class="calc-row-2">
 <div class="form-group">
-<label for="gold-price"><i class="bi bi-currency-dollar"></i> سونے کی قیمت (فی تولہ، 24 کیرٹ):</label>
+<label for="gold-price"><i class="bi bi-currency-dollar"></i> سونے کی قیمت (فی تولہ، 24K):</label>
 <input id="gold-price" inputmode="decimal" required="" step="any" type="number"/>
 </div>
 <div class="form-group">
 <label for="silver-price"><i class="bi bi-currency-dollar"></i> چاندی کی قیمت (فی تولہ):</label>
 <input id="silver-price" inputmode="decimal" required="" step="any" type="number"/>
 </div>
+</div>
 <div class="form-group">
 <label for="currency-symbol"><i class="bi bi-translate"></i> کرنسی کی علامت:</label>
 <input id="currency-symbol" required="" type="text" value="PKR"/>
 </div>
 </div>
+<div class="settings-nisab-strip no-print" id="settings-nisab-preview">
+<div class="nisab-mini-box">نصابِ سونا (7.5 تولے)<strong id="settings-gold-nisab">—</strong></div>
+<div class="nisab-mini-box">نصابِ چاندی (52.5 تولے)<strong id="settings-silver-nisab">—</strong></div>
 </div>
+</div>
+
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-sliders2"></i> حساب کا طریقہ اور تاریخ</div>
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-sliders2"></i> حساب کا طریقہ اور تاریخ</span></div>
 <div class="form-grid single-col">
 <div class="form-group">
 <label for="calculation-method"><i class="bi bi-intersect"></i> حساب کا طریقہ:</label>
@@ -3427,7 +3903,7 @@ tbody tr:hover {
 <input id="zakat-anniversary" type="date"/>
 <span class="field-hint"><i class="bi bi-info-circle"></i> یاد دہانی کے لیے اپنی سالانہ تاریخ منتخب کریں</span>
 </div>
-<div class="form-actions" style="margin-top:0.5rem;">
+<div class="form-actions" style="margin-top:0.35rem;">
 <button type="submit"><i class="bi bi-check-lg"></i> سیٹنگز محفوظ کریں</button>
 <button class="secondary" id="fetch-prices-btn" type="button"><i class="bi bi-cloud-download"></i> تازہ ترین قیمتیں حاصل کریں</button>
 </div>
@@ -3435,17 +3911,18 @@ tbody tr:hover {
 </div>
 </div>
 </form>
+
 <div class="settings-extras-grid no-print">
 <div class="sub-panel">
-<div class="sub-panel-title"><i class="bi bi-bell-fill" style="color:#d97706;"></i> اطلاعات (Notifications)</div>
-<p style="font-size:0.83rem; color:var(--pro-text-subtle);">زکوٰۃ کی سالگرہ اور قسطوں کی بروقت یاد دہانی حاصل کریں۔</p>
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-bell-fill" style="color:#d97706;"></i> اطلاعات (Notifications)</span></div>
+<p style="font-size:0.79rem; color:var(--ink-3);">زکوٰۃ کی سالگرہ اور قسطوں کی بروقت یاد دہانی حاصل کریں۔</p>
 <div class="data-actions">
 <button id="enable-notifications-btn" type="button"><i class="bi bi-bell-fill"></i> یاد دہانی کے لیے اطلاعات فعال کریں</button>
 </div>
 </div>
 <div class="sub-panel deduction-panel">
-<div class="sub-panel-title"><i class="bi bi-exclamation-triangle-fill"></i> ایپلی کیشن ڈیٹا (احتیاط)</div>
-<p style="font-size:0.83rem; color:var(--pro-text-subtle);">ڈیٹا حذف کرنے سے پہلے رپورٹس ٹیب سے JSON بیک اپ محفوظ کر لیں۔</p>
+<div class="sub-panel-title"><span class="title-left"><i class="bi bi-exclamation-triangle-fill"></i> ایپلی کیشن ڈیٹا (احتیاط)</span></div>
+<p style="font-size:0.79rem; color:var(--ink-3);">ڈیٹا حذف کرنے سے پہلے رپورٹس ٹیب سے JSON بیک اپ محفوظ کر لیں۔</p>
 <div class="data-actions">
 <button class="danger" id="clear-data-btn" type="button"><i class="bi bi-trash3-fill"></i> تمام ڈیٹا حذف کریں</button>
 </div>
@@ -3454,6 +3931,8 @@ tbody tr:hover {
 </div>
 </main>
 </div>
+
+<!-- Toast & Standard Modals -->
 <div aria-atomic="false" aria-live="polite" id="toast-container" role="status"></div>
 <div class="modal-overlay no-print" id="confirmation-modal">
 <div class="modal-content">
@@ -3474,10 +3953,14 @@ tbody tr:hover {
 </div>
 </div>
 </div>
+
+<!-- Existing External App Scripts (Preserved Exactly) -->
 <script src="assets/js/chart.js"></script>
 <script defer="" src="app.js"></script>
 <script defer="" src="offline-hijri.js"></script>
 <script defer="" src="ui-enhancements.js"></script>
+
+<!-- Mobile Native Bottom Tab Bar -->
 <div aria-label="فوری موبائل نیویگیشن" class="mobile-bottom-nav no-print" id="mobile-bottom-nav" role="navigation">
 <button class="mob-nav-btn" data-mob-tab="dashboard" onclick="showTab('dashboard')" type="button"><i class="bi bi-grid-1x2-fill"></i><span>ڈیش بورڈ</span></button>
 <button class="mob-nav-btn" data-mob-tab="calculator" onclick="showTab('calculator')" type="button"><i class="bi bi-calculator-fill"></i><span>کیلکولیٹر</span></button>
@@ -3485,6 +3968,8 @@ tbody tr:hover {
 <button class="mob-nav-btn" data-mob-tab="reports" onclick="showTab('reports')" type="button"><i class="bi bi-bar-chart-line-fill"></i><span>رپورٹس</span></button>
 <button class="mob-nav-btn" data-mob-tab="more" id="mob-more-btn" type="button"><i class="bi bi-grid-fill"></i><span>مزید</span></button>
 </div>
+
+<!-- Mobile Native Swipeable Bottom Sheet -->
 <div class="mobile-sheet-backdrop no-print" id="mobile-more-backdrop"></div>
 <div aria-label="تمام ٹولز" aria-modal="true" class="mobile-more-sheet no-print" id="mobile-more-sheet" role="dialog">
 <div class="sheet-handle"></div>
@@ -3493,17 +3978,18 @@ tbody tr:hover {
 <button aria-label="بند کریں" class="sheet-close-btn" id="mob-sheet-close" type="button"><i class="bi bi-x-lg"></i></button>
 </div>
 <div class="sheet-apps-grid">
-<button class="sheet-app-tile" data-sheet-tab="ushr" type="button"><i class="bi bi-tree-fill" style="color:#16a34a;"></i><span>عشر کیلکولیٹر</span></button>
-<button class="sheet-app-tile" data-sheet-tab="fidya-kaffara" type="button"><i class="bi bi-shield-fill-exclamation" style="color:#dc2626;"></i><span>فدیہ/کفارہ</span></button>
-<button class="sheet-app-tile" data-sheet-tab="miras" type="button"><i class="bi bi-diagram-3-fill" style="color:#7c3aed;"></i><span>میراث</span></button>
-<button class="sheet-app-tile" data-sheet-tab="hijri-age" type="button"><i class="bi bi-calendar-heart" style="color:#ea580c;"></i><span>ہجری عمر</span></button>
-<button class="sheet-app-tile" data-sheet-tab="history" type="button"><i class="bi bi-clock-history" style="color:#2563eb;"></i><span>تاریخ</span></button>
-<button class="sheet-app-tile" data-sheet-tab="charities" type="button"><i class="bi bi-building" style="color:#047857;"></i><span>عطیہ دہندگان</span></button>
-<button class="sheet-app-tile" data-sheet-tab="info" type="button"><i class="bi bi-info-circle-fill" style="color:#0891b2;"></i><span>معلومات</span></button>
-<button class="sheet-app-tile" data-sheet-tab="settings" type="button"><i class="bi bi-gear-fill" style="color:#475569;"></i><span>سیٹنگز</span></button>
-<button class="sheet-app-tile" id="mob-font-toggle" type="button"><i class="bi bi-fonts" style="color:#b45309;"></i><span>خط بدلیں</span></button>
+<button class="sheet-app-tile" data-sheet-tab="ushr" type="button"><i class="bi bi-tree-fill"></i><span>عشر کیلکولیٹر</span></button>
+<button class="sheet-app-tile" data-sheet-tab="fidya-kaffara" type="button"><i class="bi bi-shield-fill-exclamation"></i><span>فدیہ/کفارہ</span></button>
+<button class="sheet-app-tile" data-sheet-tab="miras" type="button"><i class="bi bi-diagram-3-fill"></i><span>میراث</span></button>
+<button class="sheet-app-tile" data-sheet-tab="hijri-age" type="button"><i class="bi bi-calendar-heart"></i><span>ہجری عمر</span></button>
+<button class="sheet-app-tile" data-sheet-tab="history" type="button"><i class="bi bi-clock-history"></i><span>تاریخ</span></button>
+<button class="sheet-app-tile" data-sheet-tab="charities" type="button"><i class="bi bi-building"></i><span>عطیہ دہندگان</span></button>
+<button class="sheet-app-tile" data-sheet-tab="info" type="button"><i class="bi bi-info-circle-fill"></i><span>معلومات</span></button>
+<button class="sheet-app-tile" data-sheet-tab="settings" type="button"><i class="bi bi-gear-fill"></i><span>سیٹنگز</span></button>
+<button class="sheet-app-tile" id="mob-font-toggle" type="button"><i class="bi bi-fonts"></i><span>خط بدلیں</span></button>
 </div>
 </div>
+
 <script id="pro-ux-controller">
 (function () {
   const TAB_TITLES = {
@@ -3522,6 +4008,23 @@ tbody tr:hover {
   };
   const PRIMARY_MOB_TABS = new Set(['dashboard', 'calculator', 'payments', 'reports']);
 
+  const CMD_ITEMS = [
+    { label: 'ڈیش بورڈ', tag: 'خلاصہ', icon: 'bi-layout-wtf', keys: 'dashboard home ڈیش بورڈ خلاصہ', run: () => window.showTab && window.showTab('dashboard') },
+    { label: 'زکوٰۃ کیلکولیٹر (نیا حساب)', tag: 'حساب', icon: 'bi-calculator-fill', keys: 'calculator zakat gold silver سونا چاندی زکوٰۃ حساب', run: () => window.showTab && window.showTab('calculator') },
+    { label: 'ادائیگیاں درج کریں', tag: 'ریکارڈ', icon: 'bi-cash-coin', keys: 'payments pay record ادائیگی ادائیگیاں رقم', run: () => window.showTab && window.showTab('payments') },
+    { label: 'حساب کتاب کی تاریخ', tag: 'ریکارڈ', icon: 'bi-clock-history', keys: 'history past تاریخ پچھلے', run: () => window.showTab && window.showTab('history') },
+    { label: 'رپورٹس اور بیک اپ', tag: 'رپورٹ', icon: 'bi-bar-chart-line-fill', keys: 'reports backup json print رپورٹ بیک اپ پرنٹ', run: () => window.showTab && window.showTab('reports') },
+    { label: 'عشر کیلکولیٹر (زرعی پیداوار)', tag: 'ٹول', icon: 'bi-tree-fill', keys: 'ushr agriculture crop عشر زرعی فصل', run: () => window.showTab && window.showTab('ushr') },
+    { label: 'فدیہ و کفارہ کیلکولیٹر', tag: 'ٹول', icon: 'bi-shield-fill-exclamation', keys: 'fidya kaffara fast oath فدیہ کفارہ روزہ قسم', run: () => window.showTab && window.showTab('fidya-kaffara') },
+    { label: 'میراث کیلکولیٹر (فقہ حنفی)', tag: 'ٹول', icon: 'bi-diagram-3-fill', keys: 'miras inheritance estate میراث وراثت ترکہ', run: () => window.showTab && window.showTab('miras') },
+    { label: 'ہجری عمر کا کیلکولیٹر', tag: 'ٹول', icon: 'bi-calendar-heart', keys: 'hijri age birth lunar ہجری عمر پیدائش', run: () => window.showTab && window.showTab('hijri-age') },
+    { label: 'توثیق شدہ عطیہ دہندگان', tag: 'رہنمائی', icon: 'bi-building', keys: 'charities donate ngo عطیہ ادارے', run: () => window.showTab && window.showTab('charities') },
+    { label: 'زکوٰۃ کے بارے میں (4 زبانیں)', tag: 'معلومات', icon: 'bi-info-circle-fill', keys: 'info guide rules معلومات احکام نصاب', run: () => window.showTab && window.showTab('info') },
+    { label: 'سیٹنگز اور سونے/چاندی کی قیمتیں', tag: 'ترتیبات', icon: 'bi-gear-fill', keys: 'settings prices gold silver currency سیٹنگز قیمتیں کرنسی', run: () => window.showTab && window.showTab('settings') },
+    { label: 'ڈیٹا بیک اپ ڈاؤن لوڈ کریں (JSON)', tag: 'عمل', icon: 'bi-download', keys: 'export backup download بیک اپ محفوظ', run: () => window.exportData && window.exportData() },
+    { label: 'موجودہ صفحہ پرنٹ کریں', tag: 'عمل', icon: 'bi-printer-fill', keys: 'print pdf پرنٹ', run: () => window.print() }
+  ];
+
   function parseNum(v) {
     const n = parseFloat(String(v == null ? '' : v).replace(/[^\d.-]/g, ''));
     return Number.isFinite(n) ? Math.max(0, n) : 0;
@@ -3534,6 +4037,10 @@ tbody tr:hover {
   function fmtMoney(num, cur) {
     return Math.round(num).toLocaleString('en-US') + (cur ? ' ' + cur : '');
   }
+  function getCurrency() {
+    const el = document.getElementById('currency-symbol');
+    return (el && el.value ? el.value : 'PKR').trim();
+  }
 
   function initProUX() {
     const sheet = document.getElementById('mobile-more-sheet');
@@ -3544,12 +4051,14 @@ tbody tr:hover {
 
     function openSheet() {
       if (!sheet || !backdrop) return;
+      sheet.style.transform = '';
       sheet.classList.add('open');
       backdrop.classList.add('open');
       document.body.style.overflow = 'hidden';
     }
     function closeSheet() {
       if (!sheet || !backdrop) return;
+      sheet.style.transform = '';
       sheet.classList.remove('open');
       backdrop.classList.remove('open');
       document.body.style.overflow = '';
@@ -3557,9 +4066,35 @@ tbody tr:hover {
     if (moreBtn) moreBtn.addEventListener('click', openSheet);
     if (closeBtn) closeBtn.addEventListener('click', closeSheet);
     if (backdrop) backdrop.addEventListener('click', closeSheet);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeSheet();
-    });
+
+    /* React Native Touch Swipe-Down to Dismiss Bottom Sheet */
+    if (sheet) {
+      let startY = 0;
+      let deltaY = 0;
+      sheet.addEventListener('touchstart', function (e) {
+        if (sheet.scrollTop > 0) return;
+        startY = e.touches[0].clientY;
+        deltaY = 0;
+      }, { passive: true });
+      sheet.addEventListener('touchmove', function (e) {
+        if (!startY || sheet.scrollTop > 0) return;
+        deltaY = e.touches[0].clientY - startY;
+        if (deltaY > 0) {
+          sheet.style.transition = 'none';
+          sheet.style.transform = 'translateY(' + deltaY + 'px)';
+        }
+      }, { passive: true });
+      sheet.addEventListener('touchend', function () {
+        sheet.style.transition = '';
+        if (deltaY > 90) {
+          closeSheet();
+        } else {
+          sheet.style.transform = '';
+        }
+        startY = 0;
+        deltaY = 0;
+      });
+    }
 
     document.querySelectorAll('.sheet-app-tile[data-sheet-tab]').forEach(function (tile) {
       tile.addEventListener('click', function () {
@@ -3567,6 +4102,73 @@ tbody tr:hover {
         closeSheet();
         if (typeof window.showTab === 'function' && t) window.showTab(t);
       });
+    });
+
+    /* Quick Command Palette (Ctrl+K / ⌘K) */
+    const cmdModal = document.getElementById('quick-command-modal');
+    const cmdInput = document.getElementById('cmd-search-input');
+    const cmdList = document.getElementById('cmd-results-list');
+    const openCmdBtn = document.getElementById('open-cmd-btn');
+    const closeCmdBtn = document.getElementById('cmd-close-btn');
+    let cmdFiltered = CMD_ITEMS.slice();
+    let cmdIdx = 0;
+
+    function renderCmdList() {
+      if (!cmdList) return;
+      const q = (cmdInput ? cmdInput.value : '').trim().toLowerCase();
+      cmdFiltered = CMD_ITEMS.filter(function (it) {
+        return !q || it.label.toLowerCase().includes(q) || it.keys.toLowerCase().includes(q);
+      });
+      if (cmdIdx >= cmdFiltered.length) cmdIdx = 0;
+      cmdList.innerHTML = '';
+      if (!cmdFiltered.length) {
+        cmdList.innerHTML = '<p style="text-align:center;color:var(--ink-3);padding:1rem;font-size:0.82rem;">کوئی نتیجہ نہیں ملا</p>';
+        return;
+      }
+      cmdFiltered.forEach(function (it, idx) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'cmd-item' + (idx === cmdIdx ? ' selected' : '');
+        b.innerHTML = '<span class="cmd-item-left"><i class="bi ' + it.icon + '"></i><span>' + it.label + '</span></span><span class="cmd-item-tag">' + it.tag + '</span>';
+        b.addEventListener('click', function () {
+          closeCmd();
+          it.run();
+        });
+        cmdList.appendChild(b);
+      });
+    }
+    function openCmd() {
+      if (!cmdModal) return;
+      cmdModal.classList.add('active');
+      if (cmdInput) { cmdInput.value = ''; setTimeout(function () { cmdInput.focus(); }, 30); }
+      cmdIdx = 0;
+      renderCmdList();
+    }
+    function closeCmd() {
+      if (cmdModal) cmdModal.classList.remove('active');
+    }
+    if (openCmdBtn) openCmdBtn.addEventListener('click', openCmd);
+    if (closeCmdBtn) closeCmdBtn.addEventListener('click', closeCmd);
+    if (cmdModal) {
+      cmdModal.addEventListener('click', function (e) { if (e.target === cmdModal) closeCmd(); });
+    }
+    if (cmdInput) {
+      cmdInput.addEventListener('input', function () { cmdIdx = 0; renderCmdList(); });
+      cmdInput.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { e.preventDefault(); cmdIdx = (cmdIdx + 1) % Math.max(1, cmdFiltered.length); renderCmdList(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); cmdIdx = (cmdIdx - 1 + Math.max(1, cmdFiltered.length)) % Math.max(1, cmdFiltered.length); renderCmdList(); }
+        else if (e.key === 'Enter' && cmdFiltered[cmdIdx]) { e.preventDefault(); const item = cmdFiltered[cmdIdx]; closeCmd(); item.run(); }
+      });
+    }
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (cmdModal && cmdModal.classList.contains('active')) closeCmd();
+        else openCmd();
+      } else if (e.key === 'Escape') {
+        closeSheet();
+        closeCmd();
+      }
     });
 
     /* Sidebar Collapse Persistence */
@@ -3604,23 +4206,42 @@ tbody tr:hover {
     if (fontBtn) fontBtn.addEventListener('click', toggleFont);
     if (mobFontBtn) mobFontBtn.addEventListener('click', function () { toggleFont(); closeSheet(); });
 
-    /* Sync Mobile Bottom Nav & Screen Title on ANY Tab Switch */
+    /* Sync Mobile Bottom Nav, Quick Strip, ARIA & Smart Defaults on ANY Tab Switch */
     function syncActiveTabUI() {
       const activeTab = document.querySelector('.tab-content.active');
       if (!activeTab) return;
       const id = activeTab.id;
       if (screenTitleEl && TAB_TITLES[id]) screenTitleEl.textContent = TAB_TITLES[id];
+
       document.querySelectorAll('.mob-nav-btn').forEach(function (b) {
         const target = b.getAttribute('data-mob-tab');
         const isMatch = PRIMARY_MOB_TABS.has(id) ? target === id : target === 'more';
         b.classList.toggle('active', isMatch);
       });
+      document.querySelectorAll('.mq-pill').forEach(function (p) {
+        const isMatch = p.getAttribute('data-mq-tab') === id;
+        p.classList.toggle('active', isMatch);
+        if (isMatch && p.scrollIntoView) {
+          p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+      });
       document.querySelectorAll('.sheet-app-tile[data-sheet-tab]').forEach(function (t) {
         t.classList.toggle('active', t.getAttribute('data-sheet-tab') === id);
       });
+      document.querySelectorAll('nav ul li button').forEach(function (btn) {
+        btn.setAttribute('aria-current', btn.classList.contains('active') ? 'page' : 'false');
+      });
+
       if (id === 'calculator') updateLiveZakatPreview();
-      if (id === 'payments') ensureTodayPaymentDate();
-      if (window.scrollY > 120) window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (id === 'payments') {
+        ensureTodayPaymentDate();
+        autoSelectLatestYear('payment-year');
+      }
+      if (id === 'reports') {
+        autoSelectLatestYear('report-year-filter', true);
+      }
+      if (id === 'settings') updateSettingsNisabPreview();
+      if (window.scrollY > 100) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     const tabObserver = new MutationObserver(syncActiveTabUI);
     document.querySelectorAll('.tab-content').forEach(function (el) {
@@ -3628,7 +4249,7 @@ tbody tr:hover {
     });
     syncActiveTabUI();
 
-    /* Zero-Friction Numeric Inputs: Auto-select 0 on focus & disable accidental wheel edits */
+    /* Zero-Friction Numeric Inputs */
     document.querySelectorAll('input[type="number"]').forEach(function (inp) {
       inp.addEventListener('focus', function () {
         if (inp.value === '0' || inp.value === '0.00') {
@@ -3640,24 +4261,40 @@ tbody tr:hover {
       }, { passive: false });
     });
 
-    /* Sensible Defaults: Current Year in Calculator & Today in Payment Date */
+    /* Sensible Defaults */
     const yearInput = document.getElementById('year');
     if (yearInput && !yearInput.value) yearInput.value = String(new Date().getFullYear());
+
+    const birthInput = document.getElementById('birth-date-gregorian');
+    if (birthInput) {
+      const now = new Date();
+      birthInput.max = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    }
+
     function ensureTodayPaymentDate() {
       const pd = document.getElementById('payment-date');
       if (pd && !pd.value) {
         const now = new Date();
-        const iso = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-        pd.value = iso;
+        pd.value = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+      }
+    }
+    function autoSelectLatestYear(selectId, triggerChange) {
+      const sel = document.getElementById(selectId);
+      if (!sel || sel.value) return;
+      const validOpts = Array.from(sel.options).filter(function (o) { return o.value && o.value.trim() !== ''; });
+      if (validOpts.length > 0) {
+        validOpts.sort(function (a, b) { return parseNum(b.value) - parseNum(a.value); });
+        sel.value = validOpts[0].value;
+        if (triggerChange) sel.dispatchEvent(new Event('change', { bubbles: true }));
       }
     }
     ensureTodayPaymentDate();
 
-    /* Live Zakat Instant Estimate Preview */
+    /* Live Zakat Instant Estimate Preview (Desktop Card + Mobile Sticky Bar) */
     function updateLiveZakatPreview() {
       const goldPrice = parseNum(document.getElementById('gold-price') && document.getElementById('gold-price').value);
       const silverPrice = parseNum(document.getElementById('silver-price') && document.getElementById('silver-price').value);
-      const currency = (document.getElementById('currency-symbol') && document.getElementById('currency-symbol').value || 'PKR').trim();
+      const currency = getCurrency();
       const method = (document.getElementById('calculation-method') && document.getElementById('calculation-method').value) || 'value';
       const karat = parseNum(document.getElementById('gold-karat') && document.getElementById('gold-karat').value) || 24;
       const gold = parseNum(document.getElementById('gold') && document.getElementById('gold').value);
@@ -3698,20 +4335,45 @@ tbody tr:hover {
         }
       }
       const estZakat = isEligible ? netWealth * 0.025 : 0;
+      const formattedZakat = fmtMoney(estZakat, currency);
       const amtEl = document.getElementById('live-zakat-amount');
       const totEl = document.getElementById('live-total-assets');
       const netEl = document.getElementById('live-net-wealth');
       const badgeEl = document.getElementById('live-nisab-badge');
-      if (amtEl) amtEl.textContent = fmtMoney(estZakat, currency);
+      const mobAmt = document.getElementById('mob-live-zakat-amount');
+      const mobBadge = document.getElementById('mob-live-nisab-badge');
+
+      if (amtEl) amtEl.textContent = formattedZakat;
       if (totEl) totEl.textContent = fmtMoney(totalAssets, currency);
       if (netEl) netEl.textContent = fmtMoney(netWealth, currency);
       if (badgeEl) { badgeEl.textContent = badgeText; badgeEl.className = badgeCls; }
+      if (mobAmt) mobAmt.textContent = formattedZakat;
+      if (mobBadge) mobBadge.textContent = badgeText;
     }
+
     const zakatForm = document.getElementById('zakat-form');
     if (zakatForm) {
       zakatForm.addEventListener('input', updateLiveZakatPreview);
       zakatForm.addEventListener('change', updateLiveZakatPreview);
     }
+    /* Show quick "Record Payment" button whenever #zakat-result becomes visible */
+    const zakatResultEl = document.getElementById('zakat-result');
+    const gotoPayBtn = document.getElementById('calc-goto-pay-btn');
+    if (zakatResultEl && gotoPayBtn) {
+      new MutationObserver(function () {
+        const shown = zakatResultEl.style.display !== 'none' && zakatResultEl.textContent.trim().length > 0;
+        gotoPayBtn.style.display = shown ? 'inline-flex' : 'none';
+      }).observe(zakatResultEl, { attributes: true, childList: true, subtree: true });
+    }
+    /* Quick Cash Add Chips */
+    document.querySelectorAll('.calc-cash-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const c = document.getElementById('cash');
+        if (!c) return;
+        c.value = String(parseNum(c.value) + parseNum(btn.getAttribute('data-add')));
+        c.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
     const calcResetBtn = document.getElementById('calc-reset-btn');
     if (calcResetBtn) {
       calcResetBtn.addEventListener('click', function () {
@@ -3724,7 +4386,26 @@ tbody tr:hover {
     }
     setTimeout(updateLiveZakatPreview, 350);
 
-    /* Dashboard Progress Bar & Guided Next-Step Sync */
+    /* Settings Live Nisab Preview */
+    function updateSettingsNisabPreview() {
+      const gp = parseNum(document.getElementById('gold-price') && document.getElementById('gold-price').value);
+      const sp = parseNum(document.getElementById('silver-price') && document.getElementById('silver-price').value);
+      const cur = getCurrency();
+      const gn = document.getElementById('settings-gold-nisab');
+      const sn = document.getElementById('settings-silver-nisab');
+      if (gn) gn.textContent = gp > 0 ? fmtMoney(gp * 7.5, cur) : 'قیمت درج کریں';
+      if (sn) sn.textContent = sp > 0 ? fmtMoney(sp * 52.5, cur) : 'قیمت درج کریں';
+    }
+    const settingsForm = document.getElementById('settings-form');
+    if (settingsForm) {
+      settingsForm.addEventListener('input', function () {
+        updateSettingsNisabPreview();
+        updateLiveZakatPreview();
+      });
+      setTimeout(updateSettingsNisabPreview, 400);
+    }
+
+    /* Dashboard Progress Bar, Guided 4-Step Workflow & Payments Remaining Pill */
     function updateDashboardInsights() {
       const dueTxt = document.getElementById('summary-due-amount') ? document.getElementById('summary-due-amount').textContent : '';
       const paidTxt = document.getElementById('summary-paid-amount') ? document.getElementById('summary-paid-amount').textContent : '';
@@ -3751,18 +4432,46 @@ tbody tr:hover {
         }
       }
 
+      /* Sync Remaining Pill inside Payments Tab */
+      const payRemPill = document.getElementById('payments-rem-pill');
+      if (payRemPill) {
+        if (rem !== null && due !== null && due > 0) {
+          payRemPill.style.display = 'inline-flex';
+          if (rem <= 0) {
+            payRemPill.textContent = 'مکمل ادا ہو چکی ✓';
+            payRemPill.className = 'rem-pill paid-ok';
+          } else {
+            payRemPill.textContent = 'بقایا: ' + fmtMoney(rem, getCurrency());
+            payRemPill.className = 'rem-pill';
+          }
+        } else {
+          payRemPill.style.display = 'none';
+        }
+      }
+
       const goldPrice = parseNum(document.getElementById('gold-price') && document.getElementById('gold-price').value);
       const s1 = document.getElementById('wf-step-1');
       const s2 = document.getElementById('wf-step-2');
       const s3 = document.getElementById('wf-step-3');
       const s4 = document.getElementById('wf-step-4');
-      [s1, s2, s3, s4].forEach(function (s) { if (s) { s.classList.remove('wf-done', 'wf-next'); } });
+      [s1, s2, s3, s4].forEach(function (s, idx) {
+        if (!s) return;
+        s.classList.remove('wf-done', 'wf-next');
+        const num = s.querySelector('.wf-num');
+        if (num) num.textContent = String(idx + 1);
+      });
+      function markDone(el) {
+        if (!el) return;
+        el.classList.add('wf-done');
+        const num = el.querySelector('.wf-num');
+        if (num) num.textContent = '✓';
+      }
       if (goldPrice > 0) {
-        if (s1) s1.classList.add('wf-done');
+        markDone(s1);
         if (due !== null && due > 0) {
-          if (s2) s2.classList.add('wf-done');
+          markDone(s2);
           if (rem !== null && rem <= 0) {
-            if (s3) s3.classList.add('wf-done');
+            markDone(s3);
             if (s4) s4.classList.add('wf-next');
           } else {
             if (s3) s3.classList.add('wf-next');
@@ -3781,7 +4490,7 @@ tbody tr:hover {
     });
     setTimeout(updateDashboardInsights, 400);
 
-    /* Payments Quick Chips & Live Table Search */
+    /* Payments Quick Chips & Live Table Search + Clear Button */
     document.querySelectorAll('.pay-cat-chip').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const catInp = document.getElementById('payment-category');
@@ -3803,11 +4512,13 @@ tbody tr:hover {
       });
     });
     const searchInp = document.getElementById('payment-search-input');
+    const searchClear = document.getElementById('payment-search-clear');
     const tbody = document.getElementById('payment-history-table-body');
     const countBadge = document.getElementById('payment-count-badge');
     function applyPaymentSearch() {
       if (!tbody) return;
       const q = (searchInp ? searchInp.value : '').trim().toLowerCase();
+      if (searchClear) searchClear.classList.toggle('visible', q.length > 0);
       let visible = 0;
       Array.from(tbody.querySelectorAll('tr')).forEach(function (tr) {
         const isEmptyRow = tr.children.length === 1;
@@ -3819,12 +4530,31 @@ tbody tr:hover {
       if (countBadge) countBadge.textContent = String(visible);
     }
     if (searchInp) searchInp.addEventListener('input', applyPaymentSearch);
+    if (searchClear && searchInp) {
+      searchClear.addEventListener('click', function () {
+        searchInp.value = '';
+        applyPaymentSearch();
+        searchInp.focus();
+      });
+    }
     if (tbody) {
       new MutationObserver(applyPaymentSearch).observe(tbody, { childList: true });
       setTimeout(applyPaymentSearch, 350);
     }
 
-    /* Fidya & Kaffara Quick Presets */
+    /* Fidya & Kaffara Quick Presets + Live Total */
+    function updateFkLiveTotal() {
+      const cost = parseNum(document.getElementById('fk-cost') && document.getElementById('fk-cost').value);
+      const qty = parseNum(document.getElementById('fk-quantity') && document.getElementById('fk-quantity').value);
+      const out = document.getElementById('fk-live-total');
+      if (out) out.textContent = fmtMoney(cost * qty, getCurrency());
+    }
+    const fkForm = document.getElementById('fk-form');
+    if (fkForm) {
+      fkForm.addEventListener('input', updateFkLiveTotal);
+      fkForm.addEventListener('change', updateFkLiveTotal);
+      setTimeout(updateFkLiveTotal, 350);
+    }
     document.querySelectorAll('.fk-preset').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const typeSel = document.getElementById('fk-type');
@@ -3839,18 +4569,64 @@ tbody tr:hover {
         }
         document.querySelectorAll('.fk-preset').forEach(function (b) { b.classList.remove('active'); });
         btn.classList.add('active');
+        updateFkLiveTotal();
       });
     });
 
-    /* Miras Steppers, Net Estate Preview & Smart Heir Visual Hints */
+    /* Ushr Irrigation Toggle Pills & Live Preview */
+    const irrSelect = document.getElementById('irrigation-type');
+    function updateUshrLivePreview() {
+      const kg = parseNum(document.getElementById('produce-amount') && document.getElementById('produce-amount').value);
+      const ppk = parseNum(document.getElementById('price-per-kg') && document.getElementById('price-per-kg').value);
+      const rate = parseNum(irrSelect && irrSelect.value) || 0.10;
+      const statusEl = document.getElementById('ushr-live-status');
+      const amtEl = document.getElementById('ushr-live-amount');
+      if (!statusEl || !amtEl) return;
+      if (kg <= 0) {
+        statusEl.textContent = 'پیداوار درج کریں (نصاب: 653 کلو)';
+        amtEl.textContent = '0';
+      } else if (kg < 653) {
+        statusEl.textContent = 'نصاب (653 کلو) سے کم — عشر واجب نہیں';
+        amtEl.textContent = fmtMoney(0, getCurrency());
+      } else {
+        const ushrKg = kg * rate;
+        statusEl.textContent = 'واجب عشر (' + Math.round(rate * 100) + '%): ' + ushrKg.toFixed(1) + ' کلو';
+        amtEl.textContent = ppk > 0 ? fmtMoney(ushrKg * ppk, getCurrency()) : ushrKg.toFixed(1) + ' kg';
+      }
+    }
+    const ushrForm = document.getElementById('ushr-form');
+    if (ushrForm) {
+      ushrForm.addEventListener('input', updateUshrLivePreview);
+      ushrForm.addEventListener('change', updateUshrLivePreview);
+    }
+    document.querySelectorAll('.ushr-rate-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        const r = chip.getAttribute('data-rate');
+        if (irrSelect && r) {
+          irrSelect.value = r;
+          irrSelect.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        document.querySelectorAll('.ushr-rate-chip').forEach(function (c) { c.classList.remove('active'); });
+        chip.classList.add('active');
+        updateUshrLivePreview();
+      });
+    });
+    if (irrSelect) {
+      irrSelect.addEventListener('change', function () {
+        document.querySelectorAll('.ushr-rate-chip').forEach(function (c) {
+          c.classList.toggle('active', c.getAttribute('data-rate') === irrSelect.value);
+        });
+      });
+    }
+
+    /* Miras Steppers, Quick Presets, Heir Counter & Smart Visual Hints */
     document.querySelectorAll('.stepper-btn').forEach(function (btn) {
       btn.addEventListener('click', function () {
         const inp = document.getElementById(btn.getAttribute('data-target'));
         if (!inp) return;
         const step = parseInt(btn.getAttribute('data-step'), 10) || 0;
         const min = parseInt(inp.getAttribute('min') || '0', 10);
-        const next = Math.max(min, (parseInt(inp.value, 10) || 0) + step);
-        inp.value = String(next);
+        inp.value = String(Math.max(min, (parseInt(inp.value, 10) || 0) + step));
         inp.dispatchEvent(new Event('input', { bubbles: true }));
       });
     });
@@ -3884,7 +4660,21 @@ tbody tr:hover {
       if (lPgm) lPgm.classList.toggle('is-dimmed', !!mother);
       const wivesInp = document.getElementById('miras-wives');
       const wifeRadio = document.querySelector('input[name="spouse"][value="wife"]');
+      const husbRadio = document.querySelector('input[name="spouse"][value="husband"]');
       if (wivesInp && wifeRadio) wivesInp.style.opacity = wifeRadio.checked ? '1' : '0.45';
+
+      /* Count active heirs */
+      let count = 0;
+      if (wifeRadio && wifeRadio.checked) count += parseNum(wivesInp && wivesInp.value) || 1;
+      if (husbRadio && husbRadio.checked) count += 1;
+      ['miras-sons', 'miras-daughters', 'miras-full-brothers', 'miras-full-sisters', 'miras-paternal-brothers', 'miras-paternal-sisters', 'miras-uterine-siblings'].forEach(function (id) {
+        count += parseNum(document.getElementById(id) && document.getElementById(id).value);
+      });
+      ['miras-father', 'miras-mother', 'miras-paternal-grandfather', 'miras-maternal-grandmother', 'miras-paternal-grandmother'].forEach(function (id) {
+        if (document.getElementById(id) && document.getElementById(id).checked) count += 1;
+      });
+      const hc = document.getElementById('miras-heirs-count');
+      if (hc) hc.textContent = count + ' منتخب';
     }
     const mirasForm = document.getElementById('miras-form');
     if (mirasForm) {
@@ -3892,6 +4682,30 @@ tbody tr:hover {
       mirasForm.addEventListener('change', updateMirasLiveHelpers);
       updateMirasLiveHelpers();
     }
+    document.querySelectorAll('.miras-preset').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!mirasForm) return;
+        const savedEstate = document.getElementById('miras-estate') ? document.getElementById('miras-estate').value : '';
+        mirasForm.reset();
+        if (savedEstate && document.getElementById('miras-estate')) document.getElementById('miras-estate').value = savedEstate;
+        const p = btn.getAttribute('data-preset');
+        if (p === 'wife-kids') {
+          const w = document.querySelector('input[name="spouse"][value="wife"]');
+          if (w) w.checked = true;
+          document.getElementById('miras-sons').value = '2';
+          document.getElementById('miras-daughters').value = '1';
+        } else if (p === 'parents-son') {
+          document.getElementById('miras-father').checked = true;
+          document.getElementById('miras-mother').checked = true;
+          document.getElementById('miras-sons').value = '1';
+        } else if (p === 'husband-daughters') {
+          const h = document.querySelector('input[name="spouse"][value="husband"]');
+          if (h) h.checked = true;
+          document.getElementById('miras-daughters').value = '2';
+        }
+        updateMirasLiveHelpers();
+      });
+    });
     const mirasResetBtn = document.getElementById('miras-reset-btn');
     if (mirasResetBtn && mirasForm) {
       mirasResetBtn.addEventListener('click', function () {
