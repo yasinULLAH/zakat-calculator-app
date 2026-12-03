@@ -2663,6 +2663,74 @@ html[dir="ltr"] .bi-box-arrow-up-left {
   }
 }
 
+
+/* ==========================================================================
+   MOBILE GRADUAL AUTO-HIDE CHROME + ZERO UNEXPECTED STICKY + 1-COL CARD STACK
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .container {
+    padding-top: calc(56px + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 55;
+    transform: translate3d(0, calc(-105% * var(--mob-chrome-hide, 0)), 0);
+    opacity: calc(1 - 0.25 * var(--mob-chrome-hide, 0));
+    will-change: transform, opacity;
+  }
+  .mobile-bottom-nav {
+    transform: translate3d(0, calc(105% * var(--mob-chrome-hide, 0)), 0);
+    opacity: calc(1 - 0.25 * var(--mob-chrome-hide, 0));
+    will-change: transform, opacity;
+  }
+  html[data-mob-chrome-hidden="1"] header,
+  html[data-mob-chrome-hidden="1"] .mobile-bottom-nav {
+    pointer-events: none;
+  }
+
+  /* Eliminate ALL unexpected sticky elements on mobile */
+  .mobile-calc-sticky-bar,
+  .calc-side-panel,
+  th,
+  #miras-final-table th {
+    position: static !important;
+    top: auto !important;
+  }
+  .mobile-calc-sticky-bar {
+    z-index: auto;
+  }
+}
+
+/* Single-Column Full-Width Card Stacking on Phones & Small Tablets (<= 767px) */
+@media (max-width: 767px) {
+  .dashboard-grid,
+  .dash-market-grid,
+  .dash-mini-strip,
+  .workflow-stepper,
+  .quick-actions,
+  #milestones-container,
+  .live-stats-row,
+  .miras-estate-grid,
+  .settings-nisab-strip,
+  .payments-summary-strip,
+  .market-stats-row,
+  .mustahiq-grid,
+  .miras-cases-list,
+  #history-list,
+  #charity-list,
+  .shortcuts-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .dashboard-grid .summary-card:first-child {
+    grid-column: auto;
+  }
+}
+
 @media (max-width: 390px) {
   header h1 {
     font-size: 0.88rem;
@@ -4833,7 +4901,7 @@ html[dir="ltr"] .bi-box-arrow-up-left {
       btn.setAttribute('aria-current', active ? 'page' : 'false');
     });
     const screenTitle = document.getElementById('mobile-screen-title');
-    if (screenTitle) screenTitle.textContent = tr(TAB_META[tabId].title);
+    if (screenTitle) screenTitle.textContent = tr(TAB_META[tabId].title); if (typeof window.resetMobileChrome === 'function') window.resetMobileChrome();
 
     document.querySelectorAll('.mob-nav-btn').forEach(function (b) {
       const t = b.getAttribute('data-mob-tab');
@@ -8924,6 +8992,57 @@ html[dir="ltr"] .bi-box-arrow-up-left {
 
   window.ZM_I18N.onLangChange(refreshAllViewsForLanguage);
 
+
+  function initMobileGradualAutoHide() {
+    let lastY = window.scrollY || window.pageYOffset || 0;
+    let hideProgress = 0;
+    let rafId = 0;
+    const HIDE_DIST = 68;
+
+    function applyChromeProgress(p) {
+      hideProgress = Math.max(0, Math.min(1, p));
+      document.documentElement.style.setProperty('--mob-chrome-hide', hideProgress.toFixed(4));
+      if (hideProgress > 0.88) {
+        document.documentElement.setAttribute('data-mob-chrome-hidden', '1');
+      } else {
+        document.documentElement.removeAttribute('data-mob-chrome-hidden');
+      }
+    }
+
+    function resetChrome() {
+      lastY = window.scrollY || window.pageYOffset || 0;
+      applyChromeProgress(0);
+    }
+
+    window.resetMobileChrome = resetChrome;
+
+    window.addEventListener('scroll', function () {
+      if (rafId) return;
+      rafId = requestAnimationFrame(function () {
+        rafId = 0;
+        if (window.innerWidth > 1023) {
+          if (hideProgress !== 0) applyChromeProgress(0);
+          return;
+        }
+        const currY = Math.max(0, window.scrollY || window.pageYOffset || 0);
+        const delta = currY - lastY;
+        lastY = currY;
+        if (currY <= 16) {
+          applyChromeProgress(0);
+          return;
+        }
+        // Ignore tiny rubber-band jitter at bottom of document
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        if (currY >= maxScroll - 2 && delta > 0) return;
+        applyChromeProgress(hideProgress + delta / HIDE_DIST);
+      });
+    }, { passive: true });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1023) applyChromeProgress(0);
+    }, { passive: true });
+  }
+
   function bindGlobalLangSwitchers() {
     document.querySelectorAll('[data-app-lang]').forEach(function (btn) {
       btn.addEventListener('click', function () {
@@ -8936,6 +9055,7 @@ html[dir="ltr"] .bi-box-arrow-up-left {
   function boot() {
     applyStaticDomTranslations();
     bindGlobalLangSwitchers();
+    initMobileGradualAutoHide();
     initShellAndListeners();
     populateSettingsForm();
     populateYearDropdowns();
