@@ -5,29 +5,43 @@ const axios = require('axios');
 const cheerio = require('cheerio');
 
 const SCRAPE_URL = 'https://gold.pk/';
+const GOLDAPI_BASE_URL = 'https://www.goldapi.io/api/price';
 const INVESTIFY_GOLD_URL = 'https://investify.pk/gold-rate-in-pakistan';
 const INVESTIFY_SILVER_URL = 'https://investify.pk/silver-rate-in-pakistan';
 const PAKGOLD_URL = 'https://pakgold.net/';
 const HISTORY_FILE_PATH = path.join(process.cwd(), 'prices-history.json');
 const LATEST_FILE_PATH = path.join(process.cwd(), 'data', 'prices.json');
 
-const GRAMS_PER_TOLA = 11.6638038; // standard tola weight
-const MAX_SOURCE_AGE_DAYS = 2; // reject the source if its "As on" date is older than this
-const HISTORY_RETENTION_DAYS = 365; // rolling window: older entries are pruned on every run
+const GRAMS_PER_TOLA = 11.6638038;
+const GRAMS_PER_TROY_OZ = 31.1034768;
+const MAX_SOURCE_AGE_DAYS = 2;
+const HISTORY_RETENTION_DAYS = 365;
 
 const MONTHS = {
     jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
     jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
 };
 
-function todayInPkt() {
-    // en-CA formats as YYYY-MM-DD
+function todayInPkt(dateObj) {
     return new Intl.DateTimeFormat('en-CA', {
         timeZone: 'Asia/Karachi',
         year: 'numeric',
         month: '2-digit',
         day: '2-digit'
-    }).format(new Date());
+    }).format(dateObj || new Date());
+}
+
+function formatPktTimestamp(dateObj) {
+    return new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Karachi',
+        weekday: 'short',
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+    }).format(dateObj || new Date()) + ' PKT';
 }
 
 function daysBetween(fromIso, toIso) {
@@ -90,9 +104,147 @@ async function fetchPakGoldSilver(headers) {
     }
 }
 
+async function fetchFromGoldApi(apiKey, today) {
+    const key = String(apiKey || '').trim();
+    if (!key) {
+        console.log('GOLDAPI_KEY not configured; using backup scrapers.');
+        return null;
+    }
+
+    const headers = {
+        'x-access-token': key,
+        'Content-Type': 'application/json'
+    };
+
+    try {
+        const [xauRes, xagRes] = await Promise.all([
+            axios.get(`${GOLDAPI_BASE_URL}/XAU/PKR`, { headers, timeout: 15000 }),
+            axios.get(`${GOLDAPI_BASE_URL}/XAG/PKR`, { headers, timeout: 15000 })
+        ]);
+
+        const xau = xauRes.data || {};
+        const xag = xagRes.data || {};
+
+        const rawGoldTola = Number(xau.price_per_unit && xau.price_per_unit.tola)
+            || (Number(xau.price) > 0 ? (Number(xau.price) / GRAMS_PER_TROY_OZ) * GRAMS_PER_TOLA : NaN);
+        const rawSilverTola = Number(xag.price_per_unit && xag.price_per_unit.tola)
+            || (Number(xag.price) > 0 ? (Number(xag.price) / GRAMS_PER_TROY_OZ) * GRAMS_PER_TOLA : NaN);
+
+        const goldTola = Math.round(rawGoldTola);
+        const silverTola = Math.round(rawSilverTola);
+
+        if (!(goldTola > 0) || !(silverTola > 0)) {
+            throw new Error(`Invalid GoldAPI payload values: gold=${goldTola}, silver=${silverTola}`);
+        }
+
+        const rawGoldGram = Number(xau.price_per_unit && xau.price_per_unit.gram) || (goldTola / GRAMS_PER_TOLA);
+        const rawSilverGram = Number(xag.price_per_unit && xag.price_per_unit.gram) || (silverTola / GRAMS_PER_TOLA);
+
+        const quoteDateObj = xau.datetime
+            ? new Date(xau.datetime)
+            : (xau.timestamp ? new Date(Number(xau.timestamp) * 1000) : new Date());
+        const sourceDate = todayInPkt(quoteDateObj);
+        if (daysBetween(sourceDate, today) > MAX_SOURCE_AGE_DAYS) {
+            throw new Error(`GoldAPI quote is stale (${sourceDate})`);
+        }
+
+        return {
+            goldTola,
+            silverTola,
+            goldGram: Math.round(rawGoldGram * 100) / 100,
+            silverGram: Math.round(rawSilverGram * 100) / 100,
+            sourceDate,
+            timestamp: formatPktTimestamp(quoteDateObj),
+            sourceLabel: 'https://www.goldapi.io/'
+        };
+    } catch (err) {
+        const status = err && err.response ? err.response.status : null;
+        console.warn(`GoldAPI unavailable (${status ? 'HTTP ' + status : err.message}); falling back to backup scrapers.`);
+        return null;
+    }
+}
+
+async function fetchFromBackupScrapers(requestHeaders, today) {
+    console.log(`Scraping backup URL: ${SCRAPE_URL}`);
+    let bullion = {};
+    let sourceDate = null;
+    let asOnText = '';
+
+    try {
+        const response = await axios.get(SCRAPE_URL, {
+            headers: requestHeaders,
+            timeout: 30000
+        });
+        const $ = cheerio.load(response.data);
+        asOnText = $('span:contains("As on")').first().text().replace(/\s+/g, ' ').trim();
+        const parsedDate = parseSourceDate(asOnText);
+        if (parsedDate && daysBetween(parsedDate, today) <= MAX_SOURCE_AGE_DAYS) {
+            sourceDate = parsedDate;
+            $('.table-row').each((i, row) => {
+                const symbol = $(row).find('.column15').first().text().trim().toUpperCase();
+                const bidding = $(row).find('.column20').first().text().trim();
+                if (symbol) bullion[symbol] = parsePrice(bidding);
+            });
+            if (!(bullion.XAUP > 0)) {
+                $('.single-defination').each((i, card) => {
+                    const label = $(card).find('p').last().text().replace(/\s+/g, ' ').trim();
+                    if (/(1\s*Tola)/i.test(label)) {
+                        bullion.XAUP = parsePrice($(card).find('.goldratehome').first().text());
+                    }
+                });
+            }
+        }
+    } catch (err) {
+        console.warn('gold.pk scrape failed:', err.message);
+    }
+
+    let goldTola = bullion.XAUP;
+    let goldSource = goldTola > 0 ? SCRAPE_URL : '';
+
+    if (!(goldTola > 0)) {
+        const invGold = await fetchInvestifyRate(INVESTIFY_GOLD_URL, requestHeaders, today);
+        if (invGold) {
+            goldTola = invGold.value;
+            sourceDate = sourceDate || invGold.date;
+            goldSource = 'investify.pk';
+        }
+    }
+
+    const invSilver = await fetchInvestifyRate(INVESTIFY_SILVER_URL, requestHeaders, today);
+    let silverTola = invSilver ? invSilver.value : NaN;
+    let silverSource = invSilver ? 'investify.pk (APGJSA)' : '';
+
+    if (!(silverTola > 0)) {
+        silverTola = await fetchPakGoldSilver(requestHeaders);
+        if (silverTola > 0) silverSource = 'pakgold.net';
+    }
+
+    if (!(silverTola > 0)) {
+        silverTola = bullion.XAGP;
+        if (silverTola > 0) silverSource = 'gold.pk';
+    }
+
+    if (!(goldTola > 0)) {
+        throw new Error(`Failed to scrape a valid Gold price per tola. Value: ${goldTola}`);
+    }
+    if (!(silverTola > 0)) {
+        throw new Error(`Failed to scrape a valid Silver price per tola. Value: ${silverTola}`);
+    }
+
+    const finalDate = sourceDate || today;
+    return {
+        goldTola,
+        silverTola,
+        goldGram: Math.round((goldTola / GRAMS_PER_TOLA) * 100) / 100,
+        silverGram: Math.round((silverTola / GRAMS_PER_TOLA) * 100) / 100,
+        sourceDate: finalDate,
+        timestamp: asOnText ? asOnText.replace(/^As on\s*/i, '') : formatPktTimestamp(new Date()),
+        sourceLabel: `${goldSource || SCRAPE_URL} + ${silverSource || 'backup'}`
+    };
+}
+
 async function fetchAndSaveDailyPrices() {
-    console.log('--- Starting daily price scrape ---');
-    console.log(`Scraping URL: ${SCRAPE_URL}`);
+    console.log('--- Starting price update ---');
 
     const requestHeaders = {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -100,90 +252,30 @@ async function fetchAndSaveDailyPrices() {
     };
 
     try {
-        const response = await axios.get(SCRAPE_URL, {
-            headers: requestHeaders,
-            timeout: 30000
-        });
-
-        const $ = cheerio.load(response.data);
-        console.log('HTML fetched successfully. Parsing with Cheerio...');
-
-        // The page publishes the market timestamp as "As on Thu, Dec 03 2026, 11:03 PST".
-        const asOnText = $('span:contains("As on")').first().text().replace(/\s+/g, ' ').trim();
-        const sourceDate = parseSourceDate(asOnText);
-        if (!sourceDate) {
-            throw new Error(`Could not read the market date from the page. Found: "${asOnText}"`);
-        }
-
         const today = todayInPkt();
-        const sourceAge = daysBetween(sourceDate, today);
-        console.log(`Source market date: ${sourceDate} | today (PKT): ${today} | age: ${sourceAge} day(s)`);
+        const apiData = await fetchFromGoldApi(process.env.GOLDAPI_KEY, today);
+        const resolved = apiData || await fetchFromBackupScrapers(requestHeaders, today);
 
-        if (sourceAge > MAX_SOURCE_AGE_DAYS) {
-            throw new Error(
-                `Source data is stale: gold.pk reports ${sourceDate}, which is ${sourceAge} days old. ` +
-                `Refusing to record it as today's price.`
-            );
-        }
+        const {
+            goldTola,
+            silverTola,
+            goldGram,
+            silverGram,
+            sourceDate,
+            timestamp,
+            sourceLabel
+        } = resolved;
 
-        // Bullion table rows: symbol (XAUP gold / XAGP silver) then bidding price.
-        const bullion = {};
-        $('.table-row').each((i, row) => {
-            const symbol = $(row).find('.column15').first().text().trim().toUpperCase();
-            const bidding = $(row).find('.column20').first().text().trim();
-            if (symbol) bullion[symbol] = parsePrice(bidding);
-        });
-
-        let goldTola = bullion.XAUP;
-
-        // Fallback for gold: the "24 Karat Gold Rate (1 Tola)" headline block.
-        if (!(goldTola > 0)) {
-            $('.single-defination').each((i, card) => {
-                const label = $(card).find('p').last().text().replace(/\s+/g, ' ').trim();
-                if (/(1\s*Tola)/i.test(label)) {
-                    goldTola = parsePrice($(card).find('.goldratehome').first().text());
-                }
-            });
-        }
-
-        if (!(goldTola > 0)) {
-            const invGold = await fetchInvestifyRate(INVESTIFY_GOLD_URL, requestHeaders, today);
-            if (invGold) goldTola = invGold.value;
-        }
-
-        const invSilver = await fetchInvestifyRate(INVESTIFY_SILVER_URL, requestHeaders, today);
-        let silverTola = invSilver ? invSilver.value : NaN;
-        let silverSource = invSilver ? 'investify.pk (APGJSA)' : '';
-
-        if (!(silverTola > 0)) {
-            silverTola = await fetchPakGoldSilver(requestHeaders);
-            if (silverTola > 0) silverSource = 'pakgold.net';
-        }
-
-        if (!(silverTola > 0)) {
-            silverTola = bullion.XAGP;
-            if (silverTola > 0) silverSource = 'gold.pk';
-        }
-        console.log(`Silver source: ${silverSource || 'none'} => ${silverTola}`);
-
-        if (!(goldTola > 0)) {
-            throw new Error(`Failed to scrape a valid Gold price per tola. Value: ${goldTola}`);
-        }
-        if (!(silverTola > 0)) {
-            throw new Error(`Failed to scrape a valid Silver price per tola. Value: ${silverTola}`);
-        }
-
-        const goldGram = Math.round((goldTola / GRAMS_PER_TOLA) * 100) / 100;
-        const silverGram = Math.round((silverTola / GRAMS_PER_TOLA) * 100) / 100;
+        console.log(`Resolved source: ${sourceLabel} | date: ${sourceDate} | today (PKT): ${today}`);
 
         const dailyPrice = {
             date: sourceDate,
             gold: goldTola,
             silver: silverTola,
             unit: 'PKR per Tola',
-            timestamp: asOnText.replace(/^As on\s*/i, '')
+            timestamp
         };
-        console.log('Scraped and processed daily price:', dailyPrice);
+        console.log('Processed daily price:', dailyPrice);
 
         // --- prices-history.json: append one entry per market date ---
         let history = [];
@@ -244,7 +336,7 @@ async function fetchAndSaveDailyPrices() {
             silver_price_tola: silverTola,
             silver_price_gram: silverGram,
             date: sourceDate,
-            source: silverSource ? `${SCRAPE_URL} + ${silverSource}` : SCRAPE_URL
+            source: sourceLabel
         };
 
         let latestUpdated = false;
