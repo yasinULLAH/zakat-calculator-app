@@ -58,7 +58,9 @@ th{background:#27ae60;color:#fff}
 .alert{background:#f39c12;padding:10px;margin:10px 0;border-radius:5px;text-align:center}
 @media (max-width:600px){.container{padding:10px} input,select,button{font-size:16px}}
 </style>
-<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/></head>
+<link href="manifest.json" rel="manifest"/><link href="favicon.ico" rel="icon" type="image/x-icon"/><link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="theme-color" content="#007bff">
+</head>
 <body>
 <div class="container">
 <h1>زکوٰۃ کیلکولیٹر</h1>
@@ -244,5 +246,5 @@ new Notification("زکوٰۃ کی ادائیگی کا وقت");
 setTimeout(checkZakatReminder,24*60*60*1000);
 }
 </script>
-<script src="../../pwa-register.js" type="module"></script></body>
+<script src="../../pwa-register.js" defer></script></body>
 </html>

@@ -1,54 +1,81 @@
 {
+  "id": "./",
   "name": "زکوٰۃ مینیجر — مکمل اسلامی مالیاتی و شرعی کیلکولیٹر",
   "short_name": "زکوٰۃ مینیجر",
   "description": "مکمل آف لائن اسلامی مالیاتی و شرعی کیلکولیٹر: زکوٰۃ، عشر، فدیہ، کفارہ، فطرانہ، ہجری عمر، میراث، ادائیگیوں اور قسطوں کا ریکارڈ، رپورٹس اور بیک اپ۔",
-  "start_url": "index.html",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait-primary",
   "background_color": "#f6f7f9",
   "theme_color": "#0a6847",
-  "dir": "rtl",
   "lang": "ur",
-  "orientation": "portrait-primary",
+  "dir": "auto",
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "icon-72.png",
       "sizes": "72x72",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-96.png",
       "sizes": "96x96",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-128.png",
       "sizes": "128x128",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-144.png",
       "sizes": "144x144",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-152.png",
       "sizes": "152x152",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-384.png",
       "sizes": "384x384",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
