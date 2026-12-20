@@ -1,8 +1,8 @@
 {
-  "gold_price_tola": 378992,
-  "gold_price_gram": 32492.96,
-  "silver_price_tola": 4445,
-  "silver_price_gram": 381.08,
+  "gold_price_tola": 378753,
+  "gold_price_gram": 32472.51,
+  "silver_price_tola": 4442,
+  "silver_price_gram": 380.84,
   "date": "2026-12-20",
   "source": "https://www.goldapi.io/"
 }
