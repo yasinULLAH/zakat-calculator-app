@@ -1,29 +1,12 @@
 name: Build & Release (APK + Portable EXE)
 
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
-      - 'legacy/**'
-      - 'data/**'
-      - 'zakat-calculator-app/**'
-      - '.github/workflows/daily-price-update.yml'
-      # Web-only service worker plumbing and the local PWA builder script are
-      # not part of the packaged APK/EXE, so they must not trigger a 100 MB
-      # rebuild. version.json only bumps the web cache version.
-      - 'sw.js'
-      - 'pwa-register.js'
-      - 'version.json'
-      - 'build pwa make html app offline and installable yasin best working re-run this for updates best for html only.pyw'
   workflow_dispatch:
     inputs:
       version:
         description: 'Optional version override, for example 1.2.3. Leave empty to auto-increment.'
         required: false
         default: ''
-
 permissions:
   contents: write
 
