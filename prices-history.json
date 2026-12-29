@@ -1,12 +1,5 @@
 [
   {
-    "date": "2025-12-28",
-    "gold": 476288,
-    "silver": 8015,
-    "unit": "PKR per Tola",
-    "timestamp": "28/12/2025, 6:16:01 am"
-  },
-  {
     "date": "2025-12-29",
     "gold": 475602,
     "silver": 8312,
@@ -2539,5 +2532,12 @@
     "silver": 4335,
     "unit": "PKR per Tola",
     "timestamp": "Mon, Dec 28, 2026, 18:57 PKT"
+  },
+  {
+    "date": "2026-12-29",
+    "gold": 372030,
+    "silver": 4375,
+    "unit": "PKR per Tola",
+    "timestamp": "Tue, Dec 29, 2026, 18:21 PKT"
   }
 ]
